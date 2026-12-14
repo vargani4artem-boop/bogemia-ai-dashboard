@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="googlebot" content="noindex, nofollow">
+  <title>Bogemia · Єдиний центр аналітики лендінгів та продажів</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
+  <link rel="preload" href="./assets/fonts/montreal-regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="./assets/fonts/montreal-medium.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/dashboard.css?v=2026_12_14_1">
+</head>
+<body class="is-locked">
+
+  <!-- ==================== PIN ACCESS GATE ==================== -->
+  <div id="pinGate" class="pin-gate" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+    <div class="pin-card">
+      <div class="pin-card-head">
+        <img src="./assets/img/logo-bogemia-white.webp" alt="Bogemia" class="pin-logo" width="136" height="28">
+        <span class="pin-badge">Executive Control Center</span>
+      </div>
+
+      <h1 id="pinTitle" class="pin-title">Вхід до панелі власника ТМ «Богемія»</h1>
+      <p class="pin-subtitle">Закритий управлінський центр: окупність лендінгів, рекламні кабінети Meta / TikTok / Google та наскрізна аналітика продажів Bitrix24.</p>
+
+      <form id="pinForm" class="pin-form" autocomplete="off" novalidate>
+        <label for="pinInput" class="pin-label">Введіть 4-значний код доступу</label>
+        <div class="pin-input-wrap">
+          <input
+            type="password"
+            id="pinInput"
+            class="pin-input"
+            inputmode="numeric"
+            pattern="[0-9]*"
+            maxlength="4"
+            placeholder="••••"
+            aria-describedby="pinError"
+            required
+          >
+          <button type="submit" class="btn btn-primary pin-submit-btn">Увійти</button>
+        </div>
+        <div id="pinError" class="pin-error" role="alert" aria-live="polite"></div>
+      </form>
+
+      <div class="pin-pad" aria-label="Швидкий цифровий ввід">
+        <button type="button" class="pin-key" data-digit="1">1</button>
+        <button type="button" class="pin-key" data-digit="2">2</button>
+        <button type="button" class="pin-key" data-digit="3">3</button>
+        <button type="button" class="pin-key" data-digit="4">4</button>
+        <button type="button" class="pin-key" data-digit="5">5</button>
+        <button type="button" class="pin-key" data-digit="6">6</button>
+        <button type="button" class="pin-key" data-digit="7">7</button>
+        <button type="button" class="pin-key" data-digit="8">8</button>
+        <button type="button" class="pin-key" data-digit="9">9</button>
+        <button type="button" class="pin-key pin-key--muted" data-action="clear">Скинути</button>
+        <button type="button" class="pin-key" data-digit="0">0</button>
+        <button type="button" class="pin-key pin-key--muted" data-action="back" aria-label="Стерти символ">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/><line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/></svg>
+        </button>
+      </div>
+
+      <div class="pin-footer">
+        <span>Архітектура та AI-аналітика: V Brothers AI Consulting</span>
+        <span>Захищено: noindex, nofollow</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN EXECUTIVE SHELL ==================== -->
+  <div id="appShell" class="app-shell">
+
+    <!-- Dark Brand Top Bar -->
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="topbar-brand">
+          <img src="./assets/img/logo-bogemia-white.webp" alt="Bogemia" class="topbar-logo" width="124" height="26">
+          <span class="topbar-divider" aria-hidden="true"></span>
+          <div class="topbar-titles">
+            <span class="topbar-title">BOGEMIA · Єдиний центр аналітики лендінгів та продажів</span>
+            <span class="topbar-sub">Meta Ads · TikTok Ads · Google Ads · Bitrix24 CRM</span>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <button type="button" id="openArchBtn" class="mode-badge">
+            <span class="mode-dot" aria-hidden="true"></span>
+            <span id="modeBadgeText">Режим: Демо-дані (архітектурний стенд)</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          </button>
+
+          <button type="button" id="lockBtn" class="btn-lock" title="Заблокувати доступ (вийти)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>Вийти</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Sticky Control & Navigation Strip -->
+    <div class="control-bar">
+      <div class="container control-bar-inner">
+        <div class="control-left">
+          <div class="segmented" role="tablist" aria-label="Період аналітики" id="periodTabs">
+            <button type="button" class="seg-btn" data-period="today" role="tab" aria-selected="false">Сьогодні</button>
+            <button type="button" class="seg-btn" data-period="7d" role="tab" aria-selected="false">7 днів</button>
+            <button type="button" class="seg-btn active" data-period="14d" role="tab" aria-selected="true">14 днів</button>
+            <button type="button" class="seg-btn" data-period="30d" role="tab" aria-selected="false">30 днів</button>
+            <button type="button" class="seg-btn" data-period="all" role="tab" aria-selected="false">Увесь період</button>
+          </div>
+          <span class="period-caption" id="periodCaption">01.12 – 14.12.2026</span>
+        </div>
+
+        <div class="control-right">
+          <nav class="quick-anchors" aria-label="Швидка навігація">
+            <a href="#sec-matrix" class="anchor-link">Реєстр</a>
+            <a href="#sec-funnel" class="anchor-link">Воронка Bitrix24</a>
+            <a href="#sec-lab" class="anchor-link">Масштабування</a>
+            <a href="#sec-digest" class="anchor-link">AI-зведення</a>
+          </nav>
+
+          <div class="currency-box">
+            <div class="segmented segmented--compact" role="group" aria-label="Валюта відображення" id="currencyToggle">
+              <button type="button" class="seg-btn active" data-currency="USD">USD $</button>
+              <button type="button" class="seg-btn" data-currency="UAH">UAH ₴</button>
+            </div>
+            <span class="rate-chip" id="rateChip" title="Розрахунковий курс синхронізації">1 $ = 41.60 ₴</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fallback Notice Banner (only visible if live mode falls back) -->
+    <div id="liveNoticeBar" class="notice-bar" hidden>
+      <div class="container notice-bar-inner">
+        <span id="liveNoticeText"></span>
+        <button type="button" id="switchBackDemoBtn" class="btn-inline-link">Повернутися в Demo</button>
+      </div>
+    </div>
+
+    <main class="main-content">
+      <div class="container">
+
+        <!-- ==================== MODULE 1: KPI STRIP ==================== -->
+        <section class="section-block" aria-labelledby="kpiSectionHeading">
+          <div class="section-header-row">
+            <div>
+              <h1 id="kpiSectionHeading" class="page-heading">Пульт контролю власника</h1>
+              <p class="page-subheading">Синхронізація рекламних кабінетів (Meta, TikTok, Google) із наскрізними продажами Bitrix24 за обраний період.</p>
+            </div>
+            <div class="sync-stamp">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+              <span id="lastSyncLabel">Оновлено: 14.12.2026, 09:30</span>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="kpiGrid">
+            <!-- Populated dynamically by dashboard.js -->
+          </div>
+        </section>
+
+        <!-- ==================== MODULE 2: LANDING REGISTRY MATRIX ==================== -->
+        <section id="sec-matrix" class="section-block card-panel" aria-labelledby="matrixHeading">
+          <div class="panel-head">
+            <div>
+              <div class="kicker-row">
+                <span class="kicker">Модуль 2 · Реєстр та економіка лендінгів</span>
+                <span class="capacity-pill" id="pipelineCapacityPill">12 серій у конвеєрі · Пропускна здатність: 30+</span>
+              </div>
+              <h2 id="matrixHeading" class="panel-title">Матриця всіх товарних і B2B-лендінгів</h2>
+            </div>
+            <p class="panel-hint">Натисніть на будь-який рядок, щоб відкрити поденну динаміку, контроль вигорання відеокреативів (<code>Frequency</code>) та аналітику квізу.</p>
+          </div>
+
+          <!-- Filter Bar -->
+          <div class="matrix-toolbar">
+            <div class="filter-pills" role="tablist" aria-label="Категорії лендінгів" id="segmentTabs">
+              <button type="button" class="pill-btn active" data-segment="all">Усі лендінги <span class="pill-count" data-count-for="all">12</span></button>
+              <button type="button" class="pill-btn" data-segment="active_ads">Активні в рекламі <span class="pill-count" data-count-for="active_ads">4</span></button>
+              <button type="button" class="pill-btn" data-segment="b2c">B2C Обладнання <span class="pill-count" data-count-for="b2c">10</span></button>
+              <button type="button" class="pill-btn" data-segment="b2b">B2B Партнерство <span class="pill-count" data-count-for="b2b">2</span></button>
+              <button type="button" class="pill-btn" data-segment="wave1_prep">Хвиля №1 (Підготовка) <span class="pill-count" data-count-for="wave1_prep">5</span></button>
+            </div>
+
+            <div class="filter-controls">
+              <div class="search-field">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" id="matrixSearch" placeholder="Пошук за назвою або доменом..." aria-label="Пошук лендінгів">
+              </div>
+
+              <select id="channelFilter" class="select-control" aria-label="Фільтр за каналом">
+                <option value="all">Усі канали</option>
+                <option value="Meta">Meta (FB / IG)</option>
+                <option value="Google">Google Ads</option>
+                <option value="TikTok">TikTok Ads</option>
+              </select>
+
+              <select id="statusFilter" class="select-control" aria-label="Фільтр за статусом">
+                <option value="all">Усі статуси</option>
+                <option value="active">Активний</option>
+                <option value="launch">Запуск реклами</option>
+                <option value="ready">Готовий до деплою</option>
+                <option value="launching">У запуску</option>
+                <option value="preparing">Підготовка (Хвиля №1)</option>
+                <option value="backlog">Хвиля №2 (Слот)</option>
+              </select>
+
+              <select id="sortSelect" class="select-control sort-mobile-select" aria-label="Сортування">
+                <option value="default">Сортування: Пріоритет</option>
+                <option value="spend_desc">Витрати: спочатку більші</option>
+                <option value="leads_desc">Ліди: спочатку більше</option>
+                <option value="cpl_asc">CPL: найдешевші вгорі</option>
+                <option value="sales_desc">Продажі Bitrix24: більше</option>
+                <option value="revenue_desc">Виторг: найбільший</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Desktop Table -->
+          <div class="table-wrap">
+            <table class="matrix-table" id="matrixTable">
+              <thead>
+                <tr>
+                  <th class="sortable" data-sort="name">Лендінг та URL</th>
+                  <th class="sortable" data-sort="status">Статус</th>
+                  <th>Канали</th>
+                  <th class="num sortable" data-sort="budget">Бюджет / д</th>
+                  <th class="num sortable" data-sort="spend">Витрачено</th>
+                  <th class="num sortable" data-sort="ctr">Кліки / CTR</th>
+                  <th class="num sortable" data-sort="leads">Ліди</th>
+                  <th class="num sortable" data-sort="cpl">CPL</th>
+                  <th class="num sortable" data-sort="sales">Воронка Bitrix24</th>
+                  <th class="num sortable" data-sort="revenue">CR% / Виторг</th>
+                  <th>AI-рекомендація</th>
+                </tr>
+              </thead>
+              <tbody id="matrixBody">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Mobile Card List -->
+          <div class="mobile-cards-list" id="mobileMatrixList" aria-label="Список лендінгів (мобільний вигляд)">
+            <!-- Populated dynamically -->
+          </div>
+
+          <div class="matrix-empty" id="matrixEmpty" hidden>
+            За обраними фільтрами лендінгів не знайдено. <button type="button" id="resetMatrixFilters" class="btn-inline-link">Скинути фільтри</button>
+          </div>
+        </section>
+
+        <!-- ==================== MODULE 4: BITRIX24 FUNNEL & LOSS REASONS ==================== -->
+        <section id="sec-funnel" class="section-block two-col-grid" aria-labelledby="funnelHeading">
+          <div class="card-panel">
+            <div class="panel-head panel-head--compact">
+              <div>
+                <span class="kicker">Модуль 4 · Наскрізна аналітика</span>
+                <h2 id="funnelHeading" class="panel-title">Воронка продажів Bitrix24</h2>
+              </div>
+              <div class="sla-pill" id="slaPill">
+                <span class="sla-dot"></span>
+                <span>Реакція на лід: <strong id="slaValue">14 хв</strong> (SLA ≤ 15 хв)</span>
+              </div>
+            </div>
+
+            <div class="funnel-list" id="funnelList">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div class="card-panel">
+            <div class="panel-head panel-head--compact">
+              <div>
+                <span class="kicker">Зворотний звʼязок CRM</span>
+                <h2 class="panel-title">Причини відмов у Bitrix24</h2>
+              </div>
+              <span class="panel-meta" id="rejectTotalLabel">Усього закрито без продажу</span>
+            </div>
+
+            <div class="reasons-list" id="reasonsList">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== MODULE 5: SCALING LAB & OWNER CALCULATOR ==================== -->
+        <section id="sec-lab" class="section-block card-panel" aria-labelledby="labHeading">
+          <div class="panel-head">
+            <div>
+              <span class="kicker">Модуль 5 · Лабораторія гіпотез і бюджету</span>
+              <h2 id="labHeading" class="panel-title">Що вигідніше: розгін 1–3 хітів ($40–50/д) чи сітка з 15–20 серій ($20/д)?</h2>
+            </div>
+            <p class="panel-hint">Порівняння аукціонної втоми креативів та інтерактивний прогнозатор прибутку на основі фактичної економіки Bogemia.</p>
+          </div>
+
+          <div class="lab-comparison-grid">
+            <!-- Strategy Cards + SVG Comparison Chart -->
+            <div class="lab-strategies">
+              <article class="strategy-card strategy-card--warn">
+                <div class="strategy-head">
+                  <span class="strategy-tag strategy-tag--amber">Стратегія А · Вертикальний розгін</span>
+                  <h3>Підняття бюджету на 1–3 хітах ($20 → $50/д)</h3>
+                </div>
+                <p>Після перетину <strong>$35/день</strong> на одному вузькому сегменті частота показів (<code>Frequency</code>) швидко перевищує <strong>2.8</strong>. Аудиторія вигорає за 10–14 днів, а CPL зростає з <strong>$6.80</strong> до <strong>$11.90</strong>.</p>
+                <div class="strategy-metrics" id="verticalStepsRow">
+                  <!-- Populated dynamically -->
+                </div>
+              </article>
+
+              <article class="strategy-card strategy-card--ok">
+                <div class="strategy-head">
+                  <span class="strategy-tag strategy-tag--green">Стратегія Б · Горизонтальна сітка (рекомендовано)</span>
+                  <h3>Конвеєр з 15–20 серій × $20–25/день</h3>
+                </div>
+                <p>Кожен лендінг забирає «гарячий верх» своєї товарної ніші без самоконкуренції в аукціоні Meta/Google. Середня частота тримається на рівні <strong>1.82</strong>, CPL — <strong>$7.35</strong>, плюс спрацьовує B2B-ефект попиту на всю лінійку.</p>
+                <div class="strategy-metrics">
+                  <div class="mini-stat"><span>Середня Frequency</span><strong>1.82</strong></div>
+                  <div class="mini-stat"><span>Середній CPL</span><strong>$7.35</strong></div>
+                  <div class="mini-stat"><span>Конверсія Bitrix24</span><strong>44%</strong></div>
+                </div>
+              </article>
+            </div>
+
+            <!-- SVG Curve Chart: CPL vs Daily Budget -->
+            <div class="lab-chart-card">
+              <div class="chart-card-head">
+                <div>
+                  <h3>Динаміка CPL ($) і Частоти показів при рості бюджету</h3>
+                  <p>Модель насичення аудиторії на 1 лендінг у містах 100 тис.+</p>
+                </div>
+                <div class="chart-legend">
+                  <span class="leg-item"><i class="leg-line leg-line--dark"></i> CPL ($)</span>
+                  <span class="leg-item"><i class="leg-line leg-line--amber"></i> Порог Frequency 2.8</span>
+                </div>
+              </div>
+              <div id="scalingChartContainer" class="svg-chart-box" aria-label="Графік залежності CPL від денного бюджету"></div>
+            </div>
+          </div>
+
+          <!-- Interactive Owner Forecast Calculator -->
+          <div class="calculator-shell">
+            <div class="calc-head">
+              <div>
+                <h3>Калькулятор-прогнозатор масштабування на місяць (30 днів)</h3>
+                <p>Змінюйте кількість лендінгів і параметри воронки, щоб побачити прогнозований виторг і чистий маркетинговий внесок.</p>
+              </div>
+              <div class="calc-presets" id="calcPresets" aria-label="Швидкі сценарії">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <div class="calc-grid">
+              <div class="calc-sliders">
+                <div class="slider-item">
+                  <div class="slider-label">
+                    <label for="slLandings">Кількість активних лендінгів</label>
+                    <output id="outLandings" for="slLandings">15</output>
+                  </div>
+                  <input type="range" id="slLandings" min="1" max="30" step="1" value="15">
+                </div>
+
+                <div class="slider-item">
+                  <div class="slider-label">
+                    <label for="slBudget" id="lblBudget">Середній денний бюджет на 1 лендінг ($/день)</label>
+                    <output id="outBudget" for="slBudget">$20</output>
+                  </div>
+                  <input type="range" id="slBudget" min="10" max="60" step="1" value="20">
+                </div>
+
+                <div class="slider-item">
+                  <div class="slider-label">
+                    <label for="slCpl" id="lblCpl">Прогнозний CPL ($ за заявку)</label>
+                    <output id="outCpl" for="slCpl">$7.50</output>
+                  </div>
+                  <input type="range" id="slCpl" min="4.5" max="18.0" step="0.25" value="7.5">
+                </div>
+
+                <div class="slider-item">
+                  <div class="slider-label">
+                    <label for="slCr">Конверсія Лід → Продаж у Bitrix24 (%)</label>
+                    <output id="outCr" for="slCr">42%</output>
+                  </div>
+                  <input type="range" id="slCr" min="15" max="65" step="1" value="42">
+                </div>
+
+                <div class="slider-item">
+                  <div class="slider-label">
+                    <label for="slCheck" id="lblCheck">Середній чек замовлення (₴)</label>
+                    <output id="outCheck" for="slCheck">23 500 ₴</output>
+                  </div>
+                  <input type="range" id="slCheck" min="12000" max="65000" step="500" value="23500">
+                </div>
+
+                <div class="slider-item">
+                  <div class="slider-label">
+                    <label for="slMargin">Середня валова маржа компанії (%)</label>
+                    <output id="outMargin" for="slMargin">24%</output>
+                  </div>
+                  <input type="range" id="slMargin" min="15" max="38" step="1" value="24">
+                </div>
+
+                <div id="calcWarning" class="calc-warning" hidden>
+                  При бюджеті понад <strong>$35/день</strong> на одному лендінгу очікується ріст частоти (Frequency &gt; 2.8) та здорожчання CPL — зазвичай вигідніше додати ще один лендінг у сітку.
+                </div>
+              </div>
+
+              <div class="calc-results" id="calcResults">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== MODULE 6: EXECUTIVE DIGEST & BOGEMIA.UA SYNC ==================== -->
+        <section id="sec-digest" class="section-block two-col-grid two-col-grid--equal" aria-labelledby="digestHeading">
+          <div class="card-panel">
+            <div class="panel-head panel-head--compact">
+              <div>
+                <span class="kicker">Модуль 6 · Управлінське AI-зведення</span>
+                <h2 id="digestHeading" class="panel-title">Точки росту та сигнали уваги</h2>
+              </div>
+              <span class="panel-meta">Оновлено 14.12.2026</span>
+            </div>
+
+            <div class="digest-group">
+              <h3 class="digest-subhead digest-subhead--positive">3 головні точки росту</h3>
+              <div class="digest-cards" id="digestGrowthList"></div>
+            </div>
+
+            <div class="digest-group">
+              <h3 class="digest-subhead digest-subhead--warn">2 сигнали уваги</h3>
+              <div class="digest-cards" id="digestAttentionList"></div>
+            </div>
+          </div>
+
+          <div class="card-panel">
+            <div class="panel-head panel-head--compact">
+              <div>
+                <span class="kicker">Синхронізація інфраструктури</span>
+                <h2 class="panel-title">Паралельне оновлення bogemia.ua</h2>
+              </div>
+              <span class="seo-pill">100% збереження SEO-URL</span>
+            </div>
+            <p class="panel-subdesc">Успішно перевірені на рекламі звʼязки з піддоменів <code>*.bogemia.ua</code> переносяться у постійні сторінки серій основного сайту без втрати органічного трафіку.</p>
+
+            <div class="sync-list" id="bogemiaSyncList">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <strong>BOGEMIA · Єдиний центр аналітики лендінгів та продажів</strong>
+          <span>ТзОВ «КОМПАНІЯ БОГЕМІЯ» · Офіційний імпорт європейської теплотехніки з 1998 року</span>
+        </div>
+        <div class="footer-meta">
+          <span>Архітектура та AI-аналітика: <strong>V Brothers AI Consulting</strong></span>
+          <span>Захищений тестовий контур · Індексацію заборонено</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== MODULE 3: LANDING DRILL-DOWN DRAWER ==================== -->
+  <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+  <aside id="landingDrawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" hidden>
+    <div class="drawer-header">
+      <div class="drawer-head-main">
+        <div class="drawer-badges" id="drawerBadges"></div>
+        <h2 id="drawerTitle" class="drawer-title"></h2>
+        <div class="drawer-subrow">
+          <a id="drawerDomainLink" href="#" target="_blank" rel="noopener noreferrer" class="drawer-domain"></a>
+          <span id="drawerNote" class="drawer-note"></span>
+        </div>
+      </div>
+      <button type="button" id="closeDrawerBtn" class="btn-icon-close" aria-label="Закрити деталізацію">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="drawerBody">
+      <!-- Populated dynamically -->
+    </div>
+  </aside>
+
+  <!-- ==================== LIVE API ARCHITECTURE MODAL ==================== -->
+  <div id="archModalBackdrop" class="modal-backdrop" hidden>
+    <div id="archModal" class="modal-card" role="dialog" aria-modal="true" aria-labelledby="archModalTitle">
+      <div class="modal-head">
+        <div>
+          <span class="kicker">Data Adapter Layer · Безпека без ключів у браузері</span>
+          <h2 id="archModalTitle" class="panel-title">Архітектура Live-інтеграції (Meta + Google + TikTok + Bitrix24)</h2>
+        </div>
+        <button type="button" id="closeArchBtn" class="btn-icon-close" aria-label="Закрити вікно">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p class="arch-intro">Цей публічний стенд на GitHub Pages працює на ізольованому шарі <code>BogemiaDataService</code> у режимі <strong>Demo</strong>. Усі реальні токени Meta, Google, TikTok та вебхуки Bitrix24 зберігаються виключно на хостингу <code>adm.tools</code> поза веб-доступом.</p>
+
+        <div class="arch-diagram">
+          <div class="arch-node">
+            <span class="arch-node-tag">1. Джерела заявок</span>
+            <strong>Лендінги *.bogemia.ua</strong>
+            <small>Unified Lead Router (send-lead.php + leads.jsonl + Make.com) з UTM та quiz_answers</small>
+          </div>
+          <div class="arch-arrow" aria-hidden="true">&rarr;</div>
+          <div class="arch-node">
+            <span class="arch-node-tag">2. CRM та Реклама</span>
+            <strong>Bitrix24 + Ad APIs</strong>
+            <small>crm.lead.list / crm.deal.list + Meta Marketing, TikTok Ads, Google Ads API</small>
+          </div>
+          <div class="arch-arrow" aria-hidden="true">&rarr;</div>
+          <div class="arch-node arch-node--highlight">
+            <span class="arch-node-tag">3. Серверний шлюз adm.tools</span>
+            <strong>api/metrics.php (JSON)</strong>
+            <small>Кеш 10 хв, агрегація без ПІБ клієнтів, авторизація Bearer</small>
+          </div>
+          <div class="arch-arrow" aria-hidden="true">&rarr;</div>
+          <div class="arch-node">
+            <span class="arch-node-tag">4. UI Власника</span>
+            <strong>dashboard.bogemia.ua</strong>
+            <small>Перемикач Demo / Live API без зміни інтерфейсу</small>
+          </div>
+        </div>
+
+        <div class="arch-config-box">
+          <h3>Налаштування джерела даних</h3>
+          <div class="arch-mode-row">
+            <label class="arch-radio">
+              <input type="radio" name="adapterMode" value="demo" checked>
+              <span><strong>Demo-дані (стенд)</strong> — безпечний автономний макет на базі фактів пілоту</span>
+            </label>
+            <label class="arch-radio">
+              <input type="radio" name="adapterMode" value="live">
+              <span><strong>Live API (adm.tools)</strong> — живий запит до серверного агрегатора Bogemia</span>
+            </label>
+          </div>
+
+          <div class="arch-endpoint-row">
+            <label for="liveEndpointInput">HTTPS-ендпоінт PHP-агрегатора:</label>
+            <input type="url" id="liveEndpointInput" class="input-control" value="https://dashboard-api.bogemia.ua/api/metrics.php" placeholder="https://dashboard-api.bogemia.ua/api/metrics.php">
+          </div>
+
+          <div class="arch-actions">
+            <button type="button" id="saveAdapterBtn" class="btn btn-dark">Застосувати режим</button>
+            <span class="arch-hint">При недоступності бойового API автоматично спрацює резерв Demo-даних.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./assets/js/dashboard-data.js?v=2026_12_14_1"></script>
+  <script src="./assets/js/data-service.js?v=2026_12_14_1"></script>
+  <script src="./assets/js/dashboard.js?v=2026_12_14_1"></script>
+</body>
+</html>
