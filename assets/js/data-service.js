@@ -118,10 +118,10 @@ window.BogemiaDataService = (function () {
       var mln = (val / 1000000).toFixed(2).replace('.', ',');
       return currency === 'UAH' ? mln + ' млн ₴' : '$' + mln + 'M';
     }
-    var hasDecimals = currency === 'USD' && Math.abs(val) < 100 && Math.abs(val - Math.round(val)) > 0.005;
+    var hasDecimals = currency === 'USD' && Math.abs(val) < 1000 && Math.abs(val - Math.round(val)) > 0.005;
     var formatted = Math.round(val).toLocaleString('uk-UA');
     if (hasDecimals) {
-      formatted = val.toFixed(2).replace('.', ',');
+      formatted = val.toFixed(2);
     }
     return currency === 'UAH' ? formatted + ' ' + symbol : symbol + formatted;
   }

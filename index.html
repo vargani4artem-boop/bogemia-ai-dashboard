@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/dashboard.css?v=2026_12_14_1">
+  <link rel="stylesheet" href="./assets/css/dashboard.css?v=2026_12_16_1">
 </head>
 <body class="is-locked">
 
@@ -88,7 +88,7 @@
         <div class="topbar-actions">
           <button type="button" id="openArchBtn" class="mode-badge">
             <span class="mode-dot" aria-hidden="true"></span>
-            <span id="modeBadgeText">Режим: Демо-дані (архітектурний стенд)</span>
+            <span id="modeBadgeText">Зріз фактів: Meta 04–14.12 · GA4 16.12</span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
           </button>
 
@@ -105,13 +105,13 @@
       <div class="container control-bar-inner">
         <div class="control-left">
           <div class="segmented" role="tablist" aria-label="Період аналітики" id="periodTabs">
-            <button type="button" class="seg-btn" data-period="today" role="tab" aria-selected="false">Сьогодні</button>
-            <button type="button" class="seg-btn" data-period="7d" role="tab" aria-selected="false">7 днів</button>
-            <button type="button" class="seg-btn active" data-period="14d" role="tab" aria-selected="true">14 днів</button>
+            <button type="button" class="seg-btn" data-period="today" role="tab" aria-selected="false">11–14.12</button>
+            <button type="button" class="seg-btn" data-period="7d" role="tab" aria-selected="false">04–10.12</button>
+            <button type="button" class="seg-btn active" data-period="14d" role="tab" aria-selected="true">04–14.12</button>
             <button type="button" class="seg-btn" data-period="30d" role="tab" aria-selected="false">30 днів</button>
             <button type="button" class="seg-btn" data-period="all" role="tab" aria-selected="false">Увесь період</button>
           </div>
-          <span class="period-caption" id="periodCaption">01.12 – 14.12.2026</span>
+          <span class="period-caption" id="periodCaption">Meta 04–14.12 · GA4 16.12</span>
         </div>
 
         <div class="control-right">
@@ -149,12 +149,17 @@
           <div class="section-header-row">
             <div>
               <h1 id="kpiSectionHeading" class="page-heading">Пульт контролю власника</h1>
-              <p class="page-subheading">Синхронізація рекламних кабінетів (Meta, TikTok, Google) із наскрізними продажами Bitrix24 за обраний період.</p>
+              <p class="page-subheading">Фактичні показники кампаній Bogemia (Meta Ads B2C, GA4, резервні логи сайтів) та наскрізний контур Bitrix24.</p>
             </div>
             <div class="sync-stamp">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
-              <span id="lastSyncLabel">Оновлено: 14.12.2026, 09:30</span>
+              <span id="lastSyncLabel">Оновлено: Meta 04–14.12 · GA4/логи 16.12</span>
             </div>
+          </div>
+
+          <div class="snapshot-banner" id="snapshotBanner" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+            <span id="snapshotBannerText"></span>
           </div>
 
           <div class="kpi-grid" id="kpiGrid">
@@ -179,7 +184,7 @@
           <div class="matrix-toolbar">
             <div class="filter-pills" role="tablist" aria-label="Категорії лендінгів" id="segmentTabs">
               <button type="button" class="pill-btn active" data-segment="all">Усі лендінги <span class="pill-count" data-count-for="all">12</span></button>
-              <button type="button" class="pill-btn" data-segment="active_ads">Активні в рекламі <span class="pill-count" data-count-for="active_ads">4</span></button>
+              <button type="button" class="pill-btn" data-segment="active_ads">Активні в рекламі <span class="pill-count" data-count-for="active_ads">3</span></button>
               <button type="button" class="pill-btn" data-segment="b2c">B2C Обладнання <span class="pill-count" data-count-for="b2c">10</span></button>
               <button type="button" class="pill-btn" data-segment="b2b">B2B Партнерство <span class="pill-count" data-count-for="b2b">2</span></button>
               <button type="button" class="pill-btn" data-segment="wave1_prep">Хвиля №1 (Підготовка) <span class="pill-count" data-count-for="wave1_prep">5</span></button>
@@ -232,8 +237,8 @@
                   <th class="num sortable" data-sort="ctr">Кліки / CTR</th>
                   <th class="num sortable" data-sort="leads">Ліди</th>
                   <th class="num sortable" data-sort="cpl">CPL</th>
-                  <th class="num sortable" data-sort="sales">Воронка Bitrix24</th>
-                  <th class="num sortable" data-sort="revenue">CR% / Виторг</th>
+                  <th class="num sortable" data-sort="sales">Статус CRM / Логи</th>
+                  <th class="num sortable" data-sort="revenue">Орієнтир / Виторг</th>
                   <th>AI-рекомендація</th>
                 </tr>
               </thead>
@@ -259,11 +264,11 @@
             <div class="panel-head panel-head--compact">
               <div>
                 <span class="kicker">Модуль 4 · Наскрізна аналітика</span>
-                <h2 id="funnelHeading" class="panel-title">Воронка продажів Bitrix24</h2>
+                <h2 id="funnelHeading" class="panel-title">Воронка: Meta → Сайт → Звернення → Bitrix24</h2>
               </div>
               <div class="sla-pill" id="slaPill">
                 <span class="sla-dot"></span>
-                <span>Реакція на лід: <strong id="slaValue">14 хв</strong> (SLA ≤ 15 хв)</span>
+                <span id="slaLabelText">Синхронізація CRM: <strong id="slaValue">Пілот підтверджено</strong></span>
               </div>
             </div>
 
@@ -275,10 +280,10 @@
           <div class="card-panel">
             <div class="panel-head panel-head--compact">
               <div>
-                <span class="kicker">Зворотний звʼязок CRM</span>
-                <h2 class="panel-title">Причини відмов у Bitrix24</h2>
+                <span class="kicker" id="reasonsKicker">Діагностика втрат і вузьких місць</span>
+                <h2 class="panel-title" id="reasonsTitle">Аудит воронки та статус Bitrix24</h2>
               </div>
-              <span class="panel-meta" id="rejectTotalLabel">Усього закрито без продажу</span>
+              <span class="panel-meta" id="rejectTotalLabel">5 фактичних сигналів</span>
             </div>
 
             <div class="reasons-list" id="reasonsList">
@@ -305,7 +310,7 @@
                   <span class="strategy-tag strategy-tag--amber">Стратегія А · Вертикальний розгін</span>
                   <h3>Підняття бюджету на 1–3 хітах ($20 → $50/д)</h3>
                 </div>
-                <p>Після перетину <strong>$35/день</strong> на одному вузькому сегменті частота показів (<code>Frequency</code>) швидко перевищує <strong>2.8</strong>. Аудиторія вигорає за 10–14 днів, а CPL зростає з <strong>$6.80</strong> до <strong>$11.90</strong>.</p>
+                <p>Порівняльна модель (орієнтир на пілоті Ferroli AS1): після перетину <strong>$35/день</strong> на одному вузькому сегменті частота показів (<code>Frequency</code>) перевищує <strong>2.8</strong>, а CPL зростає з <strong>$7.83</strong> до <strong>$13.20</strong>.</p>
                 <div class="strategy-metrics" id="verticalStepsRow">
                   <!-- Populated dynamically -->
                 </div>
@@ -316,10 +321,10 @@
                   <span class="strategy-tag strategy-tag--green">Стратегія Б · Горизонтальна сітка (рекомендовано)</span>
                   <h3>Конвеєр з 15–20 серій × $20–25/день</h3>
                 </div>
-                <p>Кожен лендінг забирає «гарячий верх» своєї товарної ніші без самоконкуренції в аукціоні Meta/Google. Середня частота тримається на рівні <strong>1.82</strong>, CPL — <strong>$7.35</strong>, плюс спрацьовує B2B-ефект попиту на всю лінійку.</p>
+                <p>Прогнозна модель масштабування: кожен лендінг забирає «гарячий верх» своєї товарної ніші без самоконкуренції в аукціоні Meta/Google (зараз працює 3 B2C-лендінги із бюджетом $56/день).</p>
                 <div class="strategy-metrics">
                   <div class="mini-stat"><span>Середня Frequency</span><strong>1.82</strong></div>
-                  <div class="mini-stat"><span>Середній CPL</span><strong>$7.35</strong></div>
+                  <div class="mini-stat"><span>Орієнтир CPL</span><strong>$8.20</strong></div>
                   <div class="mini-stat"><span>Конверсія Bitrix24</span><strong>44%</strong></div>
                 </div>
               </article>
@@ -334,7 +339,7 @@
                 </div>
                 <div class="chart-legend">
                   <span class="leg-item"><i class="leg-line leg-line--dark"></i> CPL ($)</span>
-                  <span class="leg-item"><i class="leg-line leg-line--amber"></i> Порог Frequency 2.8</span>
+                  <span class="leg-item"><i class="leg-line leg-line--amber"></i> Поріг Frequency 2.8</span>
                 </div>
               </div>
               <div id="scalingChartContainer" class="svg-chart-box" aria-label="Графік залежності CPL від денного бюджету"></div>
@@ -358,9 +363,9 @@
                 <div class="slider-item">
                   <div class="slider-label">
                     <label for="slLandings">Кількість активних лендінгів</label>
-                    <output id="outLandings" for="slLandings">15</output>
+                    <output id="outLandings" for="slLandings">10</output>
                   </div>
-                  <input type="range" id="slLandings" min="1" max="30" step="1" value="15">
+                  <input type="range" id="slLandings" min="1" max="30" step="1" value="10">
                 </div>
 
                 <div class="slider-item">
@@ -374,9 +379,9 @@
                 <div class="slider-item">
                   <div class="slider-label">
                     <label for="slCpl" id="lblCpl">Прогнозний CPL ($ за заявку)</label>
-                    <output id="outCpl" for="slCpl">$7.50</output>
+                    <output id="outCpl" for="slCpl">$8.50</output>
                   </div>
-                  <input type="range" id="slCpl" min="4.5" max="18.0" step="0.25" value="7.5">
+                  <input type="range" id="slCpl" min="4.5" max="18.0" step="0.25" value="8.5">
                 </div>
 
                 <div class="slider-item">
@@ -390,9 +395,9 @@
                 <div class="slider-item">
                   <div class="slider-label">
                     <label for="slCheck" id="lblCheck">Середній чек замовлення (₴)</label>
-                    <output id="outCheck" for="slCheck">23 500 ₴</output>
+                    <output id="outCheck" for="slCheck">24 500 ₴</output>
                   </div>
-                  <input type="range" id="slCheck" min="12000" max="65000" step="500" value="23500">
+                  <input type="range" id="slCheck" min="12000" max="65000" step="500" value="24500">
                 </div>
 
                 <div class="slider-item">
@@ -423,7 +428,7 @@
                 <span class="kicker">Модуль 6 · Управлінське AI-зведення</span>
                 <h2 id="digestHeading" class="panel-title">Точки росту та сигнали уваги</h2>
               </div>
-              <span class="panel-meta">Оновлено 14.12.2026</span>
+              <span class="panel-meta">Оновлено 16.12.2026</span>
             </div>
 
             <div class="digest-group">
@@ -432,7 +437,7 @@
             </div>
 
             <div class="digest-group">
-              <h3 class="digest-subhead digest-subhead--warn">2 сигнали уваги</h3>
+              <h3 class="digest-subhead digest-subhead--warn">3 сигнали уваги</h3>
               <div class="digest-cards" id="digestAttentionList"></div>
             </div>
           </div>
@@ -507,7 +512,7 @@
       </div>
 
       <div class="modal-body">
-        <p class="arch-intro">Цей публічний стенд на GitHub Pages працює на ізольованому шарі <code>BogemiaDataService</code> у режимі <strong>Demo</strong>. Усі реальні токени Meta, Google, TikTok та вебхуки Bitrix24 зберігаються виключно на хостингу <code>adm.tools</code> поза веб-доступом.</p>
+        <p class="arch-intro">Цей захищений стенд на GitHub Pages показує <strong>підтверджений зріз реальних даних</strong> із проєктних чатів Bogemia (Meta Ads до 14.12, GA4 та логи сайтів на 16.12, без ПІБ клієнтів і токенів). Після розгортання <code>api/metrics.php</code> на хостингу <code>adm.tools</code> перемикач переводить дашборд у режим щоденного автооновлення <strong>Live API</strong> (Meta + Google + TikTok + Bitrix24).</p>
 
         <div class="arch-diagram">
           <div class="arch-node">
@@ -540,7 +545,7 @@
           <div class="arch-mode-row">
             <label class="arch-radio">
               <input type="radio" name="adapterMode" value="demo" checked>
-              <span><strong>Demo-дані (стенд)</strong> — безпечний автономний макет на базі фактів пілоту</span>
+              <span><strong>Зріз фактів (GitHub Pages)</strong> — підтверджені дані проєктів (Meta 04–14.12 · GA4/логи 16.12)</span>
             </label>
             <label class="arch-radio">
               <input type="radio" name="adapterMode" value="live">
@@ -562,8 +567,8 @@
     </div>
   </div>
 
-  <script src="./assets/js/dashboard-data.js?v=2026_12_14_1"></script>
-  <script src="./assets/js/data-service.js?v=2026_12_14_1"></script>
-  <script src="./assets/js/dashboard.js?v=2026_12_14_1"></script>
+  <script src="./assets/js/dashboard-data.js?v=2026_12_16_1"></script>
+  <script src="./assets/js/data-service.js?v=2026_12_16_1"></script>
+  <script src="./assets/js/dashboard.js?v=2026_12_16_1"></script>
 </body>
 </html>
