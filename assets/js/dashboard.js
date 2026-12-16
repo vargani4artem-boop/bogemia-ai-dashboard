@@ -152,7 +152,7 @@
       modeText.textContent = 'Режим: Live API (adm.tools)';
     } else {
       modeBadge.classList.remove('is-live');
-      modeText.textContent = 'Зріз фактів: Meta 04–14.12 · GA4 16.12';
+      modeText.textContent = 'Зріз 16.12: Meta Live + GA4 Ferroli';
     }
 
     var snapBanner = qs('#snapshotBanner');
@@ -828,7 +828,7 @@
       ];
     } else {
       stages = [
-        { name: '1. Покази реклами (Meta B2C Бойлери)', count: totals.impressions, countLabel: totals.impressions.toLocaleString('uk-UA'), note: 'Зріз Meta 04–14.12 (3 активні B2C)', green: false },
+        { name: '1. Покази реклами (Meta B2C Бойлери)', count: totals.impressions, countLabel: totals.impressions.toLocaleString('uk-UA'), note: 'Живий зріз Meta 16.12 (4 активні кампанії)', green: false },
         { name: '2. Кліки по посиланню (Link Clicks)', count: totals.clicks, countLabel: totals.clicks.toLocaleString('uk-UA'), note: totals.impressions > 0 ? 'CTR ' + ((totals.clicks / totals.impressions) * 100).toFixed(2) + '% (старий кабінет: 0.73%)' : '', green: false },
         { name: '3. Перегляди лендінгів (LPV)', count: totals.lpv, countLabel: totals.lpv.toLocaleString('uk-UA'), note: totals.clicks > 0 ? 'Дохідність кліку ' + ((totals.lpv / totals.clicks) * 100).toFixed(1) + '%' : '', green: false },
         { name: '4. Заявки та дзвінки (Пікселі сайтів + GA4)', count: totalTouches, countLabel: totalTouches.toLocaleString('uk-UA'), note: 'Форм по пікселях: ' + totals.pixelLeads + ' · Кліки тел. GA4: ' + totals.phoneClicks, green: false },
