@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/dashboard.css?v=2026_12_16_3">
+  <link rel="stylesheet" href="./assets/css/dashboard.css?v=2026_12_16_4">
 </head>
 <body class="is-locked">
 
@@ -124,8 +124,8 @@
             <a href="#sec-matrix" class="anchor-link">Лендінги</a>
             <a href="#sec-google-ads" class="anchor-link">Google Ads</a>
             <a href="#sec-funnel" class="anchor-link">Воронка</a>
-            <a href="#sec-lab" class="anchor-link">Масштабування</a>
             <a href="#sec-digest" class="anchor-link">AI-рішення</a>
+            <a href="#sec-lab" class="anchor-link">Модель</a>
           </nav>
 
           <div class="currency-box">
@@ -154,8 +154,9 @@
         <section class="section-block" aria-labelledby="kpiSectionHeading">
           <div class="section-header-row">
             <div>
-              <h1 id="kpiSectionHeading" class="page-heading">Пульт контролю власника</h1>
-              <p class="page-subheading">Фактичні показники кампаній Bogemia (Meta Ads B2C, GA4, резервні логи сайтів) та наскрізний контур Bitrix24.</p>
+              <span class="kicker">Модуль 1 · Пульт контролю власника</span>
+              <h1 id="kpiSectionHeading" class="page-heading">Зведення за всіма каналами та лендінгами</h1>
+              <p class="page-subheading">Фактичні показники кампаній Bogemia (Meta Ads, Google Ads 692-468-7094 + 715-232-7344, GA4, серверні логи leads.jsonl).</p>
             </div>
             <div class="sync-stamp">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
@@ -197,7 +198,7 @@
               <button type="button" class="pill-btn" data-segment="active_ads">Активні в рекламі <span class="pill-count" data-count-for="active_ads">3</span></button>
               <button type="button" class="pill-btn" data-segment="b2c">B2C Обладнання <span class="pill-count" data-count-for="b2c">10</span></button>
               <button type="button" class="pill-btn" data-segment="b2b">B2B Партнерство <span class="pill-count" data-count-for="b2b">2</span></button>
-              <button type="button" class="pill-btn" data-segment="wave1_prep">Хвиля №1 (Підготовка) <span class="pill-count" data-count-for="wave1_prep">5</span></button>
+              <button type="button" class="pill-btn" data-segment="wave1_prep">Хвиля №1 (Затверджені) <span class="pill-count" data-count-for="wave1_prep">4</span></button>
             </div>
 
             <div class="filter-controls">
@@ -268,27 +269,31 @@
           </div>
         </section>
 
-        <!-- ==================== MODULE 2B: GOOGLE ADS LIVE ACCOUNT ==================== -->
+        <!-- ==================== MODULE 3: GOOGLE ADS LIVE ACCOUNTS ==================== -->
         <section id="sec-google-ads" class="section-block card-panel" aria-labelledby="gadsHeading">
           <div class="panel-head">
             <div>
               <div class="kicker-row">
-                <span class="kicker">Модуль 2Б · Контекстна реклама Google Ads</span>
-                <span class="capacity-pill" id="gadsAccountPill">Bogemia Новий · 715-232-7344 · 04–16.12.2026</span>
+                <span class="kicker">Модуль 3 · Контекстна реклама Google Ads</span>
+                <span class="capacity-pill" id="gadsAccountPill">692-468-7094 (лендінги) + 715-232-7344 (bogemia.ua)</span>
+                <span class="capacity-pill" id="gadsPeriodBadge">GA4: 04–16.12 · 715: 04–16.12</span>
               </div>
-              <h2 id="gadsHeading" class="panel-title">Живі кампанії Google Пошуку та Shopping (bogemia.ua + лендінги)</h2>
+              <h2 id="gadsHeading" class="panel-title">Живі кампанії Google Пошуку та Shopping (з урахуванням +20% ПДВ)</h2>
             </div>
-            <p class="panel-hint">Фактичні витрати Google Ads без ПДВ 20% (перемикач валюти <code>USD / UAH</code> перераховує таблицю автоматично).</p>
+            <p class="panel-hint">Перемикач <code>+20% ПДВ</code> дозволяє миттєво звіряти реальні грошові витрати з чистими цифрами в інтерфейсі Google Ads.</p>
           </div>
 
           <div class="gads-summary-strip" id="gadsSummaryStrip"></div>
 
-          <div class="matrix-toolbar" style="margin-bottom:14px;">
+          <div class="gads-toolbar">
             <div class="filter-pills" role="tablist" aria-label="Фільтр кампаній Google Ads" id="gadsFilterTabs">
-              <button type="button" class="pill-btn active" data-gads-group="all">Усі топ-кампанії</button>
+              <button type="button" class="pill-btn active" data-gads-group="all">Усі кампанії</button>
+              <button type="button" class="pill-btn" data-gads-group="landings">Нові лендінги (692)</button>
               <button type="button" class="pill-btn" data-gads-group="drazice">Dražice / DZD</button>
               <button type="button" class="pill-btn" data-gads-group="boilers">Atmos / Котли / Загальні</button>
-              <button type="button" class="pill-btn" data-gads-group="landings">Лендінги (Пауза)</button>
+            </div>
+            <div class="gads-right-controls">
+              <button type="button" id="vatToggleBtn" class="vat-toggle-btn is-active" aria-pressed="true">+20% ПДВ: Увімк.</button>
             </div>
           </div>
 
@@ -299,10 +304,10 @@
                   <th>Кампанія Google Ads</th>
                   <th>Статус</th>
                   <th class="num">Бюджет / д</th>
-                  <th class="num">Витрати</th>
-                  <th class="num">Кліки / CTR</th>
+                  <th class="num" id="gadsCostColHead">Витрати (з ПДВ)</th>
+                  <th class="num">Кліки / Сеанси</th>
                   <th class="num">Конверсії</th>
-                  <th class="num">Ціна конв. (CPA)</th>
+                  <th class="num" id="gadsCpaColHead">CPA (з ПДВ)</th>
                   <th>Управлінський висновок</th>
                 </tr>
               </thead>
@@ -349,140 +354,12 @@
           </div>
         </section>
 
-        <!-- ==================== MODULE 5: SCALING LAB & OWNER CALCULATOR ==================== -->
-        <section id="sec-lab" class="section-block card-panel" aria-labelledby="labHeading">
-          <div class="panel-head">
-            <div>
-              <span class="kicker">Модуль 5 · Лабораторія гіпотез і бюджету</span>
-              <h2 id="labHeading" class="panel-title">Що вигідніше: розгін 1–3 хітів ($40–50/д) чи сітка з 15–20 серій ($20/д)?</h2>
-            </div>
-            <p class="panel-hint">Порівняння аукціонної втоми креативів та інтерактивний прогнозатор прибутку на основі фактичної економіки Bogemia.</p>
-          </div>
-
-          <div class="lab-comparison-grid">
-            <!-- Strategy Cards + SVG Comparison Chart -->
-            <div class="lab-strategies">
-              <article class="strategy-card strategy-card--warn">
-                <div class="strategy-head">
-                  <span class="strategy-tag strategy-tag--amber">Стратегія А · Вертикальний розгін</span>
-                  <h3>Підняття бюджету на 1–3 хітах ($20 → $50/д)</h3>
-                </div>
-                <p>Порівняльна модель (орієнтир на пілоті Ferroli AS1): після перетину <strong>$35/день</strong> на одному вузькому сегменті частота показів (<code>Frequency</code>) перевищує <strong>2.8</strong>, а CPL зростає з <strong>$7.83</strong> до <strong>$13.20</strong>.</p>
-                <div class="strategy-metrics" id="verticalStepsRow">
-                  <!-- Populated dynamically -->
-                </div>
-              </article>
-
-              <article class="strategy-card strategy-card--ok">
-                <div class="strategy-head">
-                  <span class="strategy-tag strategy-tag--green">Стратегія Б · Горизонтальна сітка (рекомендовано)</span>
-                  <h3>Конвеєр з 15–20 серій × $20–25/день</h3>
-                </div>
-                <p>Прогнозна модель масштабування: кожен лендінг забирає «гарячий верх» своєї товарної ніші без самоконкуренції в аукціоні Meta/Google (зараз працює 3 B2C-лендінги із бюджетом $56/день).</p>
-                <div class="strategy-metrics">
-                  <div class="mini-stat"><span>Середня Frequency</span><strong>1.82</strong></div>
-                  <div class="mini-stat"><span>Орієнтир CPL</span><strong>$8.20</strong></div>
-                  <div class="mini-stat"><span>Конверсія Bitrix24</span><strong>44%</strong></div>
-                </div>
-              </article>
-            </div>
-
-            <!-- SVG Curve Chart: CPL vs Daily Budget -->
-            <div class="lab-chart-card">
-              <div class="chart-card-head">
-                <div>
-                  <h3>Динаміка CPL ($) і Частоти показів при рості бюджету</h3>
-                  <p>Модель насичення аудиторії на 1 лендінг у містах 100 тис.+</p>
-                </div>
-                <div class="chart-legend">
-                  <span class="leg-item"><i class="leg-line leg-line--dark"></i> CPL ($)</span>
-                  <span class="leg-item"><i class="leg-line leg-line--amber"></i> Поріг Frequency 2.8</span>
-                </div>
-              </div>
-              <div id="scalingChartContainer" class="svg-chart-box" aria-label="Графік залежності CPL від денного бюджету"></div>
-            </div>
-          </div>
-
-          <!-- Interactive Owner Forecast Calculator -->
-          <div class="calculator-shell">
-            <div class="calc-head">
-              <div>
-                <h3>Калькулятор-прогнозатор масштабування на місяць (30 днів)</h3>
-                <p>Змінюйте кількість лендінгів і параметри воронки, щоб побачити прогнозований виторг і чистий маркетинговий внесок.</p>
-              </div>
-              <div class="calc-presets" id="calcPresets" aria-label="Швидкі сценарії">
-                <!-- Populated dynamically -->
-              </div>
-            </div>
-
-            <div class="calc-grid">
-              <div class="calc-sliders">
-                <div class="slider-item">
-                  <div class="slider-label">
-                    <label for="slLandings">Кількість активних лендінгів</label>
-                    <output id="outLandings" for="slLandings">10</output>
-                  </div>
-                  <input type="range" id="slLandings" min="1" max="30" step="1" value="10">
-                </div>
-
-                <div class="slider-item">
-                  <div class="slider-label">
-                    <label for="slBudget" id="lblBudget">Середній денний бюджет на 1 лендінг ($/день)</label>
-                    <output id="outBudget" for="slBudget">$20</output>
-                  </div>
-                  <input type="range" id="slBudget" min="10" max="60" step="1" value="20">
-                </div>
-
-                <div class="slider-item">
-                  <div class="slider-label">
-                    <label for="slCpl" id="lblCpl">Прогнозний CPL ($ за заявку)</label>
-                    <output id="outCpl" for="slCpl">$8.50</output>
-                  </div>
-                  <input type="range" id="slCpl" min="4.5" max="18.0" step="0.25" value="8.5">
-                </div>
-
-                <div class="slider-item">
-                  <div class="slider-label">
-                    <label for="slCr">Конверсія Лід → Продаж у Bitrix24 (%)</label>
-                    <output id="outCr" for="slCr">42%</output>
-                  </div>
-                  <input type="range" id="slCr" min="15" max="65" step="1" value="42">
-                </div>
-
-                <div class="slider-item">
-                  <div class="slider-label">
-                    <label for="slCheck" id="lblCheck">Середній чек замовлення (₴)</label>
-                    <output id="outCheck" for="slCheck">24 500 ₴</output>
-                  </div>
-                  <input type="range" id="slCheck" min="12000" max="65000" step="500" value="24500">
-                </div>
-
-                <div class="slider-item">
-                  <div class="slider-label">
-                    <label for="slMargin">Середня валова маржа компанії (%)</label>
-                    <output id="outMargin" for="slMargin">24%</output>
-                  </div>
-                  <input type="range" id="slMargin" min="15" max="38" step="1" value="24">
-                </div>
-
-                <div id="calcWarning" class="calc-warning" hidden>
-                  При бюджеті понад <strong>$35/день</strong> на одному лендінгу очікується ріст частоти (Frequency &gt; 2.8) та здорожчання CPL — зазвичай вигідніше додати ще один лендінг у сітку.
-                </div>
-              </div>
-
-              <div class="calc-results" id="calcResults">
-                <!-- Populated dynamically -->
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- ==================== MODULE 6: EXECUTIVE DIGEST & BOGEMIA.UA SYNC ==================== -->
+        <!-- ==================== MODULE 5: EXECUTIVE DIGEST & BOGEMIA.UA SYNC ==================== -->
         <section id="sec-digest" class="section-block two-col-grid two-col-grid--equal" aria-labelledby="digestHeading">
           <div class="card-panel">
             <div class="panel-head panel-head--compact">
               <div>
-                <span class="kicker">Модуль 6 · Управлінське AI-зведення</span>
+                <span class="kicker">Модуль 5 · Управлінське AI-зведення</span>
                 <h2 id="digestHeading" class="panel-title">Точки росту та сигнали уваги</h2>
               </div>
               <span class="panel-meta">Оновлено 16.12.2026</span>
@@ -503,14 +380,145 @@
             <div class="panel-head panel-head--compact">
               <div>
                 <span class="kicker">Синхронізація інфраструктури</span>
-                <h2 class="panel-title">Паралельне оновлення bogemia.ua</h2>
+                <h2 class="panel-title">Паралельне оновлення та Хвиля №1</h2>
               </div>
               <span class="seo-pill">100% збереження SEO-URL</span>
             </div>
-            <p class="panel-subdesc">Успішно перевірені на рекламі звʼязки з піддоменів <code>*.bogemia.ua</code> переносяться у постійні сторінки серій основного сайту без втрати органічного трафіку.</p>
+            <p class="panel-subdesc">Статус діючих лендінгів, затверджених піддоменів Хвилі №1 (<code>ferroli-rrt</code>, <code>atmos-dc</code>, <code>drazice-ntr</code>, <code>drazice-combi</code>) та переїзду дашборду на <code>adm.tools</code>.</p>
 
             <div class="sync-list" id="bogemiaSyncList">
               <!-- Populated dynamically -->
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== MODULE 6: THEORETICAL SCALING MODEL (COLLAPSED BY DEFAULT) ==================== -->
+        <section id="sec-lab" class="section-block card-panel" aria-labelledby="labHeading">
+          <div class="model-collapse-head">
+            <div>
+              <div class="kicker-row">
+                <span class="kicker">Модуль 6 · Теоретична модель масштабування</span>
+                <span class="model-disclaimer-pill">Симулятор планування · Не фактичний дохід</span>
+              </div>
+              <h2 id="labHeading" class="panel-title">Моделювання бюджету: розгін 1–3 хітів ($40–50/д) vs сітка серій ($20/д)</h2>
+              <p class="panel-hint" style="margin-top:4px;max-width:none;">За замовчуванням приховано, щоб чітко відокремлювати фактичну статистику від гіпотетичних розрахунків планування.</p>
+            </div>
+            <button type="button" id="toggleLabBtn" class="btn-toggle-model" aria-expanded="false" aria-controls="labCollapsibleBody">
+              <span>Відкрити теоретичний калькулятор</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+          </div>
+
+          <div id="labCollapsibleBody" class="lab-collapsible-body" hidden>
+            <div class="lab-comparison-grid">
+              <!-- Strategy Cards + SVG Comparison Chart -->
+              <div class="lab-strategies">
+                <article class="strategy-card strategy-card--warn">
+                  <div class="strategy-head">
+                    <span class="strategy-tag strategy-tag--amber">Стратегія А · Вертикальний розгін (модель)</span>
+                    <h3>Підняття бюджету на 1–3 хітах ($20 → $50/д)</h3>
+                  </div>
+                  <p>Теоретична крива (орієнтир пілоту Ferroli AS1): після <strong>$35/день</strong> на вузькому сегменті частота показів (<code>Frequency</code>) перевищує <strong>2.8</strong>, а розрахунковий CPL зростає з <strong>$7.83</strong> до <strong>$13.20</strong>.</p>
+                  <div class="strategy-metrics" id="verticalStepsRow"></div>
+                </article>
+
+                <article class="strategy-card strategy-card--ok">
+                  <div class="strategy-head">
+                    <span class="strategy-tag strategy-tag--green">Стратегія Б · Горизонтальна сітка (модель)</span>
+                    <h3>Конвеєр серій × $20/день без самоконкуренції</h3>
+                  </div>
+                  <p>Планова модель: кожен лендінг забирає гарячий попит у своїй товарній ніші без перегріву аукціону (зараз працюють 3 B2C-лендінги із бюджетом $56/день).</p>
+                  <div class="strategy-metrics">
+                    <div class="mini-stat"><span>Модель Frequency</span><strong>1.82</strong></div>
+                    <div class="mini-stat"><span>Орієнтир CPL</span><strong>$8.20</strong></div>
+                    <div class="mini-stat"><span>Орієнтир CR</span><strong>44%</strong></div>
+                  </div>
+                </article>
+              </div>
+
+              <!-- SVG Curve Chart: CPL vs Daily Budget -->
+              <div class="lab-chart-card">
+                <div class="chart-card-head">
+                  <div>
+                    <h3>Теоретична динаміка CPL ($) при рості денного бюджету</h3>
+                    <p>Модель насичення аудиторії на 1 лендінг у містах 100 тис.+</p>
+                  </div>
+                  <div class="chart-legend">
+                    <span class="leg-item"><i class="leg-line leg-line--dark"></i> CPL ($)</span>
+                    <span class="leg-item"><i class="leg-line leg-line--amber"></i> Поріг Frequency 2.8</span>
+                  </div>
+                </div>
+                <div id="scalingChartContainer" class="svg-chart-box" aria-label="Графік залежності CPL від денного бюджету"></div>
+              </div>
+            </div>
+
+            <!-- Interactive Owner Forecast Calculator -->
+            <div class="calculator-shell">
+              <div class="calc-head">
+                <div>
+                  <h3>Теоретичний калькулятор планування на 30 днів (не гарантія продажів)</h3>
+                  <p>Допоміжний інструмент для внутрішнього планування бюджетів Хвилі №1 — усі цифри залежать від фактичної конверсії та залишків на складах.</p>
+                </div>
+                <div class="calc-presets" id="calcPresets" aria-label="Швидкі сценарії"></div>
+              </div>
+
+              <div class="calc-grid">
+                <div class="calc-sliders">
+                  <div class="slider-item">
+                    <div class="slider-label">
+                      <label for="slLandings">Кількість активних лендінгів</label>
+                      <output id="outLandings" for="slLandings">7</output>
+                    </div>
+                    <input type="range" id="slLandings" min="1" max="30" step="1" value="7">
+                  </div>
+
+                  <div class="slider-item">
+                    <div class="slider-label">
+                      <label for="slBudget" id="lblBudget">Середній денний бюджет на 1 лендінг ($/день)</label>
+                      <output id="outBudget" for="slBudget">$20</output>
+                    </div>
+                    <input type="range" id="slBudget" min="10" max="60" step="1" value="20">
+                  </div>
+
+                  <div class="slider-item">
+                    <div class="slider-label">
+                      <label for="slCpl" id="lblCpl">Розрахунковий CPL ($ за заявку)</label>
+                      <output id="outCpl" for="slCpl">$8.50</output>
+                    </div>
+                    <input type="range" id="slCpl" min="4.5" max="18.0" step="0.25" value="8.5">
+                  </div>
+
+                  <div class="slider-item">
+                    <div class="slider-label">
+                      <label for="slCr">Розрахункова конверсія у продаж (%)</label>
+                      <output id="outCr" for="slCr">42%</output>
+                    </div>
+                    <input type="range" id="slCr" min="15" max="65" step="1" value="42">
+                  </div>
+
+                  <div class="slider-item">
+                    <div class="slider-label">
+                      <label for="slCheck" id="lblCheck">Середній чек замовлення (₴)</label>
+                      <output id="outCheck" for="slCheck">24 500 ₴</output>
+                    </div>
+                    <input type="range" id="slCheck" min="12000" max="65000" step="500" value="24500">
+                  </div>
+
+                  <div class="slider-item">
+                    <div class="slider-label">
+                      <label for="slMargin">Розрахункова валова маржа (%)</label>
+                      <output id="outMargin" for="slMargin">24%</output>
+                    </div>
+                    <input type="range" id="slMargin" min="15" max="38" step="1" value="24">
+                  </div>
+
+                  <div id="calcWarning" class="calc-warning" hidden>
+                    При бюджеті понад <strong>$35/день</strong> на одному лендінгу очікується ріст частоти (Frequency &gt; 2.8) та здорожчання CPL — зазвичай вигідніше додати ще один лендінг у сітку.
+                  </div>
+                </div>
+
+                <div class="calc-results" id="calcResults"></div>
+              </div>
             </div>
           </div>
         </section>
@@ -569,7 +577,7 @@
       </div>
 
       <div class="modal-body">
-        <p class="arch-intro">Цей захищений управлінський звіт на GitHub Pages обʼєднує <strong>живий зріз реальних даних</strong> Bogemia (Meta Ads B2C, Google Ads 715-232-7344, Google Analytics 4 та серверні логи без ПІБ клієнтів і секретних ключів). Після розгортання <code>api/metrics.php</code> на хостингу <code>adm.tools</code> перемикач переводить дашборд у режим щоденного автооновлення <strong>Live API</strong> (Meta + Google + TikTok + Bitrix24).</p>
+        <p class="arch-intro">Цей превʼю-контур на GitHub Pages обʼєднує <strong>живий зріз анонімізованих даних</strong> Bogemia (Meta Ads B2C, Google Ads 692-468-7094 + 715-232-7344, GA4 та серверні логи без ПІБ клієнтів і токенів). Як тільки підключаємо живі API (<code>leads_log/leads.jsonl</code>, Meta, Google Ads, Bitrix24), переносимо дашборд на <code>dashboard.bogemia.ua</code> (<code>adm.tools</code>) із <strong>серверною авторизацією</strong> замість PIN у JS.</p>
 
         <div class="arch-diagram">
           <div class="arch-node">
@@ -624,8 +632,8 @@
     </div>
   </div>
 
-  <script src="./assets/js/dashboard-data.js?v=2026_12_16_3"></script>
-  <script src="./assets/js/data-service.js?v=2026_12_16_3"></script>
-  <script src="./assets/js/dashboard.js?v=2026_12_16_3"></script>
+  <script src="./assets/js/dashboard-data.js?v=2026_12_16_4"></script>
+  <script src="./assets/js/data-service.js?v=2026_12_16_4"></script>
+  <script src="./assets/js/dashboard.js?v=2026_12_16_4"></script>
 </body>
 </html>

@@ -13,6 +13,7 @@
   var state = {
     period: '14d',
     currency: 'USD',
+    includeVat: true,
     segment: 'all',
     gadsGroup: 'all',
     search: '',
@@ -403,36 +404,82 @@
     }).join('');
 
     renderFunnelAndRejections(totals, funnelMeta);
-    renderChannelOverview();
+    renderChannelOverview(totals, periodMeta);
   }
 
-  function renderChannelOverview() {
+  function getVatMultiplier() {
+    var vatRate = (state.payload && state.payload.meta && state.payload.meta.googleVatRate) || 0.20;
+    return state.includeVat ? (1 + vatRate) : 1.0;
+  }
+
+  function renderChannelOverview(totals, periodMeta) {
     var grid = qs('#channelOverviewGrid');
-    var items = state.payload.channelOverview || [];
-    if (!grid || items.length === 0) return;
+    var gads = state.payload.googleAdsAccount;
+    if (!grid || !gads) return;
+
+    var vatMult = getVatMultiplier();
+    var vatLabel = state.includeVat ? 'з ПДВ 20%' : 'без ПДВ';
+    var gCostUah = gads.totals.costUahNet * vatMult;
+    var gCpaUah = gads.totals.costPerConvUahNet * vatMult;
+    var metaCtr = totals.impressions > 0 ? ((totals.clicks / totals.impressions) * 100).toFixed(2) : '0.00';
+    var metaLpv = totals.clicks > 0 ? ((totals.lpv / totals.clicks) * 100).toFixed(1) : '0.0';
+    var ga4GoogleSess = periodMeta.ga4FerroliGoogleSessions !== undefined ? periodMeta.ga4FerroliGoogleSessions : 212;
+    var ga4TotalSess = periodMeta.ga4FerroliTotalSessions !== undefined ? periodMeta.ga4FerroliTotalSessions : 1265;
+    var logForms = periodMeta.serverLogForms !== undefined ? periodMeta.serverLogForms : 5;
+    var isSubPeriod = state.period === 'today' || state.period === '7d' || state.period === '30d';
+
+    var items = [
+      {
+        tag: 'Meta Ads · Нові B2C-лендінги (' + periodMeta.label + ')',
+        title: 'Кабінет B2C Бойлери (4 активні кампанії)',
+        value: formatSpend(totals.spendUsd),
+        primaryLabel: totals.leads + ' лідів Meta · ' + totals.clicks.toLocaleString('uk-UA') + ' кліків',
+        metaLine: 'CTR ' + metaCtr + '% · LPV ' + metaLpv + '% · Бюджет $56/д',
+        statusText: 'Білінг чистий ($116.56 до $150 · 0 збоїв)',
+        tone: 'positive'
+      },
+      {
+        tag: 'Google Ads · Нові лендінги (692-468-7094)',
+        title: 'MCC 515-570-7962 · Ferroli + Dražice ONE/OKCE',
+        value: ga4GoogleSess + ' сеансів GA4',
+        primaryLabel: 'Ferroli GA4 (' + periodMeta.label + '): ' + ga4GoogleSess + ' з ' + ga4TotalSess + ' сеансів',
+        metaLine: '16.12 залишено бренд 07:00–22:00 · 2 загальні вимкнено',
+        statusText: 'Підключити API 692 (+20% ПДВ) та GA4 на Dražice',
+        tone: 'warn'
+      },
+      {
+        tag: 'Google Ads · Основний сайт (715-232-7344)',
+        title: 'Bogemia Новий · bogemia.ua (' + (isSubPeriod ? 'зріз 04–16.12' : '04–16.12') + ')',
+        value: formatRevenue(gCostUah),
+        primaryLabel: gads.totals.conversions + ' конверсій · ' + gads.totals.clicks.toLocaleString('uk-UA') + ' кліків',
+        metaLine: 'CPA ' + formatRevenue(gCpaUah) + ' (' + vatLabel + ') · CTR ' + gads.totals.ctrPct.toFixed(2) + '%',
+        statusText: 'Увага: низька передоплата + битий URL OKHE 100',
+        tone: 'warn'
+      },
+      {
+        tag: 'Логи leads.jsonl та Bitrix24 (' + periodMeta.label + ')',
+        title: 'Реальні форми з сайтів + пілот CRM',
+        value: (totals.sales > 0 ? (totals.sales + '+ продажі · ') : '') + logForms + ' форм у логах',
+        primaryLabel: 'GA4 дзвінки Ferroli: ' + totals.phoneClicks + ' · Піксель: ' + totals.pixelLeads,
+        metaLine: totals.sales > 0 ? 'Пілот Ferroli: 50% CR (2/4) · OKHE: 27 020 ₴' : 'За ' + periodMeta.label + ' нових форм у leads.jsonl немає',
+        statusText: 'Пряме читання leads.jsonl на adm.tools готове',
+        tone: 'neutral'
+      }
+    ];
 
     grid.innerHTML = items.map(function (c) {
-      var valText = c.customValue || '';
-      if (!valText) {
-        if (c.spendUsd !== null && c.spendUsd !== undefined) {
-          valText = formatSpend(c.spendUsd);
-        } else if (c.spendUah !== null && c.spendUah !== undefined) {
-          valText = c.spendUah > 0 ? formatRevenue(c.spendUah) : '0 ₴ у 715-232-7344';
-        }
-      }
-      var tone = c.tone || 'neutral';
       return (
-        '<article class="channel-card channel-card--' + escapeHtml(tone) + '">' +
+        '<article class="channel-card channel-card--' + escapeHtml(c.tone) + '">' +
           '<div>' +
             '<div class="channel-card-tag">' + escapeHtml(c.tag) + '</div>' +
             '<h3 class="channel-card-title">' + escapeHtml(c.title) + '</h3>' +
           '</div>' +
-          '<div class="channel-card-value">' + escapeHtml(valText) + '</div>' +
+          '<div class="channel-card-value">' + escapeHtml(c.value) + '</div>' +
           '<div>' +
             '<div class="channel-card-primary">' + escapeHtml(c.primaryLabel) + '</div>' +
             '<div class="channel-card-meta">' + escapeHtml(c.metaLine) + '</div>' +
           '</div>' +
-          '<span class="channel-card-status channel-card-status--' + escapeHtml(tone) + '">' + escapeHtml(c.statusText) + '</span>' +
+          '<span class="channel-card-status channel-card-status--' + escapeHtml(c.tone) + '">' + escapeHtml(c.statusText) + '</span>' +
         '</article>'
       );
     }).join('');
@@ -442,18 +489,34 @@
     var gads = state.payload.googleAdsAccount;
     if (!gads) return;
     var t = gads.totals;
+    var periodMeta = state.payload.periods[state.period] || state.payload.periods['14d'];
+    var vatMult = getVatMultiplier();
+    var vatShort = state.includeVat ? 'з ПДВ' : 'без ПДВ';
+
+    var vatBtn = qs('#vatToggleBtn');
+    if (vatBtn) {
+      vatBtn.classList.toggle('is-active', state.includeVat);
+      vatBtn.setAttribute('aria-pressed', state.includeVat ? 'true' : 'false');
+      vatBtn.textContent = state.includeVat ? '+20% ПДВ: Увімк.' : '+20% ПДВ: Вимк. (чисті)';
+    }
+    var costHead = qs('#gadsCostColHead');
+    if (costHead) costHead.textContent = 'Витрати (' + vatShort + ')';
+    var cpaHead = qs('#gadsCpaColHead');
+    if (cpaHead) cpaHead.textContent = 'CPA (' + vatShort + ')';
 
     var pill = qs('#gadsAccountPill');
-    if (pill) pill.textContent = gads.accountName + ' · ' + gads.accountId + ' · ' + gads.dateRange;
+    if (pill) pill.textContent = gads.landingsAccountId + ' (лендінги) + ' + gads.mainAccountId + ' (bogemia.ua)';
+    var pBadge = qs('#gadsPeriodBadge');
+    if (pBadge) pBadge.textContent = periodMeta.gadsNote || ('Зріз: ' + gads.dateRange);
 
     var strip = qs('#gadsSummaryStrip');
     if (strip) {
       strip.innerHTML =
-        '<div class="gads-stat"><span>Витрати (без ПДВ)</span><strong>' + escapeHtml(formatRevenue(t.costUah)) + '</strong></div>' +
-        '<div class="gads-stat"><span>Кліки / CTR</span><strong>' + t.clicks.toLocaleString('uk-UA') + ' (' + t.ctrPct.toFixed(2) + '%)</strong></div>' +
-        '<div class="gads-stat"><span>Конверсії / CPA</span><strong>' + t.conversions + ' · ' + escapeHtml(formatRevenue(t.costPerConvUah)) + '</strong></div>' +
-        '<div class="gads-stat"><span>Цінність конверсій</span><strong>' + escapeHtml(formatRevenue(t.convValueUah)) + '</strong></div>' +
-        '<div class="gads-stat"><span>Кластер Dražice / DZD</span><strong>' + escapeHtml(formatRevenue(t.draziceCostUah)) + ' (' + t.draziceConv + ' конв.)</strong></div>';
+        '<div class="gads-stat"><span>715-232-7344 (' + vatShort + ')</span><strong>' + escapeHtml(formatRevenue(t.costUahNet * vatMult)) + '</strong></div>' +
+        '<div class="gads-stat"><span>Кліки / CTR (715)</span><strong>' + t.clicks.toLocaleString('uk-UA') + ' (' + t.ctrPct.toFixed(2) + '%)</strong></div>' +
+        '<div class="gads-stat"><span>Конверсії / CPA (' + vatShort + ')</span><strong>' + t.conversions + ' · ' + escapeHtml(formatRevenue(t.costPerConvUahNet * vatMult)) + '</strong></div>' +
+        '<div class="gads-stat"><span>Кластер Dražice (715)</span><strong>' + escapeHtml(formatRevenue(t.draziceCostUahNet * vatMult)) + ' (' + t.draziceConv + ' конв.)</strong></div>' +
+        '<div class="gads-stat"><span>692-468-7094 (' + escapeHtml(periodMeta.label) + ')</span><strong>' + (periodMeta.ga4FerroliGoogleSessions || 0) + ' сеансів GA4</strong></div>';
     }
 
     var filtered = (gads.campaigns || []).filter(function (c) {
@@ -467,17 +530,28 @@
           ? 'ai-action-chip--positive'
           : (c.tone === 'warn' ? 'ai-action-chip--warn' : '');
         var pillClass = c.status === 'active' ? 'status-pill--active' : 'status-pill--preparing';
-        var cpaHtml = c.cpaUah > 0
-          ? '<span class="cpl-badge ' + (c.cpaUah <= 1000 ? 'cpl-badge--ok' : 'cpl-badge--warn') + '">' + escapeHtml(formatRevenue(c.cpaUah)) + '</span>'
+        var costVal = c.costUahNet * vatMult;
+        var budgetVal = c.budgetUahNet * vatMult;
+        var cpaVal = c.cpaUahNet * vatMult;
+        var cpaHtml = c.cpaUahNet > 0
+          ? '<span class="cpl-badge ' + (c.cpaUahNet <= 1000 ? 'cpl-badge--ok' : 'cpl-badge--warn') + '">' + escapeHtml(formatRevenue(cpaVal)) + '</span>'
           : '<span class="cpl-badge cpl-badge--muted">—</span>';
+
+        var clicksHtml = c.isLandingsAccount
+          ? '<span class="cell-primary">' + (periodMeta.ga4FerroliGoogleSessions || 0) + ' сеансів</span><span class="cell-sub">GA4 Ferroli (' + escapeHtml(periodMeta.label) + ')</span>'
+          : (c.clicks > 0 ? '<span class="cell-primary">' + c.clicks.toLocaleString('uk-UA') + '</span><span class="cell-sub">CTR ' + c.ctrPct.toFixed(2) + '%</span>' : '<span class="cell-sub">—</span>');
+
+        var budgetHtml = c.isLandingsAccount ? 'Очікує API' : escapeHtml(formatRevenue(budgetVal));
+        var spendHtml = c.isLandingsAccount ? 'Очікує API' : (c.costUahNet > 0 ? escapeHtml(formatRevenue(costVal)) : '0');
+
         return (
           '<tr style="cursor:default;">' +
             '<td><div class="cell-landing-name">' + escapeHtml(c.name) + '</div><div class="cell-sub">' + escapeHtml(c.type) + '</div></td>' +
             '<td><span class="status-pill ' + pillClass + '">' + escapeHtml(c.statusLabel) + '</span></td>' +
-            '<td class="num"><span class="cell-primary">' + escapeHtml(formatRevenue(c.budgetUah)) + '</span></td>' +
-            '<td class="num"><span class="cell-primary">' + (c.costUah > 0 ? escapeHtml(formatRevenue(c.costUah)) : '0') + '</span></td>' +
-            '<td class="num">' + (c.clicks > 0 ? '<span class="cell-primary">' + c.clicks.toLocaleString('uk-UA') + '</span><span class="cell-sub">CTR ' + c.ctrPct.toFixed(2) + '%</span>' : '<span class="cell-sub">—</span>') + '</td>' +
-            '<td class="num"><span class="cell-primary">' + c.conversions + '</span>' + (c.convValueUah > 0 ? '<span class="cell-sub">' + escapeHtml(formatRevenue(c.convValueUah)) + '</span>' : '') + '</td>' +
+            '<td class="num"><span class="cell-primary">' + budgetHtml + '</span></td>' +
+            '<td class="num"><span class="cell-primary">' + spendHtml + '</span></td>' +
+            '<td class="num">' + clicksHtml + '</td>' +
+            '<td class="num"><span class="cell-primary">' + (c.isLandingsAccount ? '0 GA4' : c.conversions) + '</span>' + (c.convValueUah > 0 ? '<span class="cell-sub">' + escapeHtml(formatRevenue(c.convValueUah)) + '</span>' : '') + '</td>' +
             '<td class="num">' + cpaHtml + '</td>' +
             '<td><span class="ai-action-chip ' + toneClass + '">' + escapeHtml(c.verdict) + '</span></td>' +
           '</tr>'
@@ -492,6 +566,8 @@
           ? 'ai-action-chip--positive'
           : (c.tone === 'warn' ? 'ai-action-chip--warn' : '');
         var pillClass = c.status === 'active' ? 'status-pill--active' : 'status-pill--preparing';
+        var costVal = c.costUahNet * vatMult;
+        var cpaVal = c.cpaUahNet * vatMult;
         return (
           '<article class="mobile-landing-card" style="cursor:default;">' +
             '<div class="mlc-top">' +
@@ -499,10 +575,10 @@
               '<span class="status-pill ' + pillClass + '">' + escapeHtml(c.statusLabel) + '</span>' +
             '</div>' +
             '<div class="mlc-grid">' +
-              '<div class="mlc-stat"><span>Витрати (04–16.12)</span><strong>' + (c.costUah > 0 ? escapeHtml(formatRevenue(c.costUah)) : '0') + '</strong></div>' +
-              '<div class="mlc-stat"><span>Кліки / CTR</span><strong>' + (c.clicks > 0 ? c.clicks.toLocaleString('uk-UA') + ' (' + c.ctrPct.toFixed(1) + '%)' : '—') + '</strong></div>' +
-              '<div class="mlc-stat"><span>Конверсії</span><strong>' + c.conversions + ' шт.</strong></div>' +
-              '<div class="mlc-stat"><span>Ціна конв. (CPA)</span><strong>' + (c.cpaUah > 0 ? escapeHtml(formatRevenue(c.cpaUah)) : '—') + '</strong></div>' +
+              '<div class="mlc-stat"><span>Витрати (' + escapeHtml(vatShort) + ')</span><strong>' + (c.isLandingsAccount ? 'Очікує API' : (c.costUahNet > 0 ? escapeHtml(formatRevenue(costVal)) : '0')) + '</strong></div>' +
+              '<div class="mlc-stat"><span>Кліки / Сеанси</span><strong>' + (c.isLandingsAccount ? ((periodMeta.ga4FerroliGoogleSessions || 0) + ' сеансів GA4') : (c.clicks > 0 ? c.clicks.toLocaleString('uk-UA') + ' (' + c.ctrPct.toFixed(1) + '%)' : '—')) + '</strong></div>' +
+              '<div class="mlc-stat"><span>Конверсії</span><strong>' + (c.isLandingsAccount ? '0 GA4' : (c.conversions + ' шт.')) + '</strong></div>' +
+              '<div class="mlc-stat"><span>CPA (' + escapeHtml(vatShort) + ')</span><strong>' + (c.cpaUahNet > 0 ? escapeHtml(formatRevenue(cpaVal)) : '—') + '</strong></div>' +
             '</div>' +
             '<div class="mlc-bottom"><span class="ai-action-chip ' + toneClass + '">' + escapeHtml(c.verdict) + '</span></div>' +
           '</article>'
@@ -513,7 +589,7 @@
     var alertsBox = qs('#gadsAlertsBox');
     if (alertsBox && gads.alerts && gads.alerts.length) {
       alertsBox.innerHTML =
-        '<p class="gads-alerts-title">Діагностика акаунта Google Ads (' + escapeHtml(gads.accountId) + ' · Автотегування: ' + escapeHtml(gads.autoTagging) + ')</p>' +
+        '<p class="gads-alerts-title">Діагностика акаунтів Google Ads (' + escapeHtml(gads.autoTagging) + ')</p>' +
         '<ul class="gads-alerts-list">' +
           gads.alerts.map(function (a) { return '<li>' + escapeHtml(a) + '</li>'; }).join('') +
         '</ul>';
@@ -1242,6 +1318,26 @@
         renderGoogleAdsSection();
       });
     });
+
+    var vatBtn = qs('#vatToggleBtn');
+    if (vatBtn) {
+      vatBtn.addEventListener('click', function () {
+        state.includeVat = !state.includeVat;
+        renderAll();
+      });
+    }
+
+    var toggleLabBtn = qs('#toggleLabBtn');
+    var labBody = qs('#labCollapsibleBody');
+    if (toggleLabBtn && labBody) {
+      toggleLabBtn.addEventListener('click', function () {
+        var willShow = labBody.hidden;
+        labBody.hidden = !willShow;
+        toggleLabBtn.setAttribute('aria-expanded', willShow ? 'true' : 'false');
+        var span = toggleLabBtn.querySelector('span');
+        if (span) span.textContent = willShow ? 'Приховати теоретичний калькулятор' : 'Відкрити теоретичний калькулятор';
+      });
+    }
 
     var printBtn = qs('#printReportBtn');
     if (printBtn) {
