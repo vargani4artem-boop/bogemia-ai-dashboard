@@ -20,7 +20,7 @@
 
 window.BOGEMIA_DASHBOARD_DATA = {
   meta: {
-    version: '2026.12.16-live-ga4-meta',
+    version: '2026.12.16-client-unified',
     mode: 'snapshot',
     crmLiveConnected: false,
     exchangeRateUahPerUsd: 41.60,
@@ -29,9 +29,252 @@ window.BOGEMIA_DASHBOARD_DATA = {
     watchFrequencyThreshold: 2.30,
     pipelineTargetSlots: 30,
     activeDailyBudgetUsd: 56,
-    lastSyncLabel: '16.12.2026 · Meta Live + GA4 Ferroli + логи',
-    snapshotBanner: 'Актуальний зріз на 16.12.2026: живі дані Meta Ads B2C ($365.82 по 4 кампаніях), живий Google Analytics 4 по Ferroli (1 265 сеансів, 3 кампанії Google CPC, 24 кліки на телефон) та серверні логи сайтів. Повна CRM Bitrix24 та витрати Google Ads у грн підтягнуться після автотегування gclid і підключення Live API на adm.tools.',
+    lastSyncLabel: '16.12.2026 · Meta + Google Ads + GA4',
+    snapshotBanner: 'Єдиний звіт власника на 16.12.2026: обʼєднано живі дані Meta Ads (нові B2C-лендінги), Google Ads (основний акаунт Bogemia Новий 715-232-7344), Google Analytics 4 (Ferroli) та серверних журналів заявок. Повна автосинхронізація угод і причин відмов Bitrix24 активується після підключення серверного шлюзу adm.tools.',
     liveEndpointDefault: 'https://dashboard-api.bogemia.ua/api/metrics.php'
+  },
+
+  channelOverview: [
+    {
+      id: 'meta-b2c',
+      tag: 'Meta Ads · Нові B2C-лендінги',
+      title: 'Кабінет B2C Бойлери (4 активні кампанії)',
+      spendUsd: 365.82,
+      spendUah: null,
+      primaryLabel: '8 лідів Meta · 1 460 кліків',
+      metaLine: 'CTR 1.96% · LPV 89.7% · Активний бюджет $56/д',
+      statusText: 'Білінг чистий ($116.56 до $150 · 0 збоїв)',
+      tone: 'positive'
+    },
+    {
+      id: 'google-main',
+      tag: 'Google Ads · Основний сайт bogemia.ua',
+      title: 'Акаунт Bogemia Новий (715-232-7344)',
+      spendUsd: null,
+      spendUah: 41773.63,
+      primaryLabel: '34 конверсії · 13 241 клік',
+      metaLine: 'CTR 4.27% · Ср. CPA 1 228 ₴ · Цінність 108 129 ₴',
+      statusText: 'Увага: низька передоплата + битий URL OKHE 100',
+      tone: 'warn'
+    },
+    {
+      id: 'google-landings',
+      tag: 'Google Пошук · Нові лендінги (GA4)',
+      title: 'Ferroli GA4 + готові пакети на паузі',
+      spendUsd: null,
+      spendUah: 0,
+      primaryLabel: '212 сеансів · 0 лідів / 0 дзв.',
+      metaLine: '3 кампанії іншого акаунта на Ferroli · 12 form_start',
+      statusText: 'У 715-232-7344 Titano Twin і OKHE V3 на паузі (0 ₴)',
+      tone: 'warn'
+    },
+    {
+      id: 'bitrix-crm',
+      tag: 'Bitrix24 CRM · Продажі та дзвінки',
+      title: 'Підтверджені результати та дзвінки GA4',
+      spendUsd: null,
+      spendUah: null,
+      customValue: '2+ продажі · 24 дзв.',
+      primaryLabel: 'Пілот Ferroli: 50% CR (2 з 4 угод)',
+      metaLine: '1 замовлення OKHE (27 020 ₴) · RM1 дав 2 дзв. по $2.75',
+      statusText: 'Повна CRM очікує підключення adm.tools API',
+      tone: 'neutral'
+    }
+  ],
+
+  googleAdsAccount: {
+    accountName: 'Bogemia Новий',
+    accountId: '715-232-7344',
+    dateRange: '04.12 – 16.12.2026 (13 днів · без ПДВ 20%)',
+    autoTagging: 'Увімкнено (gclid = Так)',
+    totals: {
+      costUah: 41773.63,
+      impressions: 310273,
+      clicks: 13241,
+      ctrPct: 4.27,
+      conversions: 34,
+      costPerConvUah: 1228.00,
+      convValueUah: 108129.00,
+      draziceCostUah: 19927.64,
+      draziceConv: 15
+    },
+    alerts: [
+      'Низький залишок передоплати в акаунті 715-232-7344 — ризик зупинки пошуку й Shopping.',
+      'Відхилене оголошення у DZD Search Models TEST 11.2026 (група OKHE 100 — битий URL на bogemia.ua).',
+      '3 кампанії Google CPC на ferroli-twin.com.ua (24605407142, 24625199896, 24602266259 — 212 сеансів, 0 лідів) відсутні в 715-232-7344: вони працюють з іншого Google Ads акаунта, тому в GA4 витрати = 0 €.'
+    ],
+    campaigns: [
+      {
+        name: 'DZD Search Models TEST 11.2026',
+        type: 'Пошук · bogemia.ua',
+        group: 'drazice',
+        status: 'active',
+        statusLabel: 'Активна',
+        budgetUah: 1600,
+        costUah: 8959.98,
+        impressions: 3270,
+        clicks: 362,
+        ctrPct: 11.07,
+        conversions: 6,
+        cpaUah: 1493.33,
+        convValueUah: 53692,
+        verdict: 'Виправити URL OKHE 100 · Додати 9 мінус-слів',
+        tone: 'warn'
+      },
+      {
+        name: 'Бренд Atmos CPA 800',
+        type: 'Пошук · bogemia.ua',
+        group: 'boilers',
+        status: 'active',
+        statusLabel: 'Активна · Лідер',
+        budgetUah: 1200,
+        costUah: 5828.91,
+        impressions: 2222,
+        clicks: 200,
+        ctrPct: 9.00,
+        conversions: 10,
+        cpaUah: 582.89,
+        convValueUah: 0,
+        verdict: 'Топ CPA 583 ₴ · Підтверджує попит під лендінг Atmos',
+        tone: 'positive'
+      },
+      {
+        name: 'DG | Ремаркетинг | Переглянули товар',
+        type: 'Demand Gen · bogemia.ua',
+        group: 'boilers',
+        status: 'paused',
+        statusLabel: 'На паузі',
+        budgetUah: 400,
+        costUah: 5015.12,
+        impressions: 54698,
+        clicks: 3583,
+        ctrPct: 6.55,
+        conversions: 0,
+        cpaUah: 0,
+        convValueUah: 0,
+        verdict: 'Зупинено вчасно: 5 015 ₴ витрат і 0 конверсій',
+        tone: 'warn'
+      },
+      {
+        name: 'SH | 0 | Фільтр загальних запитів',
+        type: 'Shopping · bogemia.ua',
+        group: 'boilers',
+        status: 'active',
+        statusLabel: 'Активна',
+        budgetUah: 1200,
+        costUah: 4973.20,
+        impressions: 112192,
+        clicks: 2107,
+        ctrPct: 1.88,
+        conversions: 7,
+        cpaUah: 710.46,
+        convValueUah: 0,
+        verdict: 'Стабільний CPA 710 ₴ · Недорогий клік 2.36 ₴',
+        tone: 'positive'
+      },
+      {
+        name: 'b2c youtube DZD CPA 800',
+        type: 'Demand Gen · Dražice',
+        group: 'drazice',
+        status: 'paused',
+        statusLabel: 'На паузі',
+        budgetUah: 1000,
+        costUah: 4887.87,
+        impressions: 95734,
+        clicks: 5375,
+        ctrPct: 5.61,
+        conversions: 4,
+        cpaUah: 1222.28,
+        convValueUah: 0,
+        verdict: '4 конверсії по 1 222 ₴ (призупинено)',
+        tone: 'neutral'
+      },
+      {
+        name: 'Search | Бойлери непрямого нагріву | Тест 12.2026',
+        type: 'Пошук · bogemia.ua',
+        group: 'boilers',
+        status: 'active',
+        statusLabel: 'Активна',
+        budgetUah: 700,
+        costUah: 4500.25,
+        impressions: 3921,
+        clicks: 242,
+        ctrPct: 6.17,
+        conversions: 2,
+        cpaUah: 2250.13,
+        convValueUah: 0,
+        verdict: 'Дорогий CPA 2 250 ₴ · Орієнтир під слот OKC NTR',
+        tone: 'warn'
+      },
+      {
+        name: 'Ремаркетинг P-max Dražice',
+        type: 'Performance Max · Dražice',
+        group: 'drazice',
+        status: 'active',
+        statusLabel: 'Активна',
+        budgetUah: 2000,
+        costUah: 2383.23,
+        impressions: 10651,
+        clicks: 684,
+        ctrPct: 6.42,
+        conversions: 1,
+        cpaUah: 2383.23,
+        convValueUah: 0,
+        verdict: 'Високий CPA 2 383 ₴ · Перевірити аудиторії',
+        tone: 'warn'
+      },
+      {
+        name: 'SH | DZD | Непрямий нагрів',
+        type: 'Shopping · Dražice',
+        group: 'drazice',
+        status: 'active',
+        statusLabel: 'Активна · 90% викл.',
+        budgetUah: 300,
+        costUah: 2040.98,
+        impressions: 10250,
+        clicks: 222,
+        ctrPct: 2.17,
+        conversions: 2,
+        cpaUah: 1020.49,
+        convValueUah: 37415,
+        verdict: 'Цінність 37 415 ₴ · Перевірити виключені товари (90%)',
+        tone: 'positive'
+      },
+      {
+        name: 'SH | DZD | Електро',
+        type: 'Shopping · Dražice',
+        group: 'drazice',
+        status: 'active',
+        statusLabel: 'Активна · Топ DZD',
+        budgetUah: 300,
+        costUah: 886.68,
+        impressions: 4542,
+        clicks: 133,
+        ctrPct: 2.93,
+        conversions: 2,
+        cpaUah: 443.34,
+        convValueUah: 17010,
+        verdict: 'Найкращий CPA по Dražice (443 ₴) · Масштабувати',
+        tone: 'positive'
+      },
+      {
+        name: 'Titano Twin — Пошук (Плоский + Бренд · 2 кампанії)',
+        type: 'Пошук · ferroli-twin.com.ua',
+        group: 'landings',
+        status: 'paused',
+        statusLabel: 'На паузі (0 ₴)',
+        budgetUah: 850,
+        costUah: 0,
+        impressions: 0,
+        clicks: 0,
+        ctrPct: 0,
+        conversions: 0,
+        cpaUah: 0,
+        convValueUah: 0,
+        verdict: 'У 715-232-7344 не запущено; трафік на сайт йде з іншого акаунта',
+        tone: 'neutral'
+      }
+    ]
   },
 
   periods: {
@@ -490,7 +733,7 @@ window.BOGEMIA_DASHBOARD_DATA = {
       grossMarginPct: 23,
       aiAction: 'Провести інтервʼю · Зібрати квіз і відео',
       aiTone: 'neutral',
-      dataNote: 'Перша серія твердопаливного конвеєра Хвилі №1. Трафік ще не ввімкнено; підготовлено структуру квізу та план зйомки.',
+      dataNote: 'Перша серія твердопаливного конвеєра Хвилі №1. Попит уже підтверджено в Google Ads 715-232-7344: «Бренд Atmos CPA 800» дав 10 конверсій по 583 ₴ при CTR 9.00% (найкращий CPA у всьому пошуку).',
       metricsByPeriod: {
         today: { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'Передзапуск', crmPrimary: 'Передзапуск', crmSub: 'Слот #1 Хвилі №1', revPrimary: '—', revSub: 'План $20/д', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 },
         '7d':  { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'Передзапуск', crmPrimary: 'Передзапуск', crmSub: 'Слот #1 Хвилі №1', revPrimary: '—', revSub: 'План $20/д', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 },
@@ -540,7 +783,7 @@ window.BOGEMIA_DASHBOARD_DATA = {
       grossMarginPct: 25,
       aiAction: 'Запустити після Atmos DC 22 S',
       aiTone: 'neutral',
-      dataNote: 'Слот #2 Хвилі №1. Забезпечує високий середній чек та перехресний попит для котелень.',
+      dataNote: 'Слот #2 Хвилі №1. Попит у Google Ads підтверджений: SH | DZD | Непрямий нагрів дав 2 конв. по 1 020 ₴ (цінність 37 415 ₴), а Search Непрямий нагрів — 2 конв. по 2 250 ₴.',
       metricsByPeriod: {
         today: { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'Слот #2', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 },
         '7d':  { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'Слот #2', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 },
@@ -773,34 +1016,34 @@ window.BOGEMIA_DASHBOARD_DATA = {
 
   diagnosticsAudit: [
     {
-      reason: 'Google Пошук (Ferroli, 3 кампанії в GA4): 212 сеансів, 12 form_start — 0 лідів і 0 дзвінків',
+      reason: 'Google Пошук на Ferroli (212 сеансів, 0 лідів) працює з іншого Google Ads акаунта',
       badge: '212 сеансів · 0 конв.',
       pct: 100,
-      action: 'Кампанії ID 24605407142 (117), 24625199896 (63) та 24602266259 (21) не передають витрати в GA4 (0 €) — увімкнути gclid-автотегування в 715-232-7344 та провести аудит запитів із Максимом.'
+      action: 'У Bogemia Новий (715-232-7344) кампанії Titano Twin на паузі (0 ₴), а ID 24605407142 / 24625199896 / 24602266259 там відсутні — запросити в Максима звіт витрат/запитів та привʼязати акаунт до GA4.'
     },
     {
       reason: 'Dražice OKCE: $91.99 і 0 лідів (16.12 витрачено $19.44 за CTR 1.07% і CPC $0.54)',
       badge: '$91.99 · 0 заявок',
       pct: 92,
-      action: 'Навіть після заміни AD02 → AD02v2 15–16.12 заявок немає, а клік здорожчав. Терміново звірити дзвінки в Bitrix24 та вирішити з Тетяною паузу або перезбірку офера.'
+      action: 'Навіть після заміни AD02 → AD02v2 заявок немає, а клік здорожчав. Звірити вхідні дзвінки в Bitrix24 та погодити з власником паузу або перезбірку офера.'
     },
     {
-      reason: 'Dražice OKHE ONE/E: AD02 (1:45) зʼїв 75.5% бюджету ($66.40) і отримав «Нижче середнього» в AS1',
+      reason: 'Dražice OKHE ONE/E: AD02 (1:45) зʼїв 75.5% бюджету ($66.40) і має оцінку «Нижче середнього» в AS1',
       badge: '$38.85 AS1 · 0 лідів',
       pct: 84,
       action: 'Вимкнути AD02 у групі TOP-4 (AS1) і дати окремі бюджети коротким відео AD03 (3.14% CTR, $0.13 CPC) та AD01 (2.06% CTR).'
     },
     {
-      reason: 'Непідтверджені домени в allowlist Meta Pixel (OKHE 1827550055192482 та OKCE 1877587226793021)',
-      badge: '2 сповіщення Meta',
-      pct: 58,
-      action: 'Додати drazice-one.com.ua та dzd-okce.com.ua у список дозволених доменів Events Manager (Настя, 1 хвилина).'
+      reason: 'Google Ads 715-232-7344: низька передоплата + битий URL OKHE 100 + домени Pixel allowlist',
+      badge: '3 техзадачі',
+      pct: 64,
+      action: 'Поповнити баланс Google Ads, виправити URL www.bogemia.ua/drazice/okhe-100 у DZD Search Models TEST та підтвердити drazice-one.com.ua і dzd-okce.com.ua в allowlist Meta Pixel.'
     },
     {
       reason: 'Повні продажі, дзвінки та причини відмов Bitrix24 (з 08.12) очікують Live API',
       badge: 'Очікує adm.tools',
       pct: 42,
-      action: 'Після деплою api/metrics.php на adm.tools блок автоматично покаже реальні угоди, ROAS і причини відмов Bitrix24 + витрати Google Ads.'
+      action: 'Після деплою api/metrics.php на adm.tools блок автоматично покаже реальні угоди, ROAS і причини відмов Bitrix24 без ручного зведення.'
     }
   ],
 
@@ -832,34 +1075,34 @@ window.BOGEMIA_DASHBOARD_DATA = {
       {
         title: 'Ремаркетинг Ferroli RM1 дав 5.24% CTR, $0.10 CPC і вже 2 дзвінки в GA4',
         metric: '$5.49 · $2.75 / дзвінок',
-        detail: 'За 2 доби (15–16.12) ремаркетинг привів 56 кліків (54 сеанси в GA4) і 2 кліки по телефону при мінімальному бюджеті $4/день — найефективніша звʼязка кабінету.'
+        detail: 'За 2 доби (15–16.12) ремаркетинг привів 56 кліків (54 сеанси в GA4) і 2 кліки по телефону при бюджеті $4/день — найефективніша звʼязка Meta.'
       },
       {
-        title: 'Короткий ролик AD03 на Dražice OKHE ONE/E тримає 3.14% CTR і $0.13 CPC',
-        metric: '$6.27 · 48 кліків',
-        detail: 'Після вимкнення довгого AD02 (1:45) в AS1 та ручного розділення бюджету на AD01/AD03 вартість переходу на drazice-one.com.ua знизиться у 2–2.5 раза.'
+        title: 'Google Ads підтвердив високий попит на Atmos (583 ₴/конв.) та SH Dražice Електро (443 ₴)',
+        metric: '12 конверсій · Топ CPA',
+        detail: 'У 715-232-7344 «Бренд Atmos CPA 800» дав 10 конв. по 583 ₴ (CTR 9%), а Shopping Dražice Електро — 2 конв. по 443 ₴ (цінність 17 010 ₴). Це сильний аргумент для старту лендінгу Atmos у Хвилі №1.'
       },
       {
-        title: 'B2B-лендінг і пакет Google Ads V3 для OKHE готові до керованого запуску',
-        metric: 'TikTok/Meta B2B · Google V3',
-        detail: 'B2B-превʼю чекає погодження Тетяни, домену й пікселів; пакет Google Ads для OKHE ONE/E (66 ключів, 200 грн/д) готовий на паузі після мінусації старої кампанії.'
+        title: 'Спліт бюджету на короткий AD03 у Dražice OKHE ONE/E (3.14% CTR, $0.13 CPC) + запуск B2B',
+        metric: 'Вдвічі дешевший клік',
+        detail: 'Вимкнення довгого AD02 (1:45) в AS1 перенаправить покази на AD01/AD03; паралельно готове превʼю B2B (TikTok + Meta) та пакет Google Ads OKHE V3.'
       }
     ],
     attentionSignals: [
       {
-        title: 'Google Пошук на Ferroli: 3 кампанії, 212 сеансів у GA4, 0 лідів і 0 € витрат у GA4',
-        metric: 'GA4 04–16.12 · 12 form_start',
-        detail: 'Кампанії ID 24605407142, 24625199896 та 24602266259 не дають заявок і не передають вартість у GA4 (хоча 715-232-7344 привʼязано 01.12) — перевірити gclid і запити з Максимом.'
+        title: 'Google Пошук на Ferroli (212 сеансів / 0 лідів) крутиться поза акаунтом 715-232-7344',
+        metric: '3 кампанії · 0 € в GA4',
+        detail: 'ID 24605407142, 24625199896 та 24602266259 не знайдені в Bogemia Новий (обидві Titano Twin на паузі). Потрібен аудит цих 3 кампаній у Максима.'
       },
       {
-        title: 'Dražice OKCE: $91.99 витрат і 0 лідів (16.12 CTR впав до 1.07%, CPC $0.54)',
+        title: 'Dražice OKCE: $91.99 витрат і 0 лідів (16.12 CTR 1.07%, CPC $0.54)',
         metric: '15–16.12: $34.99 / 0',
-        detail: 'Найвищий денний злив 16.12 ($19.44) без жодної форми навіть після заміни AD02 на AD02v2 — потрібно зупинити або перебудувати офер.'
+        detail: 'Найвища денна витрата 16.12 ($19.44) без жодної форми навіть після заміни AD02 на AD02v2 — потрібно узгодити паузу або перезбірку офера.'
       },
       {
-        title: 'Dražice OKHE ONE/E: 4 доби без нових заявок через перекіс AD02 ($66.40 = 75.5%)',
-        metric: '13–16.12: 0 форм',
-        detail: 'Meta виставила AD02 в AS1 оцінку якості й конверсії «Нижче середнього» — потрібне погодження Тетяни на вимкнення AD02 в AS1 і спліт бюджету.'
+        title: 'Google Ads 715-232-7344: низька передоплата + битий URL OKHE 100 + allowlist Pixel',
+        metric: 'Терміново перевірити',
+        detail: 'Поповнити передоплату Google Ads, полагодити посилання www.bogemia.ua/drazice/okhe-100 у DZD Search Models TEST та підтвердити 2 домени в Meta Pixel.'
       }
     ]
   },

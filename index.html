@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/dashboard.css?v=2026_12_16_2">
+  <link rel="stylesheet" href="./assets/css/dashboard.css?v=2026_12_16_3">
 </head>
 <body class="is-locked">
 
@@ -88,8 +88,13 @@
         <div class="topbar-actions">
           <button type="button" id="openArchBtn" class="mode-badge">
             <span class="mode-dot" aria-hidden="true"></span>
-            <span id="modeBadgeText">Зріз 16.12: Meta Live + GA4 Ferroli</span>
+            <span id="modeBadgeText">Актуальний звіт · 16.12.2026 (Meta + Google + GA4)</span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          </button>
+
+          <button type="button" id="printReportBtn" class="btn-print" title="Зберегти або роздрукувати звіт у PDF">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span>PDF</span>
           </button>
 
           <button type="button" id="lockBtn" class="btn-lock" title="Заблокувати доступ (вийти)">
@@ -116,10 +121,11 @@
 
         <div class="control-right">
           <nav class="quick-anchors" aria-label="Швидка навігація">
-            <a href="#sec-matrix" class="anchor-link">Реєстр</a>
-            <a href="#sec-funnel" class="anchor-link">Воронка Bitrix24</a>
+            <a href="#sec-matrix" class="anchor-link">Лендінги</a>
+            <a href="#sec-google-ads" class="anchor-link">Google Ads</a>
+            <a href="#sec-funnel" class="anchor-link">Воронка</a>
             <a href="#sec-lab" class="anchor-link">Масштабування</a>
-            <a href="#sec-digest" class="anchor-link">AI-зведення</a>
+            <a href="#sec-digest" class="anchor-link">AI-рішення</a>
           </nav>
 
           <div class="currency-box">
@@ -163,6 +169,10 @@
           </div>
 
           <div class="kpi-grid" id="kpiGrid">
+            <!-- Populated dynamically by dashboard.js -->
+          </div>
+
+          <div class="channel-grid" id="channelOverviewGrid" aria-label="Зведення за всіма каналами реклами">
             <!-- Populated dynamically by dashboard.js -->
           </div>
         </section>
@@ -256,6 +266,53 @@
           <div class="matrix-empty" id="matrixEmpty" hidden>
             За обраними фільтрами лендінгів не знайдено. <button type="button" id="resetMatrixFilters" class="btn-inline-link">Скинути фільтри</button>
           </div>
+        </section>
+
+        <!-- ==================== MODULE 2B: GOOGLE ADS LIVE ACCOUNT ==================== -->
+        <section id="sec-google-ads" class="section-block card-panel" aria-labelledby="gadsHeading">
+          <div class="panel-head">
+            <div>
+              <div class="kicker-row">
+                <span class="kicker">Модуль 2Б · Контекстна реклама Google Ads</span>
+                <span class="capacity-pill" id="gadsAccountPill">Bogemia Новий · 715-232-7344 · 04–16.12.2026</span>
+              </div>
+              <h2 id="gadsHeading" class="panel-title">Живі кампанії Google Пошуку та Shopping (bogemia.ua + лендінги)</h2>
+            </div>
+            <p class="panel-hint">Фактичні витрати Google Ads без ПДВ 20% (перемикач валюти <code>USD / UAH</code> перераховує таблицю автоматично).</p>
+          </div>
+
+          <div class="gads-summary-strip" id="gadsSummaryStrip"></div>
+
+          <div class="matrix-toolbar" style="margin-bottom:14px;">
+            <div class="filter-pills" role="tablist" aria-label="Фільтр кампаній Google Ads" id="gadsFilterTabs">
+              <button type="button" class="pill-btn active" data-gads-group="all">Усі топ-кампанії</button>
+              <button type="button" class="pill-btn" data-gads-group="drazice">Dražice / DZD</button>
+              <button type="button" class="pill-btn" data-gads-group="boilers">Atmos / Котли / Загальні</button>
+              <button type="button" class="pill-btn" data-gads-group="landings">Лендінги (Пауза)</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="matrix-table gads-table" id="googleAdsTable">
+              <thead>
+                <tr>
+                  <th>Кампанія Google Ads</th>
+                  <th>Статус</th>
+                  <th class="num">Бюджет / д</th>
+                  <th class="num">Витрати</th>
+                  <th class="num">Кліки / CTR</th>
+                  <th class="num">Конверсії</th>
+                  <th class="num">Ціна конв. (CPA)</th>
+                  <th>Управлінський висновок</th>
+                </tr>
+              </thead>
+              <tbody id="gadsBody"></tbody>
+            </table>
+          </div>
+
+          <div class="mobile-cards-list" id="mobileGadsList" aria-label="Кампанії Google Ads (мобільний вигляд)"></div>
+
+          <div class="gads-alerts-box" id="gadsAlertsBox"></div>
         </section>
 
         <!-- ==================== MODULE 4: BITRIX24 FUNNEL & LOSS REASONS ==================== -->
@@ -512,7 +569,7 @@
       </div>
 
       <div class="modal-body">
-        <p class="arch-intro">Цей захищений стенд на GitHub Pages показує <strong>підтверджений зріз реальних даних</strong> із проєктних чатів Bogemia (Meta Ads до 14.12, GA4 та логи сайтів на 16.12, без ПІБ клієнтів і токенів). Після розгортання <code>api/metrics.php</code> на хостингу <code>adm.tools</code> перемикач переводить дашборд у режим щоденного автооновлення <strong>Live API</strong> (Meta + Google + TikTok + Bitrix24).</p>
+        <p class="arch-intro">Цей захищений управлінський звіт на GitHub Pages обʼєднує <strong>живий зріз реальних даних</strong> Bogemia (Meta Ads B2C, Google Ads 715-232-7344, Google Analytics 4 та серверні логи без ПІБ клієнтів і секретних ключів). Після розгортання <code>api/metrics.php</code> на хостингу <code>adm.tools</code> перемикач переводить дашборд у режим щоденного автооновлення <strong>Live API</strong> (Meta + Google + TikTok + Bitrix24).</p>
 
         <div class="arch-diagram">
           <div class="arch-node">
@@ -545,7 +602,7 @@
           <div class="arch-mode-row">
             <label class="arch-radio">
               <input type="radio" name="adapterMode" value="demo" checked>
-              <span><strong>Зріз фактів (GitHub Pages)</strong> — підтверджені дані проєктів (Meta 04–14.12 · GA4/логи 16.12)</span>
+              <span><strong>Зведений звіт 16.12 (GitHub Pages)</strong> — підтверджені живі дані Meta Ads + Google Ads + GA4</span>
             </label>
             <label class="arch-radio">
               <input type="radio" name="adapterMode" value="live">
@@ -567,8 +624,8 @@
     </div>
   </div>
 
-  <script src="./assets/js/dashboard-data.js?v=2026_12_16_2"></script>
-  <script src="./assets/js/data-service.js?v=2026_12_16_2"></script>
-  <script src="./assets/js/dashboard.js?v=2026_12_16_2"></script>
+  <script src="./assets/js/dashboard-data.js?v=2026_12_16_3"></script>
+  <script src="./assets/js/data-service.js?v=2026_12_16_3"></script>
+  <script src="./assets/js/dashboard.js?v=2026_12_16_3"></script>
 </body>
 </html>

@@ -14,6 +14,7 @@
     period: '14d',
     currency: 'USD',
     segment: 'all',
+    gadsGroup: 'all',
     search: '',
     channel: 'all',
     status: 'all',
@@ -152,7 +153,7 @@
       modeText.textContent = 'Режим: Live API (adm.tools)';
     } else {
       modeBadge.classList.remove('is-live');
-      modeText.textContent = 'Зріз 16.12: Meta Live + GA4 Ferroli';
+      modeText.textContent = 'Актуальний звіт · 16.12.2026 (Meta + Google + GA4)';
     }
 
     var snapBanner = qs('#snapshotBanner');
@@ -402,6 +403,121 @@
     }).join('');
 
     renderFunnelAndRejections(totals, funnelMeta);
+    renderChannelOverview();
+  }
+
+  function renderChannelOverview() {
+    var grid = qs('#channelOverviewGrid');
+    var items = state.payload.channelOverview || [];
+    if (!grid || items.length === 0) return;
+
+    grid.innerHTML = items.map(function (c) {
+      var valText = c.customValue || '';
+      if (!valText) {
+        if (c.spendUsd !== null && c.spendUsd !== undefined) {
+          valText = formatSpend(c.spendUsd);
+        } else if (c.spendUah !== null && c.spendUah !== undefined) {
+          valText = c.spendUah > 0 ? formatRevenue(c.spendUah) : '0 ₴ у 715-232-7344';
+        }
+      }
+      var tone = c.tone || 'neutral';
+      return (
+        '<article class="channel-card channel-card--' + escapeHtml(tone) + '">' +
+          '<div>' +
+            '<div class="channel-card-tag">' + escapeHtml(c.tag) + '</div>' +
+            '<h3 class="channel-card-title">' + escapeHtml(c.title) + '</h3>' +
+          '</div>' +
+          '<div class="channel-card-value">' + escapeHtml(valText) + '</div>' +
+          '<div>' +
+            '<div class="channel-card-primary">' + escapeHtml(c.primaryLabel) + '</div>' +
+            '<div class="channel-card-meta">' + escapeHtml(c.metaLine) + '</div>' +
+          '</div>' +
+          '<span class="channel-card-status channel-card-status--' + escapeHtml(tone) + '">' + escapeHtml(c.statusText) + '</span>' +
+        '</article>'
+      );
+    }).join('');
+  }
+
+  function renderGoogleAdsSection() {
+    var gads = state.payload.googleAdsAccount;
+    if (!gads) return;
+    var t = gads.totals;
+
+    var pill = qs('#gadsAccountPill');
+    if (pill) pill.textContent = gads.accountName + ' · ' + gads.accountId + ' · ' + gads.dateRange;
+
+    var strip = qs('#gadsSummaryStrip');
+    if (strip) {
+      strip.innerHTML =
+        '<div class="gads-stat"><span>Витрати (без ПДВ)</span><strong>' + escapeHtml(formatRevenue(t.costUah)) + '</strong></div>' +
+        '<div class="gads-stat"><span>Кліки / CTR</span><strong>' + t.clicks.toLocaleString('uk-UA') + ' (' + t.ctrPct.toFixed(2) + '%)</strong></div>' +
+        '<div class="gads-stat"><span>Конверсії / CPA</span><strong>' + t.conversions + ' · ' + escapeHtml(formatRevenue(t.costPerConvUah)) + '</strong></div>' +
+        '<div class="gads-stat"><span>Цінність конверсій</span><strong>' + escapeHtml(formatRevenue(t.convValueUah)) + '</strong></div>' +
+        '<div class="gads-stat"><span>Кластер Dražice / DZD</span><strong>' + escapeHtml(formatRevenue(t.draziceCostUah)) + ' (' + t.draziceConv + ' конв.)</strong></div>';
+    }
+
+    var filtered = (gads.campaigns || []).filter(function (c) {
+      return state.gadsGroup === 'all' || c.group === state.gadsGroup;
+    });
+
+    var tbody = qs('#gadsBody');
+    if (tbody) {
+      tbody.innerHTML = filtered.map(function (c) {
+        var toneClass = c.tone === 'positive'
+          ? 'ai-action-chip--positive'
+          : (c.tone === 'warn' ? 'ai-action-chip--warn' : '');
+        var pillClass = c.status === 'active' ? 'status-pill--active' : 'status-pill--preparing';
+        var cpaHtml = c.cpaUah > 0
+          ? '<span class="cpl-badge ' + (c.cpaUah <= 1000 ? 'cpl-badge--ok' : 'cpl-badge--warn') + '">' + escapeHtml(formatRevenue(c.cpaUah)) + '</span>'
+          : '<span class="cpl-badge cpl-badge--muted">—</span>';
+        return (
+          '<tr style="cursor:default;">' +
+            '<td><div class="cell-landing-name">' + escapeHtml(c.name) + '</div><div class="cell-sub">' + escapeHtml(c.type) + '</div></td>' +
+            '<td><span class="status-pill ' + pillClass + '">' + escapeHtml(c.statusLabel) + '</span></td>' +
+            '<td class="num"><span class="cell-primary">' + escapeHtml(formatRevenue(c.budgetUah)) + '</span></td>' +
+            '<td class="num"><span class="cell-primary">' + (c.costUah > 0 ? escapeHtml(formatRevenue(c.costUah)) : '0') + '</span></td>' +
+            '<td class="num">' + (c.clicks > 0 ? '<span class="cell-primary">' + c.clicks.toLocaleString('uk-UA') + '</span><span class="cell-sub">CTR ' + c.ctrPct.toFixed(2) + '%</span>' : '<span class="cell-sub">—</span>') + '</td>' +
+            '<td class="num"><span class="cell-primary">' + c.conversions + '</span>' + (c.convValueUah > 0 ? '<span class="cell-sub">' + escapeHtml(formatRevenue(c.convValueUah)) + '</span>' : '') + '</td>' +
+            '<td class="num">' + cpaHtml + '</td>' +
+            '<td><span class="ai-action-chip ' + toneClass + '">' + escapeHtml(c.verdict) + '</span></td>' +
+          '</tr>'
+        );
+      }).join('');
+    }
+
+    var mob = qs('#mobileGadsList');
+    if (mob) {
+      mob.innerHTML = filtered.map(function (c) {
+        var toneClass = c.tone === 'positive'
+          ? 'ai-action-chip--positive'
+          : (c.tone === 'warn' ? 'ai-action-chip--warn' : '');
+        var pillClass = c.status === 'active' ? 'status-pill--active' : 'status-pill--preparing';
+        return (
+          '<article class="mobile-landing-card" style="cursor:default;">' +
+            '<div class="mlc-top">' +
+              '<div><h3 class="mlc-title">' + escapeHtml(c.name) + '</h3><div class="cell-sub">' + escapeHtml(c.type) + '</div></div>' +
+              '<span class="status-pill ' + pillClass + '">' + escapeHtml(c.statusLabel) + '</span>' +
+            '</div>' +
+            '<div class="mlc-grid">' +
+              '<div class="mlc-stat"><span>Витрати (04–16.12)</span><strong>' + (c.costUah > 0 ? escapeHtml(formatRevenue(c.costUah)) : '0') + '</strong></div>' +
+              '<div class="mlc-stat"><span>Кліки / CTR</span><strong>' + (c.clicks > 0 ? c.clicks.toLocaleString('uk-UA') + ' (' + c.ctrPct.toFixed(1) + '%)' : '—') + '</strong></div>' +
+              '<div class="mlc-stat"><span>Конверсії</span><strong>' + c.conversions + ' шт.</strong></div>' +
+              '<div class="mlc-stat"><span>Ціна конв. (CPA)</span><strong>' + (c.cpaUah > 0 ? escapeHtml(formatRevenue(c.cpaUah)) : '—') + '</strong></div>' +
+            '</div>' +
+            '<div class="mlc-bottom"><span class="ai-action-chip ' + toneClass + '">' + escapeHtml(c.verdict) + '</span></div>' +
+          '</article>'
+        );
+      }).join('');
+    }
+
+    var alertsBox = qs('#gadsAlertsBox');
+    if (alertsBox && gads.alerts && gads.alerts.length) {
+      alertsBox.innerHTML =
+        '<p class="gads-alerts-title">Діагностика акаунта Google Ads (' + escapeHtml(gads.accountId) + ' · Автотегування: ' + escapeHtml(gads.autoTagging) + ')</p>' +
+        '<ul class="gads-alerts-list">' +
+          gads.alerts.map(function (a) { return '<li>' + escapeHtml(a) + '</li>'; }).join('') +
+        '</ul>';
+    }
   }
 
   /* ========================================================================
@@ -1075,6 +1191,7 @@
   function renderAll() {
     renderKpis();
     renderMatrix();
+    renderGoogleAdsSection();
     renderScalingLab();
     renderDigestAndSync();
     if (state.activeLandingId) {
@@ -1116,6 +1233,22 @@
         renderMatrix();
       });
     });
+
+    qsa('#gadsFilterTabs .pill-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        qsa('#gadsFilterTabs .pill-btn').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        state.gadsGroup = btn.getAttribute('data-gads-group');
+        renderGoogleAdsSection();
+      });
+    });
+
+    var printBtn = qs('#printReportBtn');
+    if (printBtn) {
+      printBtn.addEventListener('click', function () {
+        window.print();
+      });
+    }
 
     qs('#matrixSearch').addEventListener('input', function (e) {
       state.search = e.target.value.trim();
