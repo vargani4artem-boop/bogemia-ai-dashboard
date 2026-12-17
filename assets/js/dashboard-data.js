@@ -1,16 +1,18 @@
 /**
  * Bogemia Executive Ads & Bitrix24 Sales Control Center
- * Unified Client-Ready Live Telemetry Dataset (16.12.2026)
+ * Unified Client-Ready Live Telemetry Dataset (17.12.2026)
  *
- * VERIFIED LIVE DATA SOURCES (16.12.2026):
+ * VERIFIED LIVE DATA SOURCES (17.12.2026):
  * - Meta Ads Manager (B2C Бойлери): live audit 16.12.2026 across all 4 active campaigns
- * - Google Ads Landings Account 692-468-7094 (MCC 515-570-7962): active Search for
- *   Ferroli / Dražice ONE / Dražice OKCE (brand daytime 07:00–22:00 after 16.12 optimization;
- *   sessions verified in Ferroli GA4, cost pull + GA4 link in progress)
+ * - Google Ads Landings Account 692-468-7094 (MCC 515-570-7962, «Богемія — Бойлери»):
+ *   FULL live read-only audit 04–17.12.2026 across all 7 Search campaigns (3 active 07:00–22:00,
+ *   4 paused generic campaigns), exact daily breakdown, billing (50 990.84 ₴ prepaid balance,
+ *   9 009.16 ₴ gross incl. +20% VAT / 7 507.63 ₴ net), search terms & conversion goals
  * - Google Ads Main Account 715-232-7344 (Bogemia Новий, bogemia.ua): live audit 04–16.12.2026
  *   with +20% Ukrainian VAT toggle
- * - Google Analytics 4 (Ferroli titano twin, 566010424) & adm.tools leads_log/leads.jsonl:
- *   verified live 16.12.2026
+ * - Unified GA4 Account Bogemia (421296013: Ferroli 570650370, Dražice ONE 570639158,
+ *   Dražice OKCE 570652395) linked to 692-468-7094 + legacy Ferroli GA4 (566010424) &
+ *   adm.tools leads_log/leads.jsonl
  * - Bitrix24 CRM: early Ferroli pilot confirmed (2 paid sales / 4 inquiries = 50% CR);
  *   full live deals & loss reasons await adm.tools server connector with server-side auth.
  *
@@ -21,7 +23,7 @@
 
 window.BOGEMIA_DASHBOARD_DATA = {
   meta: {
-    version: '2026.12.16-v5-ga4-unified',
+    version: '2026.12.17-v6-gads692-live',
     mode: 'snapshot',
     crmLiveConnected: false,
     exchangeRateUahPerUsd: 41.60,
@@ -31,8 +33,8 @@ window.BOGEMIA_DASHBOARD_DATA = {
     watchFrequencyThreshold: 2.30,
     pipelineTargetSlots: 30,
     activeDailyBudgetUsd: 56,
-    lastSyncLabel: '16.12.2026 · Meta + Google + GA4 (421296013)',
-    snapshotBanner: 'Єдиний звіт власника на 16.12.2026: живі дані Meta Ads (B2C Бойлери), Google Ads (715-232-7344 з +20% ПДВ + акаунт лендінгів 692-468-7094), єдиний GA4 Bogemia (421296013 на всіх 3 сайтах, звʼязаний із 692-468-7094) та логи leads.jsonl. Повні витрати 692-468-7094 підтягнуться одразу після прийняття запрошення в Google Ads (звіт GA4 із витратами — з 17.12).',
+    lastSyncLabel: '17.12.2026 · Meta + Google (692 + 715) + GA4',
+    snapshotBanner: 'Єдиний звіт власника на 17.12.2026: підключено живий акаунт Google Ads нових лендінгів 692-468-7094 (усі 7 пошукових кампаній: 9 009 ₴ з ПДВ / 7 508 ₴ чистими, 317 кліків, баланс 50 991 ₴) разом із Meta Ads B2C ($365.82), Google Ads bogemia.ua (715-232-7344), єдиним GA4 Bogemia (421296013) та логами leads.jsonl.',
     liveEndpointDefault: 'https://dashboard-api.bogemia.ua/api/metrics.php'
   },
 
@@ -40,67 +42,67 @@ window.BOGEMIA_DASHBOARD_DATA = {
     today: {
       id: 'today',
       label: '16.12',
-      rangeLabel: '16.12.2026 · Сьогодні (Meta Live + GA4 Ferroli)',
+      rangeLabel: '16.12.2026 · Повна доба (Meta + Google 692 + GA4)',
       daysCount: 1,
-      gadsNote: 'GA4 (692-468-7094): 6 сеансів за 16.12 · Зріз 715-232-7344: за 04–16.12',
+      gadsNote: '692-468-7094: 16.12 (43 кліки · 1 119 ₴ чист.) · 715: 04–16.12',
       ga4FerroliGoogleSessions: 6,
       ga4FerroliTotalSessions: 42,
       ga4FerroliFormStarts: 0,
       serverLogForms: 0,
-      metaLeadsNote: 'Meta: 0 · GA4 Ferroli: 42 сеанси (34 Meta · 6 Google)',
-      crmPilotNote: 'За 16.12 у логах 0 форм · Білінг Meta: $116.56 до $150',
-      cplNote: 'Ремаркетинг Ferroli RM1: CTR 5.35%, CPC $0.11 ($2.51)',
+      metaLeadsNote: 'Meta: 0 · Google 692: 43 кліки (CTR 13.0%) · GA4: 42 с.',
+      crmPilotNote: 'За 16.12 у логах 0 форм · Баланс 692: 50 991 ₴',
+      cplNote: 'Ремаркетинг Ferroli RM1: CTR 5.35% · 692 бренд CTR 38.5%',
       prevDelta: {
-        spend: '4 кампанії Meta ($56/д)',
-        leads: '42 сеанси GA4 Ferroli',
-        cpl: '0 лідів за сьогодні',
+        spend: 'Meta $56/д + Google 692: 1 250 ₴/д',
+        leads: '42 с. GA4 · 43 кліки 692',
+        cpl: '0 лідів за 16.12',
         sales: 'Логи leads.jsonl: 0',
         cr: 'Звірити дзвінки в CRM',
-        ctr: 'RM1 5.35% · LPV 89.5%'
+        ctr: 'RM1 5.35% · 692 13.03%'
       }
     },
     '7d': {
       id: '7d',
       label: '15–16.12',
-      rangeLabel: '15.12 – 16.12.2026 · Останні 2 доби (вкл. RM1)',
+      rangeLabel: '15.12 – 16.12.2026 · Останні 2 доби (вкл. RM1 і 692)',
       daysCount: 2,
-      gadsNote: 'GA4 (692-468-7094): 46 сеансів за 14–16.12 · Зріз 715-232-7344: за 04–16.12',
+      gadsNote: '692-468-7094: 15–16.12 (99 кліків · 1 конв. tel:) · 715: 04–16.12',
       ga4FerroliGoogleSessions: 46,
       ga4FerroliTotalSessions: 228,
       ga4FerroliFormStarts: 16,
       serverLogForms: 0,
-      metaLeadsNote: 'Meta: 0 · GA4 Ferroli (14–16.12): 228 сеансів, 3 дзв.',
-      crmPilotNote: 'RM1 Ferroli ($5.49) дав 2 кліки на телефон у GA4 ($2.75/клік)',
-      cplNote: 'Вимкнути OKHE AD02 у AS1 · Аудит OKCE ($91.99 / 0)',
+      metaLeadsNote: 'Meta: 0 · Google 692: 1 дзвінок OKCE (tel:) · GA4: 3 дзв.',
+      crmPilotNote: 'RM1 Ferroli дав 2 дзв. GA4 + 692 дав 1 дзв. OKCE (15.12)',
+      cplNote: 'Вимкнути OKHE AD02 у AS1 · 692: 4 загальні на паузі',
       prevDelta: {
-        spend: '$43.72 (15.12) + $38.96 (16.12)',
-        leads: 'RM1 дав 2 click_phone',
+        spend: 'Meta $82.68 + Google 692: 2 342 ₴ чист.',
+        leads: 'RM1: 2 дзв. · 692 OKCE: 1 tel:',
         cpl: 'Оптимізація OKHE / OKCE',
         sales: 'Логи leads.jsonl: 0',
-        cr: '3 дзвінки GA4 (14–16.12)',
-        ctr: 'RM1 5.24% · LPV 88.6%'
+        cr: '3 дзв. GA4 + 1 tel: (692)',
+        ctr: 'RM1 5.24% · 692 9.14%'
       }
     },
     '14d': {
       id: '14d',
       label: '04–16.12',
-      rangeLabel: '04.12 – 16.12.2026 · Повний зріз Meta + Google + GA4',
+      rangeLabel: '04.12 – 16.12.2026 · Повний зріз Meta + Google 692/715 + GA4',
       daysCount: 13,
-      gadsNote: 'GA4 (692-468-7094): 212 сеансів · Живий зріз 715-232-7344: 04–16.12',
+      gadsNote: '692-468-7094: 04–17.12 (317 кліків · 1 конв.) · 715: 04–16.12',
       ga4FerroliGoogleSessions: 212,
       ga4FerroliTotalSessions: 1265,
       ga4FerroliFormStarts: 144,
       serverLogForms: 5,
-      metaLeadsNote: 'Meta: 8 · Пікселі: 17 · GA4 дзв.: 24 · Логи: 5',
+      metaLeadsNote: 'Meta: 8 · Пікселі: 17 · GA4 дзв.: 24 · 692: 1 tel:',
       crmPilotNote: 'Пілот Ferroli: 2+ оплати (50%) + 1 замовлення OKHE (27 020 ₴)',
       cplNote: 'Вкл. OKCE ($91.99 / 0) і OKHE AD02 · Ferroli AD04: $9.22',
       prevDelta: {
-        spend: 'Оплачено $248.06 + $116.56 баланс',
-        leads: '17 піксель + 24 дзв. GA4',
+        spend: 'Meta $365.82 + 692: 9 009 ₴ з ПДВ',
+        leads: '17 піксель + 25 дзв. (GA4+692)',
         cpl: 'Вище цілі через OKCE / AD02',
         sales: 'Логи: 5 форм · CRM пілот 2+',
         cr: 'Пілот Ferroli (2 з 4)',
-        ctr: '1.96% проти 0.73% раніше'
+        ctr: 'Meta 1.96% · Google 692: 9.07%'
       }
     },
     '30d': {
@@ -108,54 +110,67 @@ window.BOGEMIA_DASHBOARD_DATA = {
       label: '04–10.12',
       rangeLabel: '04.12 – 10.12.2026 · Перші 7 днів пілоту Ferroli',
       daysCount: 7,
-      gadsNote: 'GA4 (692-468-7094): ~81 сеанс · Зріз 715-232-7344: за 04–16.12',
+      gadsNote: '692-468-7094: 04–10.12 (73 кліки Ferroli · 1 810 ₴ чист.) · 715: 04–16.12',
       ga4FerroliGoogleSessions: 81,
       ga4FerroliTotalSessions: 752,
       ga4FerroliFormStarts: 99,
       serverLogForms: 4,
-      metaLeadsNote: 'Meta: 7 · Піксель: 16 · GA4 дзв.: 17 · Логи: 4',
+      metaLeadsNote: 'Meta: 7 · Піксель: 16 · GA4 дзв.: 17 · 692: 73 кліки',
       crmPilotNote: 'Підтверджено 2 оплати з перших 4 звернень Bitrix24 (CR 50%)',
       cplNote: 'Активні 3 відео AS1: $7.83/лід · 10.12: $6.04',
       prevDelta: {
-        spend: 'Тільки пілот Ferroli',
+        spend: 'Meta $115.46 + 692: 1 810 ₴ чист.',
         leads: '7 Meta · 16 піксель',
         cpl: 'AS1 3 відео: $7.83 / 10.12: $6.04',
         sales: 'Підтверджено в пілоті',
         cr: '100% дозвон (4 з 4)',
-        ctr: 'LPV 91.4% · CPC $0.20'
+        ctr: 'Meta LPV 91.4% · 692 CTR 9.75%'
       }
     },
     all: {
       id: 'all',
       label: 'Увесь період',
-      rangeLabel: '04.12 – 16.12.2026 · Увесь період запуску (12 серій)',
-      daysCount: 13,
-      gadsNote: 'GA4 (692-468-7094): 212 сеансів · Живий зріз 715-232-7344: 04–16.12',
+      rangeLabel: '04.12 – 17.12.2026 · Увесь період запуску (Meta + Google 692/715)',
+      daysCount: 14,
+      gadsNote: '692-468-7094: 04–17.12 (317 кліків · 1 конв.) · 715: 04–16.12',
       ga4FerroliGoogleSessions: 212,
       ga4FerroliTotalSessions: 1265,
       ga4FerroliFormStarts: 144,
       serverLogForms: 5,
-      metaLeadsNote: 'Meta: 8 · Пікселі: 17 · GA4 дзв.: 24 · Логи: 5',
+      metaLeadsNote: 'Meta: 8 · Пікселі: 17 · GA4 дзв.: 24 · 692: 1 tel:',
       crmPilotNote: 'Пілот Ferroli: 2+ оплати (50%) + 1 замовлення OKHE (27 020 ₴)',
       cplNote: 'Проти $43.31 та 0.73% CTR у старій кампанії Dražice',
       prevDelta: {
-        spend: 'Активно $56/д · 0 збоїв оплат',
-        leads: '17 піксель + 24 дзв. GA4',
+        spend: 'Meta $56/д + 692: 1 250 ₴/д · Баланс OK',
+        leads: '17 піксель + 25 дзв. (GA4+692)',
         cpl: 'Ferroli Cold $25.77 · RM1 $0.10',
         sales: 'Логи: 5 форм · CRM пілот 2+',
         cr: 'Пілот Ferroli (2 з 4)',
-        ctr: '2.7x вище старого кабінету'
+        ctr: 'Meta 1.96% · Google 692: 9.07%'
       }
     }
   },
 
   googleAdsAccount: {
+    landingsAccountName: 'Богемія — Бойлери (Ferroli & Dražice)',
     landingsAccountId: '692-468-7094',
     landingsMccId: '515-570-7962',
+    landingsPrepaidBalanceUah: 50990.84,
+    landingsTotalPaidUah: 60000.00,
+    landingsActiveBudgetUahNet: 1250.00,
+    landingsActiveCount: 3,
+    landingsPausedCount: 4,
     mainAccountName: 'Bogemia Новий',
     mainAccountId: '715-232-7344',
-    dateRange: '04.12 – 16.12.2026 (13 днів)',
-    autoTagging: '692-468-7094 звʼязано з GA4 421296013 (16.12) · 715-232-7344: Так',
+    dateRange: '692: 04–17.12 · 715: 04–16.12.2026',
+    autoTagging: '692-468-7094 (Доступ live · GA4 421296013 звʼязано) · 715-232-7344: Так',
+    landingsByPeriod: {
+      today: { costUahNet: 1119.13, impressions: 330,  clicks: 43,  ctrPct: 13.03, avgCpcUahNet: 26.03, conversions: 0, cpaUahNet: 0 },
+      '7d':  { costUahNet: 2342.45, impressions: 1083, clicks: 99,  ctrPct: 9.14,  avgCpcUahNet: 23.66, conversions: 1, cpaUahNet: 2342.45 },
+      '14d': { costUahNet: 7507.63, impressions: 3494, clicks: 317, ctrPct: 9.07,  avgCpcUahNet: 23.68, conversions: 1, cpaUahNet: 7507.63 },
+      '30d': { costUahNet: 1809.71, impressions: 749,  clicks: 73,  ctrPct: 9.75,  avgCpcUahNet: 24.79, conversions: 0, cpaUahNet: 0 },
+      all:   { costUahNet: 7507.63, impressions: 3494, clicks: 317, ctrPct: 9.07,  avgCpcUahNet: 23.68, conversions: 1, cpaUahNet: 7507.63 }
+    },
     totals: {
       costUahNet: 41773.63,
       impressions: 310273,
@@ -168,29 +183,198 @@ window.BOGEMIA_DASHBOARD_DATA = {
       draziceConv: 15
     },
     alerts: [
-      'Акаунт нових лендінгів «Богемія — Бойлери» (692-468-7094, MCC 515-570-7962): 16.12 звʼязано з усіма 3 новими ресурсами GA4 Bogemia (421296013: Ferroli G-W3G9KWB7P2, Dražice ONE G-SJ2R46BE20, OKCE G-G8T2KYBTMT), у GA4 повні дані витрат підуть із 17.12. Для миттєвого зняття історії витрат 692-468-7094 залишилось прийняти інвайт «Тільки читання» на пошті.',
+      'Акаунт нових лендінгів 692-468-7094 (MCC 515-570-7962): 17.12 знято повну статистику всіх 7 кампаній (7 507.63 ₴ чистими / 9 009.16 ₴ з ПДВ 20%, залишок передоплати 50 991 ₴). 64% витрат (4 781 ₴ чистими) пішли на 4 загальні кампанії, які вже на паузі; працюють 3 цільові (07:00–22:00, 1 250 ₴/д). Терміново: усі 3 цілі заявок (success.html) у статусі «Очікує перевірки» — імпортувати generate_lead / click_phone / click_viber із GA4 421296013.',
       'Основний акаунт 715-232-7344 (bogemia.ua): низький залишок передоплати (ризик зупинки пошуку й Shopping) + відхилене оголошення в DZD Search Models TEST 11.2026 (група OKHE 100 — битий URL на bogemia.ua).'
     ],
     campaigns: [
       {
-        id: 'gads-692-landings',
-        name: 'Акаунт 692-468-7094 (MCC 515-570-7962) · Нові лендінги',
-        type: 'Пошук · Ferroli + Dražice ONE + OKCE · GA4 421296013 звʼязано',
+        id: 'gads-692-okce-buy',
+        name: '[Dražice OKCE] Пошук | КУПИТИ і ЗАМОВИТИ',
+        type: 'Пошук · dzd-okce.com.ua (692-468-7094 · 07–22)',
         group: 'landings',
         accountTag: '692-468-7094',
-        isLandingsAccount: true,
+        is692: true,
         status: 'active',
-        statusLabel: 'Активний · Бренд 07–22',
-        budgetUahNet: 0,
-        costUahNet: 0,
-        impressions: 0,
-        clicks: 0,
-        ctrPct: 0,
+        statusLabel: 'Активна · 07–22',
+        budgetUahNet: 500,
+        costUahNet: 1828.69,
+        impressions: 868,
+        clicks: 74,
+        ctrPct: 8.53,
+        conversions: 1,
+        cpaUahNet: 1828.69,
+        convValueUah: 0,
+        metricsByPeriod: {
+          today: { costUahNet: 783.94,  impressions: 247, clicks: 31, ctrPct: 12.55, conversions: 0, cpaUahNet: 0 },
+          '7d':  { costUahNet: 1435.78, impressions: 670, clicks: 58, ctrPct: 8.66,  conversions: 1, cpaUahNet: 1435.78 },
+          '14d': { costUahNet: 1828.69, impressions: 868, clicks: 74, ctrPct: 8.53,  conversions: 1, cpaUahNet: 1828.69 },
+          '30d': { costUahNet: 0,       impressions: 0,   clicks: 0,  ctrPct: 0,     conversions: 0, cpaUahNet: 0 },
+          all:   { costUahNet: 1828.69, impressions: 868, clicks: 74, ctrPct: 8.53,  conversions: 1, cpaUahNet: 1828.69 }
+        },
+        verdict: '1 конв. tel: (запит «Dražice бойлер» 44 ₴) · Активувати ціль форм',
+        tone: 'positive'
+      },
+      {
+        id: 'gads-692-ferroli-brand',
+        name: '[Ferroli] Titano Twin — Пошук | Модель і бренд',
+        type: 'Пошук · ferroli-twin.com.ua (692-468-7094 · 07–22)',
+        group: 'landings',
+        accountTag: '692-468-7094',
+        is692: true,
+        status: 'active',
+        statusLabel: 'Активна · 07–22',
+        budgetUahNet: 300,
+        costUahNet: 611.21,
+        impressions: 202,
+        clicks: 23,
+        ctrPct: 11.39,
         conversions: 0,
         cpaUahNet: 0,
         convValueUah: 0,
-        verdict: 'GA4 421296013 звʼязано 16.12 · Прийняти інвайт 692 для витрат',
+        metricsByPeriod: {
+          today: { costUahNet: 271.48, impressions: 26,  clicks: 10, ctrPct: 38.46, conversions: 0, cpaUahNet: 0 },
+          '7d':  { costUahNet: 330.98, impressions: 47,  clicks: 12, ctrPct: 25.53, conversions: 0, cpaUahNet: 0 },
+          '14d': { costUahNet: 611.21, impressions: 202, clicks: 23, ctrPct: 11.39, conversions: 0, cpaUahNet: 0 },
+          '30d': { costUahNet: 160.95, impressions: 48,  clicks: 7,  ctrPct: 14.58, conversions: 0, cpaUahNet: 0 },
+          all:   { costUahNet: 611.21, impressions: 202, clicks: 23, ctrPct: 11.39, conversions: 0, cpaUahNet: 0 }
+        },
+        verdict: 'Високий брендовий CTR (16.12: 38.5%) · Імпортувати цілі GA4',
         tone: 'positive'
+      },
+      {
+        id: 'gads-692-one-buy',
+        name: '[Dražice ONE] Пошук | КУПИТИ і ЗАМОВИТИ',
+        type: 'Пошук · drazice-one.com.ua (692-468-7094 · 07–22)',
+        group: 'landings',
+        accountTag: '692-468-7094',
+        is692: true,
+        status: 'active',
+        statusLabel: 'Активна · 07–22',
+        budgetUahNet: 450,
+        costUahNet: 286.31,
+        impressions: 141,
+        clicks: 11,
+        ctrPct: 7.80,
+        conversions: 0,
+        cpaUahNet: 0,
+        convValueUah: 0,
+        metricsByPeriod: {
+          today: { costUahNet: 63.71,  impressions: 36,  clicks: 2,  ctrPct: 5.56, conversions: 0, cpaUahNet: 0 },
+          '7d':  { costUahNet: 286.31, impressions: 125, clicks: 11, ctrPct: 8.80, conversions: 0, cpaUahNet: 0 },
+          '14d': { costUahNet: 286.31, impressions: 141, clicks: 11, ctrPct: 7.80, conversions: 0, cpaUahNet: 0 },
+          '30d': { costUahNet: 0,      impressions: 0,   clicks: 0,  ctrPct: 0,    conversions: 0, cpaUahNet: 0 },
+          all:   { costUahNet: 286.31, impressions: 141, clicks: 11, ctrPct: 7.80, conversions: 0, cpaUahNet: 0 }
+        },
+        verdict: 'Старт навчання (11 кліків) · Ціль success.html у Pending',
+        tone: 'neutral'
+      },
+      {
+        id: 'gads-692-ferroli-flat',
+        name: '[Ferroli] Titano Twin — Пошук | Плоский бойлер і Ціна',
+        type: 'Пошук · ferroli-twin.com.ua (692-468-7094 · Загальні)',
+        group: 'landings',
+        accountTag: '692-468-7094',
+        is692: true,
+        status: 'paused',
+        statusLabel: 'На паузі (16.12)',
+        budgetUahNet: 100,
+        costUahNet: 2318.45,
+        impressions: 1334,
+        clicks: 117,
+        ctrPct: 8.77,
+        conversions: 0,
+        cpaUahNet: 0,
+        convValueUah: 0,
+        metricsByPeriod: {
+          today: { costUahNet: 0,       impressions: 13,   clicks: 0,   ctrPct: 0,    conversions: 0, cpaUahNet: 0 },
+          '7d':  { costUahNet: 124.24,  impressions: 150,  clicks: 11,  ctrPct: 7.33, conversions: 0, cpaUahNet: 0 },
+          '14d': { costUahNet: 2318.45, impressions: 1334, clicks: 117, ctrPct: 8.77, conversions: 0, cpaUahNet: 0 },
+          '30d': { costUahNet: 1560.45, impressions: 662,  clicks: 63,  ctrPct: 9.52, conversions: 0, cpaUahNet: 0 },
+          all:   { costUahNet: 2318.45, impressions: 1334, clicks: 117, ctrPct: 8.77, conversions: 0, cpaUahNet: 0 }
+        },
+        verdict: 'Вчасно зупинено 16.12 · 117 загальних кліків без заявок',
+        tone: 'warn'
+      },
+      {
+        id: 'gads-692-ferroli-buy',
+        name: '[Ferroli] Titano Twin — Пошук | КУПИТИ і ЗАМОВИТИ',
+        type: 'Пошук · ferroli-twin.com.ua (692-468-7094 · Загальні)',
+        group: 'landings',
+        accountTag: '692-468-7094',
+        is692: true,
+        status: 'paused',
+        statusLabel: 'На паузі (16.12)',
+        budgetUahNet: 500,
+        costUahNet: 2169.82,
+        impressions: 784,
+        clicks: 74,
+        ctrPct: 9.44,
+        conversions: 0,
+        cpaUahNet: 0,
+        convValueUah: 0,
+        metricsByPeriod: {
+          today: { costUahNet: 0,       impressions: 8,   clicks: 0,  ctrPct: 0,    conversions: 0, cpaUahNet: 0 },
+          '7d':  { costUahNet: 116.84,  impressions: 49,  clicks: 4,  ctrPct: 8.16, conversions: 0, cpaUahNet: 0 },
+          '14d': { costUahNet: 2169.82, impressions: 784, clicks: 74, ctrPct: 9.44, conversions: 0, cpaUahNet: 0 },
+          '30d': { costUahNet: 88.31,   impressions: 39,  clicks: 3,  ctrPct: 7.69, conversions: 0, cpaUahNet: 0 },
+          all:   { costUahNet: 2169.82, impressions: 784, clicks: 74, ctrPct: 9.44, conversions: 0, cpaUahNet: 0 }
+        },
+        verdict: 'Зупинено 16.12 · CPC 29.32 ₴ чист. (0 конверсій)',
+        tone: 'warn'
+      },
+      {
+        id: 'gads-692-okce-gen',
+        name: '[Dražice OKCE] Пошук | Загальні й Ціна (ліміт)',
+        type: 'Пошук · dzd-okce.com.ua (692-468-7094 · Загальні)',
+        group: 'landings',
+        accountTag: '692-468-7094',
+        is692: true,
+        status: 'paused',
+        statusLabel: 'На паузі',
+        budgetUahNet: 80,
+        costUahNet: 172.72,
+        impressions: 58,
+        clicks: 11,
+        ctrPct: 18.97,
+        conversions: 0,
+        cpaUahNet: 0,
+        convValueUah: 0,
+        metricsByPeriod: {
+          today: { costUahNet: 0,      impressions: 0,  clicks: 0,  ctrPct: 0,     conversions: 0, cpaUahNet: 0 },
+          '7d':  { costUahNet: 0,      impressions: 2,  clicks: 0,  ctrPct: 0,     conversions: 0, cpaUahNet: 0 },
+          '14d': { costUahNet: 172.72, impressions: 58, clicks: 11, ctrPct: 18.97, conversions: 0, cpaUahNet: 0 },
+          '30d': { costUahNet: 0,      impressions: 0,  clicks: 0,  ctrPct: 0,     conversions: 0, cpaUahNet: 0 },
+          all:   { costUahNet: 172.72, impressions: 58, clicks: 11, ctrPct: 18.97, conversions: 0, cpaUahNet: 0 }
+        },
+        verdict: 'Зупинено · Фокус на «OKCE КУПИТИ і ЗАМОВИТИ»',
+        tone: 'neutral'
+      },
+      {
+        id: 'gads-692-one-gen',
+        name: '[Dražice ONE] Пошук | Загальні й Ціна (ліміт)',
+        type: 'Пошук · drazice-one.com.ua (692-468-7094 · Загальні)',
+        group: 'landings',
+        accountTag: '692-468-7094',
+        is692: true,
+        status: 'paused',
+        statusLabel: 'На паузі',
+        budgetUahNet: 80,
+        costUahNet: 120.43,
+        impressions: 107,
+        clicks: 7,
+        ctrPct: 6.54,
+        conversions: 0,
+        cpaUahNet: 0,
+        convValueUah: 0,
+        metricsByPeriod: {
+          today: { costUahNet: 0,      impressions: 0,   clicks: 0, ctrPct: 0,    conversions: 0, cpaUahNet: 0 },
+          '7d':  { costUahNet: 48.30,  impressions: 40,  clicks: 3, ctrPct: 7.50, conversions: 0, cpaUahNet: 0 },
+          '14d': { costUahNet: 120.43, impressions: 107, clicks: 7, ctrPct: 6.54, conversions: 0, cpaUahNet: 0 },
+          '30d': { costUahNet: 0,      impressions: 0,   clicks: 0, ctrPct: 0,    conversions: 0, cpaUahNet: 0 },
+          all:   { costUahNet: 120.43, impressions: 107, clicks: 7, ctrPct: 6.54, conversions: 0, cpaUahNet: 0 }
+        },
+        verdict: 'Зупинено · Фокус на «ONE КУПИТИ і ЗАМОВИТИ»',
+        tone: 'neutral'
       },
       {
         name: 'DZD Search Models TEST 11.2026',
@@ -392,16 +576,16 @@ window.BOGEMIA_DASHBOARD_DATA = {
       dailyBudgetUsd: 16,
       avgCheckUah: 15500,
       grossMarginPct: 24,
-      aiAction: 'Спліт AD01 у Meta · Прийняти інвайт 692 (GA4 570650370 live)',
+      aiAction: 'Спліт AD01 у Meta · 692: бренд 07–22 (імпорт цілей GA4)',
       aiTone: 'warn',
-      dataNote: 'Meta 16.12: Cold $180.43 (7 лідів) + RM1 $5.49 (5.24% CTR, $0.10 CPC, 2 дзвінки GA4). Новий GA4 Bogemia (570650370 / G-W3G9KWB7P2) вже встановлено, Realtime працює і звʼязано з Google Ads 692-468-7094 (історія 04–16.12 — зі старого GA4 566010424).',
+      dataNote: 'Meta 16.12: Cold $180.43 (7 лідів) + RM1 $5.49 (5.24% CTR, $0.10 CPC, 2 дзвінки GA4). Google Ads 692-468-7094 (live 17.12): 5 099 ₴ чистими (6 119 ₴ з ПДВ), 214 кліків, CTR 9.22% — з них 4 488 ₴ припало на 2 загальні кампанії (зупинені 16.12), залишилась брендова (300 ₴/д, 07–22, 16.12 CTR 38.5%). Новий GA4 570650370 працює (Realtime: 2 користувачі 17.12).',
       metricsByPeriod: {
         today: {
           impressions: 1633, clicks: 42, lpv: 38, spendUsd: 8.29,
           leads: 0, pixelLeads: 0, phoneClicks: 0,
           leadSplit: 'Cold $5.78 + RM1 $2.51 (5.35%)',
-          crmPrimary: '42 сеанси GA4', crmSub: '34 Meta · 6 Google · 0 лог',
-          revPrimary: 'RM1 $0.11 CPC', revSub: '692-468-7094: бренд 07–22',
+          crmPrimary: '42 сеанси GA4', crmSub: '34 Meta · 10 кліків 692',
+          revPrimary: 'RM1 $0.11 CPC', revSub: '692: 271 ₴ · 10 кл. (38% CTR)',
           inWork: 0, invoices: 0, sales: 0, salesConfirmedMin: false, revenueUah: 0
         },
         '7d': {
@@ -409,7 +593,7 @@ window.BOGEMIA_DASHBOARD_DATA = {
           leads: 0, pixelLeads: 0, phoneClicks: 3,
           leadSplit: 'Cold $18.01 + RM1 $5.49 (5.24%)',
           crmPrimary: '3 дзвінки GA4', crmSub: '2 з RM1 ($2.75/дзв.)',
-          revPrimary: '228 сеансів GA4', revSub: '46 Google CPC (14–16.12)',
+          revPrimary: '228 сеансів GA4', revSub: '692: 572 ₴ чист. · 27 кл.',
           inWork: 0, invoices: 0, sales: 0, salesConfirmedMin: false, revenueUah: 0
         },
         '14d': {
@@ -417,7 +601,7 @@ window.BOGEMIA_DASHBOARD_DATA = {
           leads: 7, pixelLeads: 16, phoneClicks: 24,
           leadSplit: 'Meta: 7 · Піксель: 16 · Дзв.: 24',
           crmPrimary: '2+ (пілот)', crmSub: 'CR 50% (2/4) · Лог: 4 форми',
-          revPrimary: 'GA4: 1 265', revSub: 'Google 692: 212 сеансів',
+          revPrimary: 'GA4: 1 265', revSub: '692: 5 099 ₴ · 214 кл. (0 конв.)',
           inWork: 1, invoices: 1, sales: 2, salesConfirmedMin: true, revenueUah: 0
         },
         '30d': {
@@ -425,7 +609,7 @@ window.BOGEMIA_DASHBOARD_DATA = {
           leads: 7, pixelLeads: 16, phoneClicks: 17,
           leadSplit: 'Meta: 7 · Піксель: 16 · Дзв.: 17',
           crmPrimary: '2+ (пілот)', crmSub: '2 оплати з 4 угод (50%)',
-          revPrimary: 'CR 50% (пілот)', revSub: '3 відео AS1: $7.83',
+          revPrimary: 'CR 50% (пілот)', revSub: '692: 1 810 ₴ · 73 кліки',
           inWork: 1, invoices: 1, sales: 2, salesConfirmedMin: true, revenueUah: 0
         },
         all: {
@@ -433,7 +617,7 @@ window.BOGEMIA_DASHBOARD_DATA = {
           leads: 7, pixelLeads: 16, phoneClicks: 24,
           leadSplit: 'Meta: 7 · Піксель: 16 · Дзв.: 24',
           crmPrimary: '2+ (пілот)', crmSub: 'CR 50% (2/4) · Лог: 4 форми',
-          revPrimary: 'GA4: 1 265', revSub: 'Google 692: 212 сеансів',
+          revPrimary: 'GA4: 1 265', revSub: '692: 5 099 ₴ · 214 кл. (0 конв.)',
           inWork: 1, invoices: 1, sales: 2, salesConfirmedMin: true, revenueUah: 0
         }
       },
@@ -453,16 +637,16 @@ window.BOGEMIA_DASHBOARD_DATA = {
         { name: 'AD03_Video_Svitlo_WiFi (світло / Wi-Fi)', channel: 'Meta (AS1 · 04–14.12)', spendUsd: 21.09, frequency: 1.39, ctr: 2.59, leads: 2, cplUsd: 10.55, status: 'fresh', statusLabel: 'Стабільний · Топ-2' },
         { name: 'AD01_Video_MaloMiscia (ніша / мало місця)', channel: 'Meta (AS1 · 04–14.12)', spendUsd: 42.95, frequency: 1.31, ctr: 2.06, leads: 2, cplUsd: 21.48, status: 'watch', statusLabel: 'Перекіс бюджету · Винести окремо' },
         { name: 'AD02_Video_30sec (огляд 30 с)', channel: 'Meta (AS1 · Пауза 10.12)', spendUsd: 30.53, frequency: 1.36, ctr: 2.34, leads: 0, cplUsd: 0, status: 'burnout', statusLabel: 'Вимкнено 10.12 · 0 лідів' },
-        { name: 'Google CPC #24605407142 (117 сеансів · 692-468-7094)', channel: 'Google Ads (GA4 04–16.12)', spendUsd: 0, frequency: 0, ctr: 0, leads: 0, cplUsd: 0, status: 'watch', statusLabel: '16.12: лишили бренд 07:00–22:00' },
-        { name: 'Google CPC #24625199896 (63 сеанси · 692-468-7094)', channel: 'Google Ads (GA4 04–16.12)', spendUsd: 0, frequency: 0, ctr: 0, leads: 0, cplUsd: 0, status: 'burnout', statusLabel: 'Загальні запити · Вимкнено 16.12' },
-        { name: 'Google CPC #24602266259 (21 сеанс · 692-468-7094)', channel: 'Google Ads (GA4 04–16.12)', spendUsd: 0, frequency: 0, ctr: 0, leads: 0, cplUsd: 0, status: 'burnout', statusLabel: 'Загальні запити · Вимкнено 16.12' }
+        { name: '[Ferroli] Пошук | Модель і бренд (692 · 300 ₴/д · 07–22)', channel: 'Google Ads 692 (04–17.12)', spendUsd: 14.69, frequency: 0, ctr: 11.39, leads: 0, cplUsd: 0, status: 'fresh', statusLabel: 'Активна · 611 ₴ чист. · 23 кліки (16.12: 38.5%)' },
+        { name: '[Ferroli] Пошук | Плоский бойлер і Ціна (692 · Пауза)', channel: 'Google Ads 692 (04–16.12)', spendUsd: 55.73, frequency: 0, ctr: 8.77, leads: 0, cplUsd: 0, status: 'burnout', statusLabel: 'Вимкнено 16.12 · 2 318 ₴ чист. · 117 кліків' },
+        { name: '[Ferroli] Пошук | КУПИТИ і ЗАМОВИТИ (692 · Пауза)', channel: 'Google Ads 692 (10–16.12)', spendUsd: 52.16, frequency: 0, ctr: 9.44, leads: 0, cplUsd: 0, status: 'burnout', statusLabel: 'Вимкнено 16.12 · 2 170 ₴ чист. · 74 кліки' }
       ],
       quizAnalytics: {
         type: 'b2c',
-        primaryTitle: 'Канали й кампанії в Google Analytics 4 (04–16.12 · 1 265 сеансів, live)',
+        primaryTitle: 'Канали й кампанії в Google Analytics 4 + Google Ads 692 (04–17.12)',
         primaryItems: [
           { label: 'Meta Cold Launch (876 сеансів · 127 form_start · 19 дзв. · 16 форм)', share: 69, count: 876, note: 'Головне джерело заявок і дзвінків на сайті' },
-          { label: 'Google CPC 692-468-7094 (212 сеансів · 12 form_start · 0 лідів)', share: 17, count: 212, note: '16.12 дві небрендові вимкнено, лишився бренд 07–22; потрібна привʼязка до GA4' },
+          { label: 'Google Ads 692-468-7094 (214 кліків / 212 сеансів GA4 · 5 099 ₴ чист.)', share: 17, count: 214, note: '4 488 ₴ спалили 2 загальні кампанії (на паузі); активна брендова 300 ₴/д (07–22)' },
           { label: 'Direct / FB Referrals / Organic (123 сеанси · 3 дзв. · 5 форм)', share: 10, count: 123, note: 'Усього в GA4: 1 381 page_view, 12 /success.html, 144 form_start, 24 click_phone' },
           { label: 'Meta Remarketing Titano_Twin_Remarketing (54 сеанси · 2 дзвінки!)', share: 4, count: 54, note: 'Запущено 14.12 ($5.49) — 2 кліки по телефону ($2.75/клік) при 5.24% CTR' }
         ],
@@ -497,16 +681,16 @@ window.BOGEMIA_DASHBOARD_DATA = {
       dailyBudgetUsd: 20,
       avgCheckUah: 27020,
       grossMarginPct: 25,
-      aiAction: 'Вимкнути AD02 в AS1 · Спліт AD01/AD03 (GA4 570639158 live)',
+      aiAction: 'Вимкнути AD02 в AS1 · Спліт AD01/AD03 · 692: 407 ₴ (18 кл.)',
       aiTone: 'warn',
-      dataNote: 'Meta 16.12: $87.91, 306 кліків (1.91% CTR), 272 LPV, 1 замовлення в leads.jsonl (12.12: 27 020 ₴). AD02 (1:45) зʼїв 75.5% ($66.40) і отримав «Нижче середнього» в AS1, тоді як AD03 дає 3.14% CTR і $0.13 CPC. Новий GA4 Bogemia (570639158 / G-SJ2R46BE20) вже працює в Realtime і звʼязаний із Google Ads 692-468-7094.',
+      dataNote: 'Meta 16.12: $87.91, 306 кліків (1.91% CTR), 272 LPV, 1 замовлення в leads.jsonl (12.12: 27 020 ₴). Google Ads 692-468-7094 (live 17.12): 407 ₴ чистими (488 ₴ з ПДВ), 18 кліків (CTR 7.26%, 0 конв. — активна «КУПИТИ і ЗАМОВИТИ» 450 ₴/д 07–22, загальна на паузі). Новий GA4 570639158 звʼязаний із 692-468-7094.',
       metricsByPeriod: {
         today: {
           impressions: 2272, clicks: 36, lpv: 31, spendUsd: 11.23,
           leads: 0, pixelLeads: 0, phoneClicks: 0,
           leadSplit: '16.12: 0 форм · CTR 1.58%',
           crmPrimary: '0 за 16.12', crmSub: 'AD02 тягне бюджет у AS1',
-          revPrimary: 'LPV 31 (86%)', revSub: 'CPC $0.31 · Потрібен спліт',
+          revPrimary: 'LPV 31 (86%)', revSub: '692: 64 ₴ чист. · 2 кліки',
           inWork: 0, invoices: 0, sales: 0, salesConfirmedMin: false, revenueUah: 0
         },
         '7d': {
@@ -514,7 +698,7 @@ window.BOGEMIA_DASHBOARD_DATA = {
           leads: 0, pixelLeads: 0, phoneClicks: 0,
           leadSplit: '15–16.12: 0 форм · 69 LPV',
           crmPrimary: '0 за 15–16.12', crmSub: '4 дні без нових форм',
-          revPrimary: 'CPC $0.30', revSub: 'AD02 AS1: нижче середнього',
+          revPrimary: 'CPC $0.30', revSub: '692: 335 ₴ чист. · 14 кліків',
           inWork: 0, invoices: 0, sales: 0, salesConfirmedMin: false, revenueUah: 0
         },
         '14d': {
@@ -522,7 +706,7 @@ window.BOGEMIA_DASHBOARD_DATA = {
           leads: 1, pixelLeads: 1, phoneClicks: 0,
           leadSplit: 'Meta: 1 · Лог 12.12 (80 л)',
           crmPrimary: '1 замовлення', crmSub: 'Лог 12.12 · 13–16.12: 0',
-          revPrimary: '27 020 ₴', revSub: 'GA4 G-SJ2R46BE20 + 692 live',
+          revPrimary: '27 020 ₴', revSub: '692: 407 ₴ · 18 кл. · GA4 live',
           inWork: 1, invoices: 0, sales: 0, salesConfirmedMin: false, revenueUah: 0, loggedOrderUah: 27020
         },
         '30d': {
@@ -538,7 +722,7 @@ window.BOGEMIA_DASHBOARD_DATA = {
           leads: 1, pixelLeads: 1, phoneClicks: 0,
           leadSplit: 'Meta: 1 · Лог 12.12 (80 л)',
           crmPrimary: '1 замовлення', crmSub: 'Лог 12.12 · 13–16.12: 0',
-          revPrimary: '27 020 ₴', revSub: 'GA4 G-SJ2R46BE20 + 692 live',
+          revPrimary: '27 020 ₴', revSub: '692: 407 ₴ · 18 кл. · GA4 live',
           inWork: 1, invoices: 0, sales: 0, salesConfirmedMin: false, revenueUah: 0, loggedOrderUah: 27020
         }
       },
@@ -554,7 +738,8 @@ window.BOGEMIA_DASHBOARD_DATA = {
         { name: 'AD01 | Compact 33.5cm & Niche (23s)', channel: 'Meta (AS1+AS2 · Live 16.12)', spendUsd: 15.24, frequency: 1.31, ctr: 2.06, leads: 0, cplUsd: 0, status: 'fresh', statusLabel: 'CPC $0.26 · Винести в окрему групу' },
         { name: 'AD02 | Full Review 105s (AS2 Регіони)', channel: 'Meta (AS2 · Live 16.12)', spendUsd: 27.55, frequency: 1.33, ctr: 1.71, leads: 1, cplUsd: 27.55, status: 'watch', statusLabel: '1 замовлення (12.12) · Контроль' },
         { name: 'AD02 | Full Review 105s (AS1 TOP-4)', channel: 'Meta (AS1 · Live 16.12)', spendUsd: 38.85, frequency: 1.34, ctr: 1.73, leads: 0, cplUsd: 0, status: 'burnout', statusLabel: 'Нижче середнього (Meta) · Вимкнути' },
-        { name: 'Google Пошук (акаунт 692-468-7094 · +20% ПДВ)', channel: 'Google Ads (MCC 515-570-7962)', spendUsd: 0, frequency: 0, ctr: 0, leads: 0, cplUsd: 0, status: 'planned', statusLabel: 'Поставити GA4 + підтягнути витрати API' }
+        { name: '[Dražice ONE] Пошук | КУПИТИ і ЗАМОВИТИ (692 · 450 ₴/д)', channel: 'Google Ads 692 (12–17.12)', spendUsd: 6.88, frequency: 0, ctr: 7.80, leads: 0, cplUsd: 0, status: 'fresh', statusLabel: 'Активна 07–22 · 286 ₴ чист. · 11 кліків' },
+        { name: '[Dražice ONE] Пошук | Загальні й Ціна (692 · Пауза)', channel: 'Google Ads 692 (13–16.12)', spendUsd: 2.89, frequency: 0, ctr: 6.54, leads: 0, cplUsd: 0, status: 'burnout', statusLabel: 'Вимкнено · 120 ₴ чист. · 7 кліків' }
       ],
       quizAnalytics: {
         type: 'b2c',
@@ -593,32 +778,32 @@ window.BOGEMIA_DASHBOARD_DATA = {
       dailyBudgetUsd: 20,
       avgCheckUah: 20440,
       grossMarginPct: 24,
-      aiAction: 'Критично: $91.99 / 0 · Пауза або офер (GA4 570652395 live)',
+      aiAction: 'Meta: пауза ($91.99/0) · 692 дав 1 дзвінок tel: (44 ₴)',
       aiTone: 'warn',
-      dataNote: 'Meta 16.12: $91.99 (16.12: $19.44, CTR 1.07%, CPC $0.54), 209 кліків, 174 LPV, 0 реальних форм у leads.jsonl. Новий GA4 Bogemia (570652395 / G-G8T2KYBTMT) встановлено й звʼязано з Google Ads 692-468-7094 (16.12) — тепер бачитимемо дзвінки, Viber і пошук; по Meta вирішити паузу або перезбірку офера.',
+      dataNote: 'Meta 16.12: $91.99 (16.12: $19.44, CTR 1.07%, CPC $0.54), 209 кліків, 0 форм. Google Ads 692-468-7094 (live 17.12): 2 001 ₴ чистими (2 402 ₴ з ПДВ), 85 кліків (CTR 9.18%) і 1 жива конверсія (клік по телефону tel: 15.12 за брендовим запитом «Dražice бойлер» — 44 ₴). Новий GA4 570652395 звʼязаний із 692; по Meta погодити паузу або перезбірку офера.',
       metricsByPeriod: {
         today: {
           impressions: 3354, clicks: 36, lpv: 33, spendUsd: 19.44,
           leads: 0, pixelLeads: 0, phoneClicks: 0,
           leadSplit: '16.12: 0 форм · CTR 1.07%',
-          crmPrimary: '0 за 16.12', crmSub: 'Найвища витрата дня ($19.44)',
-          revPrimary: 'CPC $0.54', revSub: 'LPV 33 ($0.59) · Стоп-сигнал',
+          crmPrimary: '0 за 16.12', crmSub: 'Meta $19.44 + 692: 784 ₴',
+          revPrimary: '692: 31 клік', revSub: 'CTR 12.6% · Meta CPC $0.54',
           inWork: 0, invoices: 0, sales: 0, salesConfirmedMin: false, revenueUah: 0
         },
         '7d': {
           impressions: 5796, clicks: 71, lpv: 61, spendUsd: 34.99,
-          leads: 0, pixelLeads: 0, phoneClicks: 0,
-          leadSplit: '15–16.12: $34.99 · 0 форм',
-          crmPrimary: '0 за 15–16.12', crmSub: 'Після AD02v2 лідів 0',
-          revPrimary: 'CTR 1.22%', revSub: 'LPV 61 ($0.57) · Перегляд',
+          leads: 0, pixelLeads: 0, phoneClicks: 1,
+          leadSplit: 'Meta: 0 · Google 692: 1 tel:',
+          crmPrimary: '1 дзвінок (692)', crmSub: '15.12 із пошуку · Meta 0',
+          revPrimary: '692: 58 кліків', revSub: '1 436 ₴ чист. · Meta $34.99',
           inWork: 0, invoices: 0, sales: 0, salesConfirmedMin: false, revenueUah: 0
         },
         '14d': {
           impressions: 15762, clicks: 209, lpv: 174, spendUsd: 91.99,
-          leads: 0, pixelLeads: 0, phoneClicks: 0,
-          leadSplit: 'Meta: 0 · Лог leads.jsonl: 0',
-          crmPrimary: '0 заявок', crmSub: 'AD02v2 запущено 15–16.12',
-          revPrimary: 'CPC $0.44', revSub: 'GA4 G-G8T2KYBTMT + 692 live',
+          leads: 0, pixelLeads: 0, phoneClicks: 1,
+          leadSplit: 'Meta: 0 · Google 692: 1 tel:',
+          crmPrimary: '1 дзвінок (692)', crmSub: '15.12 «Dražice бойлер» (44 ₴)',
+          revPrimary: '692: 2 001 ₴', revSub: '85 кліків · Meta CPC $0.44',
           inWork: 0, invoices: 0, sales: 0, salesConfirmedMin: false, revenueUah: 0
         },
         '30d': {
@@ -631,10 +816,10 @@ window.BOGEMIA_DASHBOARD_DATA = {
         },
         all: {
           impressions: 15762, clicks: 209, lpv: 174, spendUsd: 91.99,
-          leads: 0, pixelLeads: 0, phoneClicks: 0,
-          leadSplit: 'Meta: 0 · Лог leads.jsonl: 0',
-          crmPrimary: '0 заявок', crmSub: 'AD02v2 запущено 15–16.12',
-          revPrimary: 'CPC $0.44', revSub: 'GA4 G-G8T2KYBTMT + 692 live',
+          leads: 0, pixelLeads: 0, phoneClicks: 1,
+          leadSplit: 'Meta: 0 · Google 692: 1 tel:',
+          crmPrimary: '1 дзвінок (692)', crmSub: '15.12 «Dražice бойлер» (44 ₴)',
+          revPrimary: '692: 2 001 ₴', revSub: '85 кліків · Meta CPC $0.44',
           inWork: 0, invoices: 0, sales: 0, salesConfirmedMin: false, revenueUah: 0
         }
       },
@@ -646,11 +831,12 @@ window.BOGEMIA_DASHBOARD_DATA = {
         { date: '16.12', spendUsd: 19.44, leads: 0, sales: 0 }
       ],
       creatives: [
-        { name: 'AD01 | Dry Ceramic TEN & 42mm Termos (21s)', channel: 'Meta (AS1+AS2 · 11–14.12)', spendUsd: 9.14, frequency: 1.19, ctr: 2.09, leads: 0, cplUsd: 0, status: 'fresh', statusLabel: 'Найкращий CTR · AS2 CPC $0.16' },
+        { name: '[Dražice OKCE] Пошук | КУПИТИ і ЗАМОВИТИ (692 · 500 ₴/д)', channel: 'Google Ads 692 (12–17.12)', spendUsd: 43.96, frequency: 0, ctr: 8.53, leads: 1, cplUsd: 43.96, status: 'fresh', statusLabel: 'Активна 07–22 · 1 829 ₴ чист. · 1 конв. tel:' },
+        { name: '[Dražice OKCE] Пошук | Загальні й Ціна (692 · Пауза)', channel: 'Google Ads 692 (13–16.12)', spendUsd: 4.15, frequency: 0, ctr: 18.97, leads: 0, cplUsd: 0, status: 'burnout', statusLabel: 'Вимкнено · 173 ₴ чист. · 11 кліків' },
+        { name: 'AD01 | Dry Ceramic TEN & 42mm Termos (21s)', channel: 'Meta (AS1+AS2 · 11–14.12)', spendUsd: 9.14, frequency: 1.19, ctr: 2.09, leads: 0, cplUsd: 0, status: 'fresh', statusLabel: 'Найкращий CTR Meta · AS2 CPC $0.16' },
         { name: 'AD03 | Models & Prices 50-200L (21s)', channel: 'Meta (AS1+AS2 · 11–14.12)', spendUsd: 7.09, frequency: 1.21, ctr: 2.01, leads: 0, cplUsd: 0, status: 'fresh', statusLabel: 'CTR 2.01% · Мало показів' },
         { name: 'AD02 | Full Review & Quiz 45s (81s)', channel: 'Meta (Пауза 15–16.12)', spendUsd: 28.70, frequency: 1.15, ctr: 1.16, leads: 0, cplUsd: 0, status: 'burnout', statusLabel: 'Вимкнено · 64% витрат (11–14.12)' },
-        { name: 'AD02v2 | Live Review Short (33s/35s)', channel: 'Meta (AS1+AS2 · 15–16.12)', spendUsd: 0, frequency: 0, ctr: 0, leads: 0, cplUsd: 0, status: 'watch', statusLabel: '15–16.12: $34.99 разом · 0 лідів' },
-        { name: 'Google Пошук (акаунт 692-468-7094 · +20% ПДВ)', channel: 'Google Ads (MCC 515-570-7962)', spendUsd: 0, frequency: 0, ctr: 0, leads: 0, cplUsd: 0, status: 'planned', statusLabel: 'Поставити GA4 + підтягнути витрати API' }
+        { name: 'AD02v2 | Live Review Short (33s/35s)', channel: 'Meta (AS1+AS2 · 15–16.12)', spendUsd: 0, frequency: 0, ctr: 0, leads: 0, cplUsd: 0, status: 'watch', statusLabel: '15–16.12: $34.99 разом · 0 лідів' }
       ],
       quizAnalytics: {
         type: 'b2c',
@@ -1054,16 +1240,16 @@ window.BOGEMIA_DASHBOARD_DATA = {
 
   diagnosticsAudit: [
     {
-      reason: 'Прийняти інвайт у Google Ads 692-468-7094 (єдиний GA4 421296013 вже звʼязано 16.12!)',
-      badge: '1 клік у пошті',
+      reason: 'Google Ads 692-468-7094: усі 3 цілі форм (success.html) у статусі «Очікує перевірки» і немає імпорту з GA4',
+      badge: '3 з 4 цілей Pending',
       pct: 100,
-      action: 'Усі 3 нові GA4-ресурси (570650370, 570639158, 570652395) уже встановлені й звʼязані з 692-468-7094; залишилось прийняти запрошення на пошті, щоб одразу підтягнути історію витрат (+20% ПДВ).'
+      action: 'Зараз активний лише клік по телефону (tel:, 1 конв. по OKCE). Імпортувати події generate_lead / click_phone / click_viber із нового GA4 Bogemia (421296013) у 692-468-7094, щоб алгоритми навчалися на заявках.'
     },
     {
-      reason: 'Dražice OKCE: $91.99 і 0 лідів (16.12 витрачено $19.44 за CTR 1.07% і CPC $0.54)',
-      badge: '$91.99 · 0 заявок',
+      reason: 'Dražice OKCE: $91.99 у Meta без заявок (16.12 CTR 1.07%, CPC $0.54), але Google 692 вже дав 1 дзвінок tel:',
+      badge: 'Meta $91.99 / 0',
       pct: 92,
-      action: 'Навіть після заміни AD02 → AD02v2 заявок немає, а клік здорожчав. Звірити вхідні дзвінки в Bitrix24 та погодити паузу або перезбірку офера.'
+      action: 'Пошук 692 привів 1 дзвінок за брендовим запитом «Dražice бойлер» (44 ₴), а Meta OKCE спалив $91.99 без форм — зупинити або перезібрати Meta-офер і звірити дзвінки в Bitrix24.'
     },
     {
       reason: 'Dražice OKHE ONE/E: AD02 (1:45) зʼїв 75.5% бюджету ($66.40) і має «Нижче середнього» в AS1',
@@ -1075,7 +1261,7 @@ window.BOGEMIA_DASHBOARD_DATA = {
       reason: 'Основний Google Ads 715-232-7344: низька передоплата + битий URL OKHE 100 + allowlist Pixel',
       badge: '3 техзадачі',
       pct: 64,
-      action: 'Поповнити баланс 715-232-7344, виправити URL www.bogemia.ua/drazice/okhe-100 у DZD Search Models TEST та підтвердити 2 домени в allowlist Meta Pixel.'
+      action: 'Поповнити баланс 715-232-7344 (на відміну від 692, де баланс 50 991 ₴), виправити URL www.bogemia.ua/drazice/okhe-100 та підтвердити 2 домени в allowlist Meta Pixel.'
     },
     {
       reason: 'Автозбір заявок із leads_log/leads.jsonl та переїзд на adm.tools із серверною авторизацією',
@@ -1116,26 +1302,26 @@ window.BOGEMIA_DASHBOARD_DATA = {
         detail: 'За 2 доби (15–16.12) ремаркетинг привів 56 кліків (54 сеанси в GA4) і 2 кліки по телефону при бюджеті $4/день — найефективніша звʼязка Meta.'
       },
       {
-        title: 'Google Ads підтвердив високий попит на Atmos (583 ₴ без ПДВ) та SH Dražice Електро (443 ₴)',
-        metric: '12 конверсій · Топ CPA',
-        detail: 'У 715-232-7344 «Бренд Atmos CPA 800» дав 10 конв. по 583 ₴ (700 ₴ з ПДВ, CTR 9%), а SH Dražice Електро — 2 конв. по 443 ₴. Пряма база для старту atmos-dc.bogemia.ua та drazice-ntr.bogemia.ua.'
+        title: 'Google Ads 692-468-7094 очищено від загальних запитів (64% витрат на паузі), бренд CTR до 38.5%',
+        metric: 'Баланс 50 991 ₴ · 1 конв. tel:',
+        detail: 'Аудит 692-468-7094 підтвердив: 4 781 ₴ чистими спалили 4 загальні кампанії (вже на паузі). Залишились 3 цільові (07–22, 1 250 ₴/д): OKCE вже дав 1 дзвінок із запиту «Dražice бойлер» (44 ₴), Ferroli бренд — 38.5% CTR.'
       },
       {
-        title: 'Швидка перемога: спліт бюджету на AD03 в OKHE ONE/E (3.14% CTR, $0.13 CPC) + 4 піддомени Хвилі №1',
-        metric: 'ferroli-rrt · atmos-dc · ntr · combi',
-        detail: 'Вимкнення довгого AD02 (1:45) в AS1 перенаправить бюджет на AD01/AD03; затверджено 4 піддомени Хвилі №1 і готовий B2B-лендінг.'
+        title: 'Швидкі перемоги: спліт AD03 в OKHE ONE/E (3.14% CTR, $0.13 CPC) + 4 піддомени Хвилі №1',
+        metric: 'Atmos CPA 583 ₴ · 4 слоти',
+        detail: 'У 715-232-7344 Atmos (10 конв. по 583 ₴) та SH Dražice Електро (443 ₴) підтверджують попит під atmos-dc, drazice-ntr, drazice-combi і ferroli-rrt.'
       }
     ],
     attentionSignals: [
       {
-        title: 'Єдиний GA4 Bogemia (421296013) запрацював на всіх 3 сайтах і звʼязаний із 692-468-7094',
-        metric: '570650370 · 570639158 · 570652395',
-        detail: 'Доступ «Читач» і Realtime на Ferroli та Dražice OKHE вже підтверджено, налаштовані click_phone / click_viber / generate_lead. Залишилось прийняти інвайт 692-468-7094 у пошті для зняття витрат.'
+        title: 'У Google Ads 692-468-7094 усі 3 цілі заявок (success.html) у статусі Pending, без імпорту GA4',
+        metric: 'Імпортувати GA4 421296013',
+        detail: 'Із 6 налаштованих дій активна лише tel: (1 дзвінок OKCE). Потрібно імпортувати generate_lead / click_phone / click_viber із звʼязаного GA4 421296013 у 692-468-7094.'
       },
       {
-        title: 'Dražice OKCE: $91.99 витрат і 0 лідів (16.12 CTR 1.07%, CPC $0.54)',
+        title: 'Dražice OKCE у Meta: $91.99 витрат і 0 лідів (16.12 CTR 1.07%, CPC $0.54)',
         metric: '15–16.12: $34.99 / 0',
-        detail: 'Найвища денна витрата 16.12 ($19.44) без жодної форми навіть після заміни AD02 на AD02v2 — узгодити паузу або перезбірку офера.'
+        detail: 'Найвища денна витрата 16.12 ($19.44) без жодної форми навіть після заміни AD02 на AD02v2 — узгодити паузу Meta (пошук 692 залишити) або перезбірку офера.'
       },
       {
         title: 'Google Ads 715-232-7344: низька передоплата + битий URL OKHE 100 + allowlist Pixel',
@@ -1147,28 +1333,28 @@ window.BOGEMIA_DASHBOARD_DATA = {
 
   bogemiaUaSync: [
     {
-      name: 'Ferroli Titano Twin (Meta Cold + RM1 + GA4 570650370 + 692-468-7094)',
+      name: 'Ferroli Titano Twin (Meta Cold + RM1 + GA4 570650370 + Google 692)',
       url: 'ferroli-twin.com.ua · G-W3G9KWB7P2',
       stage: 'У бойовій рекламі з 04.12',
       progress: 100,
-      statusLabel: 'Live · GA4 + 692 звʼязано',
-      note: 'Новий GA4 Bogemia (570650370) працює в Realtime і звʼязаний із 692-468-7094 (де 16.12 залишили бренд 07:00–22:00); старий GTM/566010424 зберігає історію 04–16.12.'
+      statusLabel: 'Live · 692 + GA4 підключено',
+      note: 'Google Ads 692 (5 099 ₴ чист., 214 кліків): 2 загальні кампанії на паузі, працює брендова 300 ₴/д 07–22 (CTR 38.5% за 16.12); GA4 570650370 активний у Realtime.'
     },
     {
-      name: 'Dražice OKHE ONE/E (Meta + GA4 570639158 + 692-468-7094)',
+      name: 'Dražice OKHE ONE/E (Meta + GA4 570639158 + Google 692)',
       url: 'drazice-one.com.ua · G-SJ2R46BE20',
-      stage: 'GA4 працює · Очікує спліт AD01/AD03',
+      stage: '692 + GA4 live · Спліт AD01/AD03',
       progress: 96,
-      statusLabel: 'Live · GA4 Realtime OK',
-      note: 'Новий GA4 570639158 вже фіксує перегляди в Realtime і звʼязаний із 692-468-7094; залишилось вимкнути AD02 в AS1 та додати домен в allowlist Meta Pixel.'
+      statusLabel: 'Live · 692 + GA4 підключено',
+      note: 'Google Ads 692 (407 ₴ чист., 18 кліків): активна «КУПИТИ і ЗАМОВИТИ» 450 ₴/д 07–22; по Meta вимкнути AD02 в AS1 та додати домен в allowlist Pixel.'
     },
     {
-      name: 'Dražice OKCE 50–200 (Meta + GA4 570652395 + 692-468-7094)',
+      name: 'Dražice OKCE 50–200 (Meta + GA4 570652395 + Google 692)',
       url: 'dzd-okce.com.ua · G-G8T2KYBTMT',
-      stage: 'GA4 підключено · Стоп-контроль Meta',
+      stage: '692 дав 1 tel: · Стоп-контроль Meta',
       progress: 94,
-      statusLabel: 'Live · GA4 + аудит Meta',
-      note: 'Новий GA4 570652395 встановлено й звʼязано з 692-468-7094 (події click_phone/click_viber); по Meta ($91.99 / 0 лідів) узгодити паузу або перезбірку офера.'
+      statusLabel: 'Live · 692 OK / аудит Meta',
+      note: 'Google Ads 692 (2 001 ₴ чист., 85 кліків, 1 дзвінок tel: за 44 ₴) працює по графіку 07–22 (500 ₴/д); по Meta ($91.99 / 0 лідів) узгодити паузу або офер.'
     },
     {
       name: 'Затверджені 4 піддомени Хвилі №1 (ferroli-rrt, atmos-dc, drazice-ntr, drazice-combi)',

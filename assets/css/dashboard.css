@@ -2710,6 +2710,17 @@ output {
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
+    width: 100%;
+    max-width: 100%;
+  }
+  .control-left .segmented {
+    overflow-x: auto;
+    max-width: 100%;
+  }
+  .period-caption {
+    white-space: normal;
+    line-height: 1.35;
+    width: 100%;
   }
   .control-right {
     justify-content: space-between;
