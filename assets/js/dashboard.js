@@ -444,8 +444,8 @@
         value: ga4GoogleSess + ' сеансів GA4',
         primaryLabel: 'Ferroli GA4 (' + periodMeta.label + '): ' + ga4GoogleSess + ' з ' + ga4TotalSess + ' сеансів',
         metaLine: '16.12 залишено бренд 07:00–22:00 · 2 загальні вимкнено',
-        statusText: 'Підключити API 692 (+20% ПДВ) та GA4 на Dražice',
-        tone: 'warn'
+        statusText: 'GA4 421296013 звʼязано · Прийняти інвайт 692 у пошті',
+        tone: 'positive'
       },
       {
         tag: 'Google Ads · Основний сайт (715-232-7344)',

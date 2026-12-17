@@ -21,7 +21,7 @@
 
 window.BOGEMIA_DASHBOARD_DATA = {
   meta: {
-    version: '2026.12.16-v4-maxim-qa',
+    version: '2026.12.16-v5-ga4-unified',
     mode: 'snapshot',
     crmLiveConnected: false,
     exchangeRateUahPerUsd: 41.60,
@@ -31,8 +31,8 @@ window.BOGEMIA_DASHBOARD_DATA = {
     watchFrequencyThreshold: 2.30,
     pipelineTargetSlots: 30,
     activeDailyBudgetUsd: 56,
-    lastSyncLabel: '16.12.2026 · Meta + Google Ads + GA4 + логи',
-    snapshotBanner: 'Єдиний звіт власника на 16.12.2026: живі дані Meta Ads (B2C Бойлери), Google Ads (692-468-7094 по лендінгах + 715-232-7344 по bogemia.ua з урахуванням +20% ПДВ), GA4 Ferroli та серверних логів leads.jsonl. Після підключення живого API переносимо дашборд на adm.tools із серверною авторизацією.',
+    lastSyncLabel: '16.12.2026 · Meta + Google + GA4 (421296013)',
+    snapshotBanner: 'Єдиний звіт власника на 16.12.2026: живі дані Meta Ads (B2C Бойлери), Google Ads (715-232-7344 з +20% ПДВ + акаунт лендінгів 692-468-7094), єдиний GA4 Bogemia (421296013 на всіх 3 сайтах, звʼязаний із 692-468-7094) та логи leads.jsonl. Повні витрати 692-468-7094 підтягнуться одразу після прийняття запрошення в Google Ads (звіт GA4 із витратами — з 17.12).',
     liveEndpointDefault: 'https://dashboard-api.bogemia.ua/api/metrics.php'
   },
 
@@ -155,7 +155,7 @@ window.BOGEMIA_DASHBOARD_DATA = {
     mainAccountName: 'Bogemia Новий',
     mainAccountId: '715-232-7344',
     dateRange: '04.12 – 16.12.2026 (13 днів)',
-    autoTagging: '715-232-7344: Так · 692-468-7094: звʼязати з GA4',
+    autoTagging: '692-468-7094 звʼязано з GA4 421296013 (16.12) · 715-232-7344: Так',
     totals: {
       costUahNet: 41773.63,
       impressions: 310273,
@@ -168,14 +168,14 @@ window.BOGEMIA_DASHBOARD_DATA = {
       draziceConv: 15
     },
     alerts: [
-      'Google Ads для нових лендінгів (692-468-7094, MCC 515-570-7962): 16.12 вимкнено 2 загальні небрендові кампанії Ferroli та залишено бренд у денний час 07:00–22:00. Наступний крок: підключити 692-468-7094 до дашборду (+20% ПДВ), звʼязати з GA4 Ferroli і встановити GA4 на drazice-one.com.ua та dzd-okce.com.ua.',
+      'Акаунт нових лендінгів «Богемія — Бойлери» (692-468-7094, MCC 515-570-7962): 16.12 звʼязано з усіма 3 новими ресурсами GA4 Bogemia (421296013: Ferroli G-W3G9KWB7P2, Dražice ONE G-SJ2R46BE20, OKCE G-G8T2KYBTMT), у GA4 повні дані витрат підуть із 17.12. Для миттєвого зняття історії витрат 692-468-7094 залишилось прийняти інвайт «Тільки читання» на пошті.',
       'Основний акаунт 715-232-7344 (bogemia.ua): низький залишок передоплати (ризик зупинки пошуку й Shopping) + відхилене оголошення в DZD Search Models TEST 11.2026 (група OKHE 100 — битий URL на bogemia.ua).'
     ],
     campaigns: [
       {
         id: 'gads-692-landings',
         name: 'Акаунт 692-468-7094 (MCC 515-570-7962) · Нові лендінги',
-        type: 'Пошук · Ferroli + Dražice ONE + OKCE',
+        type: 'Пошук · Ferroli + Dražice ONE + OKCE · GA4 421296013 звʼязано',
         group: 'landings',
         accountTag: '692-468-7094',
         isLandingsAccount: true,
@@ -189,8 +189,8 @@ window.BOGEMIA_DASHBOARD_DATA = {
         conversions: 0,
         cpaUahNet: 0,
         convValueUah: 0,
-        verdict: '16.12 залишено бренд 07:00–22:00 · Звʼязати з GA4 та API',
-        tone: 'warn'
+        verdict: 'GA4 421296013 звʼязано 16.12 · Прийняти інвайт 692 для витрат',
+        tone: 'positive'
       },
       {
         name: 'DZD Search Models TEST 11.2026',
@@ -392,9 +392,9 @@ window.BOGEMIA_DASHBOARD_DATA = {
       dailyBudgetUsd: 16,
       avgCheckUah: 15500,
       grossMarginPct: 24,
-      aiAction: 'Звʼязати GA4 із 692-468-7094 · Спліт AD01',
+      aiAction: 'Спліт AD01 у Meta · Прийняти інвайт 692 (GA4 570650370 live)',
       aiTone: 'warn',
-      dataNote: 'Meta 16.12: Cold $180.43 (7 лідів, 2.13% CTR) + RM1 $5.49 (56 кліків, 5.24% CTR, $0.10 CPC, 2 дзвінки GA4). Google Пошук працює з 692-468-7094 (212 сеансів у GA4; 16.12 дві небрендові вимкнено, залишено бренд 07:00–22:00). У leads.jsonl: 4 форми з 08.12.',
+      dataNote: 'Meta 16.12: Cold $180.43 (7 лідів) + RM1 $5.49 (5.24% CTR, $0.10 CPC, 2 дзвінки GA4). Новий GA4 Bogemia (570650370 / G-W3G9KWB7P2) вже встановлено, Realtime працює і звʼязано з Google Ads 692-468-7094 (історія 04–16.12 — зі старого GA4 566010424).',
       metricsByPeriod: {
         today: {
           impressions: 1633, clicks: 42, lpv: 38, spendUsd: 8.29,
@@ -497,9 +497,9 @@ window.BOGEMIA_DASHBOARD_DATA = {
       dailyBudgetUsd: 20,
       avgCheckUah: 27020,
       grossMarginPct: 25,
-      aiAction: 'Вимкнути AD02 в AS1 · Поставити GA4 + спліт AD01/AD03',
+      aiAction: 'Вимкнути AD02 в AS1 · Спліт AD01/AD03 (GA4 570639158 live)',
       aiTone: 'warn',
-      dataNote: 'Meta 16.12: $87.91, 306 кліків (1.91% CTR), 272 LPV, 1 замовлення в leads.jsonl (12.12: 27 020 ₴). AD02 (1:45) зʼїв 75.5% ($66.40) і отримав оцінку «Нижче середнього» в AS1, тоді як AD03 дає 3.14% CTR і $0.13 CPC. Google Пошук ведеться з 692-468-7094; потрібно поставити GA4 на сайт.',
+      dataNote: 'Meta 16.12: $87.91, 306 кліків (1.91% CTR), 272 LPV, 1 замовлення в leads.jsonl (12.12: 27 020 ₴). AD02 (1:45) зʼїв 75.5% ($66.40) і отримав «Нижче середнього» в AS1, тоді як AD03 дає 3.14% CTR і $0.13 CPC. Новий GA4 Bogemia (570639158 / G-SJ2R46BE20) вже працює в Realtime і звʼязаний із Google Ads 692-468-7094.',
       metricsByPeriod: {
         today: {
           impressions: 2272, clicks: 36, lpv: 31, spendUsd: 11.23,
@@ -522,7 +522,7 @@ window.BOGEMIA_DASHBOARD_DATA = {
           leads: 1, pixelLeads: 1, phoneClicks: 0,
           leadSplit: 'Meta: 1 · Лог 12.12 (80 л)',
           crmPrimary: '1 замовлення', crmSub: 'Лог 12.12 · 13–16.12: 0',
-          revPrimary: '27 020 ₴', revSub: 'Google: 692-468-7094 · GA4 додати',
+          revPrimary: '27 020 ₴', revSub: 'GA4 G-SJ2R46BE20 + 692 live',
           inWork: 1, invoices: 0, sales: 0, salesConfirmedMin: false, revenueUah: 0, loggedOrderUah: 27020
         },
         '30d': {
@@ -538,7 +538,7 @@ window.BOGEMIA_DASHBOARD_DATA = {
           leads: 1, pixelLeads: 1, phoneClicks: 0,
           leadSplit: 'Meta: 1 · Лог 12.12 (80 л)',
           crmPrimary: '1 замовлення', crmSub: 'Лог 12.12 · 13–16.12: 0',
-          revPrimary: '27 020 ₴', revSub: 'Google: 692-468-7094 · GA4 додати',
+          revPrimary: '27 020 ₴', revSub: 'GA4 G-SJ2R46BE20 + 692 live',
           inWork: 1, invoices: 0, sales: 0, salesConfirmedMin: false, revenueUah: 0, loggedOrderUah: 27020
         }
       },
@@ -568,7 +568,7 @@ window.BOGEMIA_DASHBOARD_DATA = {
         secondaryItems: [
           { label: 'PageView (CAPI + Browser Pixel · Match Quality 6.1/10)', share: 100, count: 762, note: 'Активно · Додати drazice-one.com.ua в allowlist Events Manager' },
           { label: 'Пряме замовлення Dražice OKHE ONE/E 80 (27 020 грн · 12.12)', share: 100, count: 1, note: 'Збіг 1-в-1 між leads.jsonl, Make → Bitrix24 та Meta Pixel' },
-          { label: 'Встановлення GA4 + звʼязка з Google Ads 692-468-7094', share: 20, count: 0, note: 'Заплановано як пріоритет #1 для єдиної аналітики дзвінків і витрат' }
+          { label: 'Єдиний GA4 Bogemia (570639158 / G-SJ2R46BE20) + звʼязка 692-468-7094', share: 100, count: 1, note: 'Встановлено 16.12 (click_phone / click_viber / generate_lead) · Realtime підтверджено!' }
         ]
       },
       regionalSplit: [
@@ -593,9 +593,9 @@ window.BOGEMIA_DASHBOARD_DATA = {
       dailyBudgetUsd: 20,
       avgCheckUah: 20440,
       grossMarginPct: 24,
-      aiAction: 'Критично: $91.99 / 0 лідів · Пауза або новий офер + GA4',
+      aiAction: 'Критично: $91.99 / 0 · Пауза або офер (GA4 570652395 live)',
       aiTone: 'warn',
-      dataNote: 'Meta 16.12: $91.99 (16.12: $19.44, CTR 1.07%, CPC $0.54), 209 кліків, 174 LPV, 0 реальних форм у leads.jsonl. Google Пошук працює з 692-468-7094; потрібно поставити GA4 на dzd-okce.com.ua та вирішити паузу або перезбірку офера в Meta.',
+      dataNote: 'Meta 16.12: $91.99 (16.12: $19.44, CTR 1.07%, CPC $0.54), 209 кліків, 174 LPV, 0 реальних форм у leads.jsonl. Новий GA4 Bogemia (570652395 / G-G8T2KYBTMT) встановлено й звʼязано з Google Ads 692-468-7094 (16.12) — тепер бачитимемо дзвінки, Viber і пошук; по Meta вирішити паузу або перезбірку офера.',
       metricsByPeriod: {
         today: {
           impressions: 3354, clicks: 36, lpv: 33, spendUsd: 19.44,
@@ -618,7 +618,7 @@ window.BOGEMIA_DASHBOARD_DATA = {
           leads: 0, pixelLeads: 0, phoneClicks: 0,
           leadSplit: 'Meta: 0 · Лог leads.jsonl: 0',
           crmPrimary: '0 заявок', crmSub: 'AD02v2 запущено 15–16.12',
-          revPrimary: 'CPC $0.44', revSub: 'Google 692 · GA4 додати',
+          revPrimary: 'CPC $0.44', revSub: 'GA4 G-G8T2KYBTMT + 692 live',
           inWork: 0, invoices: 0, sales: 0, salesConfirmedMin: false, revenueUah: 0
         },
         '30d': {
@@ -634,7 +634,7 @@ window.BOGEMIA_DASHBOARD_DATA = {
           leads: 0, pixelLeads: 0, phoneClicks: 0,
           leadSplit: 'Meta: 0 · Лог leads.jsonl: 0',
           crmPrimary: '0 заявок', crmSub: 'AD02v2 запущено 15–16.12',
-          revPrimary: 'CPC $0.44', revSub: 'Google 692 · GA4 додати',
+          revPrimary: 'CPC $0.44', revSub: 'GA4 G-G8T2KYBTMT + 692 live',
           inWork: 0, invoices: 0, sales: 0, salesConfirmedMin: false, revenueUah: 0
         }
       },
@@ -662,7 +662,7 @@ window.BOGEMIA_DASHBOARD_DATA = {
         secondaryTitle: 'Технічний стан і дії по OKCE',
         secondaryItems: [
           { label: 'Pixel 1877587226793021 — підтвердити dzd-okce.com.ua в allowlist', share: 100, count: 1, note: 'PageView активний; 0 реальних Lead-подій після запуску 11.12' },
-          { label: 'Встановлення GA4 + підключення витрат 692-468-7094', share: 20, count: 0, note: 'Щоб бачити кліки на телефон і поведінку пошукового трафіку' }
+          { label: 'Єдиний GA4 Bogemia (570652395 / G-G8T2KYBTMT) + звʼязка 692-468-7094', share: 100, count: 1, note: 'Встановлено 16.12 (click_phone / click_viber / generate_lead) · Повні дані з 17.12' }
         ]
       },
       regionalSplit: [
@@ -1054,10 +1054,10 @@ window.BOGEMIA_DASHBOARD_DATA = {
 
   diagnosticsAudit: [
     {
-      reason: 'Google Ads нових лендінгів (692-468-7094, MCC 515-570-7962) не звʼязаний із GA4',
-      badge: '212 сеансів · 0 € в GA4',
+      reason: 'Прийняти інвайт у Google Ads 692-468-7094 (єдиний GA4 421296013 вже звʼязано 16.12!)',
+      badge: '1 клік у пошті',
       pct: 100,
-      action: '16.12 вже вимкнено 2 небрендові кампанії Ferroli (лишився бренд 07:00–22:00). Залишилось звʼязати 692-468-7094 із GA4, підтягнути витрати (+20% ПДВ) і встановити GA4 на drazice-one.com.ua та dzd-okce.com.ua.'
+      action: 'Усі 3 нові GA4-ресурси (570650370, 570639158, 570652395) уже встановлені й звʼязані з 692-468-7094; залишилось прийняти запрошення на пошті, щоб одразу підтягнути історію витрат (+20% ПДВ).'
     },
     {
       reason: 'Dražice OKCE: $91.99 і 0 лідів (16.12 витрачено $19.44 за CTR 1.07% і CPC $0.54)',
@@ -1128,9 +1128,9 @@ window.BOGEMIA_DASHBOARD_DATA = {
     ],
     attentionSignals: [
       {
-        title: 'Підключити акаунт Google Ads 692-468-7094 до дашборду (+20% ПДВ) і GA4 на всі 3 лендінги',
-        metric: 'MCC 515-570-7962 · Пріоритет #1',
-        detail: '16.12 вже залишено тільки брендовий трафік Ferroli 07:00–22:00. Потрібна звʼязка 692-468-7094 із GA4 Ferroli та встановлення GA4 на drazice-one.com.ua і dzd-okce.com.ua.'
+        title: 'Єдиний GA4 Bogemia (421296013) запрацював на всіх 3 сайтах і звʼязаний із 692-468-7094',
+        metric: '570650370 · 570639158 · 570652395',
+        detail: 'Доступ «Читач» і Realtime на Ferroli та Dražice OKHE вже підтверджено, налаштовані click_phone / click_viber / generate_lead. Залишилось прийняти інвайт 692-468-7094 у пошті для зняття витрат.'
       },
       {
         title: 'Dražice OKCE: $91.99 витрат і 0 лідів (16.12 CTR 1.07%, CPC $0.54)',
@@ -1147,28 +1147,28 @@ window.BOGEMIA_DASHBOARD_DATA = {
 
   bogemiaUaSync: [
     {
-      name: 'Ferroli Titano Twin (Meta Cold + RM1 + GA4 + Google 692-468-7094)',
-      url: 'ferroli-twin.com.ua',
+      name: 'Ferroli Titano Twin (Meta Cold + RM1 + GA4 570650370 + 692-468-7094)',
+      url: 'ferroli-twin.com.ua · G-W3G9KWB7P2',
       stage: 'У бойовій рекламі з 04.12',
       progress: 100,
-      statusLabel: 'Live · Бренд Google 07–22',
-      note: 'GA4 показує 1 265 сеансів, 24 дзвінки; у 692-468-7094 16.12 залишили бренд 07:00–22:00. Потрібна привʼязка 692-468-7094 до GA4.'
+      statusLabel: 'Live · GA4 + 692 звʼязано',
+      note: 'Новий GA4 Bogemia (570650370) працює в Realtime і звʼязаний із 692-468-7094 (де 16.12 залишили бренд 07:00–22:00); старий GTM/566010424 зберігає історію 04–16.12.'
     },
     {
-      name: 'Dražice OKHE ONE/E (Meta + Google 692-468-7094 · поставити GA4)',
-      url: 'drazice-one.com.ua',
-      stage: 'Очікує спліт AD01/AD03 + GA4',
-      progress: 92,
-      statusLabel: 'Live · allowlist + GA4',
-      note: 'Pixel: 762 PageView, 1 Lead (27 020 ₴ у leads.jsonl). Поставити GA4, підтвердити домен в allowlist і вимкнути AD02 в AS1.'
+      name: 'Dražice OKHE ONE/E (Meta + GA4 570639158 + 692-468-7094)',
+      url: 'drazice-one.com.ua · G-SJ2R46BE20',
+      stage: 'GA4 працює · Очікує спліт AD01/AD03',
+      progress: 96,
+      statusLabel: 'Live · GA4 Realtime OK',
+      note: 'Новий GA4 570639158 вже фіксує перегляди в Realtime і звʼязаний із 692-468-7094; залишилось вимкнути AD02 в AS1 та додати домен в allowlist Meta Pixel.'
     },
     {
-      name: 'Dražice OKCE 50–200 (Meta + Google 692-468-7094 · поставити GA4)',
-      url: 'dzd-okce.com.ua',
-      stage: 'Стоп-контроль $91.99 + GA4',
-      progress: 88,
-      statusLabel: 'Live · аудит / пауза?',
-      note: 'AD02v2 запущено 15–16.12, але 0 форм у leads.jsonl і CTR 1.07%. Поставити GA4, підтвердити домен і вирішити паузу.'
+      name: 'Dražice OKCE 50–200 (Meta + GA4 570652395 + 692-468-7094)',
+      url: 'dzd-okce.com.ua · G-G8T2KYBTMT',
+      stage: 'GA4 підключено · Стоп-контроль Meta',
+      progress: 94,
+      statusLabel: 'Live · GA4 + аудит Meta',
+      note: 'Новий GA4 570652395 встановлено й звʼязано з 692-468-7094 (події click_phone/click_viber); по Meta ($91.99 / 0 лідів) узгодити паузу або перезбірку офера.'
     },
     {
       name: 'Затверджені 4 піддомени Хвилі №1 (ferroli-rrt, atmos-dc, drazice-ntr, drazice-combi)',
