@@ -23,18 +23,20 @@
 
 window.BOGEMIA_DASHBOARD_DATA = {
   meta: {
-    version: '2026.12.18-v8-wave1-https-live',
+    version: '2026.12.18-v9-exec-center-eur',
     mode: 'snapshot',
     crmLiveConnected: false,
+    defaultCurrency: 'EUR',
     exchangeRateUahPerUsd: 41.60,
+    exchangeRateUahPerEur: 44.50,
     googleVatRate: 0.20,
     targetCplUsd: 8.50,
     burnoutFrequencyThreshold: 2.80,
     watchFrequencyThreshold: 2.30,
-    pipelineTargetSlots: 30,
+    pipelineTargetSlots: 250,
     activeDailyBudgetUsd: 56,
-    lastSyncLabel: '18.12.2026 · Хвиля №1 HTTPS Live (7 GA4) + Google 692 (04–17.12)',
-    snapshotBanner: 'Єдиний звіт власника на 18.12.2026: усі 4 нові лендінги Хвилі №1 (ferroli-rrt, atmos-dc, drazice-ntr, drazice-combi) виведено на бойовий HTTPS через Cloudflare із leads.jsonl, AW-18613676986 та 4 новими GA4 в єдиному акаунті Bogemia 421296013 (усього 7 сайтів звʼязано з 692-468-7094). Підсумки Google 692 за 04–17.12: 350 кліків, 10 321 ₴ з ПДВ (8 601 ₴ чист.), залишок 49 679 ₴; новий GA4 за 17.12 зафіксував 162 користувачі (5 дзвінків, 3 Viber).',
+    lastSyncLabel: '18.12.2026 · EUR (×1.20 ПДВ) · 7 GA4 · 6-етапна воронка',
+    snapshotBanner: 'Центр аналітики реклами та продажу (18.12.2026): єдина валюта EUR із ×1.20 ПДВ на Google Ads для звірки з 1С, 5 роздільних каналів (Instagram, Facebook, Google, YouTube, TikTok), 3 кроки реклами (Попит → Ремаркетинг → УТП) та 6-етапна воронка (B2C / B2B2C / B2B) без собівартості.',
     liveEndpointDefault: 'https://dashboard-api.bogemia.ua/api/metrics.php'
   },
 
@@ -563,20 +565,21 @@ window.BOGEMIA_DASHBOARD_DATA = {
     {
       id: 'ferroli-titano-twin',
       name: 'Ferroli Titano Twin',
-      subtitle: 'Плоскі Wi-Fi бойлери 30–100 л · Meta Cold + RM1 + Google 692-468-7094',
+      subtitle: 'Плоскі Wi-Fi бойлери 30–100 л · Крок 1 (Попит) + Крок 2 (Ремаркетинг RM1)',
       domain: 'ferroli-twin.com.ua',
       url: 'https://ferroli-twin.com.ua/',
-      wave: 'Пілот',
-      waveGroup: 'pilot',
+      wave: 'Активна',
+      waveGroup: 'active',
+      marketingStep: 'Крок 1+2 · Попит + Ремарк.',
       category: 'b2c',
+      segments: ['b2c'],
       categoryLabel: 'B2C · Бойлери',
-      channels: ['Meta', 'Google'],
+      channels: ['Instagram', 'Facebook', 'Google'],
       status: 'active',
-      statusLabel: 'Активний · Cold + RM1',
+      statusLabel: 'Активна · Крок 1+2',
       dailyBudgetUsd: 16,
       avgCheckUah: 15500,
-      grossMarginPct: 24,
-      aiAction: 'Спліт AD01 у Meta · 692 бренд OK (GA4 цілі імпортовано)',
+      aiAction: 'Додати нові креативи · Спліт AD01 у Meta',
       aiTone: 'warn',
       dataNote: 'Meta 16.12: Cold $180.43 (7 лідів) + RM1 $5.49 (5.24% CTR, $0.10 CPC, 2 дзвінки GA4). Google Ads 692-468-7094 (live 17.12): 5 218 ₴ чистими (04–17.12, 217 кліків) — 4 488 ₴ спалили 2 загальні (на паузі), брендова дає 38.5% CTR за 16.12 і 75% (3 з 4) зранку 17.12. Цілі GA4 570650370 (generate_lead Primary + phone/viber Secondary) уже імпортовано в 692.',
       metricsByPeriod: {
@@ -668,20 +671,21 @@ window.BOGEMIA_DASHBOARD_DATA = {
     {
       id: 'drazice-okhe-one',
       name: 'Dražice OKHE ONE/E',
-      subtitle: 'Плоский сухий керамічний ТЕН 50–100 л · виготовлено в Чехії',
+      subtitle: 'Плоский сухий керамічний ТЕН 50–100 л · Чехія · Крок 1 (Попит)',
       domain: 'drazice-one.com.ua',
       url: 'https://drazice-one.com.ua/',
-      wave: 'Хвиля №1',
-      waveGroup: 'wave1',
+      wave: 'Активна',
+      waveGroup: 'active',
+      marketingStep: 'Крок 1 · Попит',
       category: 'b2c',
+      segments: ['b2c'],
       categoryLabel: 'B2C · Бойлери',
-      channels: ['Meta', 'Google'],
+      channels: ['Instagram', 'Facebook', 'Google'],
       status: 'launch',
-      statusLabel: 'Потребує правки AD02',
+      statusLabel: 'Правка AD02 · Крок 1',
       dailyBudgetUsd: 20,
       avgCheckUah: 27020,
-      grossMarginPct: 25,
-      aiAction: 'Вимкнути AD02 в AS1 · Спліт AD01/AD03 · 692: 407 ₴ (18 кл.)',
+      aiAction: 'Вимкнути AD02 в AS1 · Розділити IG / FB',
       aiTone: 'warn',
       dataNote: 'Meta 16.12: $87.91, 306 кліків (1.91% CTR), 272 LPV, 1 замовлення в leads.jsonl (12.12: 27 020 ₴). Google Ads 692-468-7094 (live 17.12): 407 ₴ чистими (488 ₴ з ПДВ), 18 кліків (CTR 7.26%, 0 конв. — активна «КУПИТИ і ЗАМОВИТИ» 450 ₴/д 07–22, загальна на паузі). Новий GA4 570639158 звʼязаний із 692-468-7094.',
       metricsByPeriod: {
@@ -765,20 +769,21 @@ window.BOGEMIA_DASHBOARD_DATA = {
     {
       id: 'drazice-okce',
       name: 'Dražice OKCE 50–200',
-      subtitle: 'Класичний круглий бестселер · сухий керамічний ТЕН · Чехія',
+      subtitle: 'Класичний круглий бестселер · сухий керамічний ТЕН · Перезапуск по кроках',
       domain: 'dzd-okce.com.ua',
       url: 'https://dzd-okce.com.ua/',
-      wave: 'Хвиля №1',
-      waveGroup: 'wave1',
+      wave: 'Активна',
+      waveGroup: 'active',
+      marketingStep: 'Крок 1→3 · Перезапуск',
       category: 'b2c',
+      segments: ['b2c'],
       categoryLabel: 'B2C · Бойлери',
-      channels: ['Meta', 'Google'],
+      channels: ['Instagram', 'Facebook', 'Google'],
       status: 'launch',
-      statusLabel: 'Стоп-контроль · $91.99 / 0',
+      statusLabel: 'СТОП Meta · Перезапуск',
       dailyBudgetUsd: 20,
       avgCheckUah: 20440,
-      grossMarginPct: 24,
-      aiAction: 'Meta: пауза ($91.99/0) · 692 дав 1 дзвінок tel: (44 ₴)',
+      aiAction: 'ВИМКНУТИ Meta · Перевірити 1 лід → CRM · Нові відео',
       aiTone: 'warn',
       dataNote: 'Meta 16.12: $91.99 (16.12: $19.44, CTR 1.07%, CPC $0.54), 209 кліків, 0 форм. Google Ads 692-468-7094 (live 17.12): 2 001 ₴ чистими (2 402 ₴ з ПДВ), 85 кліків (CTR 9.18%) і 1 жива конверсія (клік по телефону tel: 15.12 за брендовим запитом «Dražice бойлер» — 44 ₴). Новий GA4 570652395 звʼязаний із 692; по Meta погодити паузу або перезбірку офера.',
       metricsByPeriod: {
@@ -859,21 +864,22 @@ window.BOGEMIA_DASHBOARD_DATA = {
 
     {
       id: 'bogemia-b2b',
-      name: 'B2B Партнерство Bogemia',
-      subtitle: 'Фахівці з монтажу, проєктанти, дилери · Превʼю live (без Google Ads)',
+      name: 'Партнерство Bogemia (B2B2C / B2B)',
+      subtitle: 'B2B2C (фахівці з монтажу · 10%) та B2B (опт, дилери, магазини, ОВіК)',
       domain: 'bogemia-b2b-preview',
       url: 'https://vargani4artem-boop.github.io/bogemia-b2b-preview/',
-      wave: 'B2B-тест',
-      waveGroup: 'b2b',
+      wave: 'Превʼю',
+      waveGroup: 'ready',
+      marketingStep: 'Крок 1–3 · Окремо IG/FB/TT',
       category: 'b2b',
-      categoryLabel: 'B2B · Партнери',
-      channels: ['TikTok', 'Meta'],
+      segments: ['b2b2c', 'b2b'],
+      categoryLabel: 'B2B2C / B2B · Партнери',
+      channels: ['TikTok', 'Instagram', 'Facebook'],
       status: 'ready',
-      statusLabel: 'Превʼю готове · $0',
+      statusLabel: 'Превʼю готове · 0 €',
       dailyBudgetUsd: 20,
       avgCheckUah: 44500,
-      grossMarginPct: 22,
-      aiAction: 'Домен + Make + TikTok & Meta B2B Pixels',
+      aiAction: 'Розділити B2B2C / B2B після контакту + пікселі',
       aiTone: 'positive',
       dataNote: 'Рекламний трафік ще НЕ запущено ($0 витрат, 0 лідів). Превʼю працює на GitHub Pages із 4 вкладками ролей і 5-кроковою анкетою (key_argument). Строго TikTok + Meta B2B (без Google Ads) після підключення бойового домену та пікселів.',
       metricsByPeriod: {
@@ -916,17 +922,18 @@ window.BOGEMIA_DASHBOARD_DATA = {
       subtitle: 'Конденсаційні газові котли 28–45 кВт · 54 215 – 72 205 ₴ · HTTPS Live',
       domain: 'ferroli-rrt.bogemia.ua',
       url: 'https://ferroli-rrt.bogemia.ua/',
-      wave: 'Хвиля №1',
-      waveGroup: 'wave1',
+      wave: 'Готова (HTTPS)',
+      waveGroup: 'ready',
+      marketingStep: 'Крок 1–3 · IG / FB окремо',
       category: 'b2c',
+      segments: ['b2c'],
       categoryLabel: 'B2C · Газові котли',
-      channels: ['Meta', 'Google'],
+      channels: ['Instagram', 'Facebook', 'Google'],
       status: 'launching',
       statusLabel: 'HTTPS Live · GA4 OK',
       dailyBudgetUsd: 20,
       avgCheckUah: 63200,
-      grossMarginPct: 24,
-      aiAction: 'Запустити пошук у 692 та Meta (GA4 570800068 live)',
+      aiAction: 'Запустити IG та FB окремо + Google 692',
       aiTone: 'positive',
       dataNote: 'Виведено на бойовий HTTPS через Cloudflare (ferroli-rrt.bogemia.ua, HTTP 200). Підключено єдиний leads_log/leads.jsonl, тег Google Ads AW-18613676986 та GA4 Property 570800068 (G-8LXW5NM19B, Realtime працює, звʼязано з 692-468-7094). Готовий до запуску кампаній.',
       metricsByPeriod: {
@@ -962,17 +969,18 @@ window.BOGEMIA_DASHBOARD_DATA = {
       subtitle: 'Піролізні дровʼяні котли 18–150 кВт (11 мод.) · 118–423 тис. ₴ · HTTPS Live',
       domain: 'atmos-dc.bogemia.ua',
       url: 'https://atmos-dc.bogemia.ua/',
-      wave: 'Хвиля №1',
-      waveGroup: 'wave1',
+      wave: 'Готова (HTTPS)',
+      waveGroup: 'ready',
+      marketingStep: 'Крок 1–3 · IG / FB окремо',
       category: 'b2c',
+      segments: ['b2c'],
       categoryLabel: 'B2C · Твердопаливні котли',
-      channels: ['Meta', 'Google'],
+      channels: ['Instagram', 'Facebook', 'Google', 'YouTube'],
       status: 'launching',
       statusLabel: 'HTTPS Live · GA4 OK',
       dailyBudgetUsd: 20,
       avgCheckUah: 145000,
-      grossMarginPct: 23,
-      aiAction: 'Пріоритет №1 для старту в 692 (Atmos CPA 583 ₴ · GA4 live)',
+      aiAction: 'Пріоритет №1: Google 692 + IG/FB окремо',
       aiTone: 'positive',
       dataNote: 'Виведено на бойовий HTTPS через Cloudflare (atmos-dc.bogemia.ua, HTTP 200, 11 моделей 18–150 кВт: 118 720 – 423 325 ₴). Підключено leads.jsonl, AW-18613676986 та GA4 Property 570772288 (G-Q8G16M54NW, Realtime працює, звʼязку з 692-468-7094 підтверджено 17.12). Попит доведений у 715-232-7344: 10 конв. по 583 ₴.',
       metricsByPeriod: {
@@ -1010,17 +1018,18 @@ window.BOGEMIA_DASHBOARD_DATA = {
       subtitle: 'Підлогові бойлери непрямого нагріву 160–1000 л · 34–171 тис. ₴ · HTTPS Live',
       domain: 'drazice-ntr.bogemia.ua',
       url: 'https://drazice-ntr.bogemia.ua/',
-      wave: 'Хвиля №1',
-      waveGroup: 'wave1',
+      wave: 'Готова (HTTPS)',
+      waveGroup: 'ready',
+      marketingStep: 'Крок 1–3 · IG / FB окремо',
       category: 'b2c',
+      segments: ['b2c'],
       categoryLabel: 'B2C · Опалення та ГВП',
-      channels: ['Meta', 'Google'],
+      channels: ['Instagram', 'Facebook', 'Google'],
       status: 'launching',
       statusLabel: 'HTTPS Live · GA4 OK',
       dailyBudgetUsd: 20,
       avgCheckUah: 52000,
-      grossMarginPct: 25,
-      aiAction: 'Запустити в 692 і Meta (попит SH DZD · GA4 570780062 live)',
+      aiAction: 'Запустити в 692 + IG / FB окремо',
       aiTone: 'positive',
       dataNote: 'Виведено на бойовий HTTPS через Cloudflare (drazice-ntr.bogemia.ua, HTTP 200, OKC NTR/BP, NTRR/BP, R/BP/S Клас B 160–1000 л: 33 915 – 170 590 ₴). Підключено leads.jsonl, AW-18613676986 та GA4 Property 570780062 (G-3LMLSPTG5X, Realtime активний, звʼязано з 692-468-7094).',
       metricsByPeriod: {
@@ -1057,17 +1066,18 @@ window.BOGEMIA_DASHBOARD_DATA = {
       subtitle: 'Навісні комбіновані бойлери OKC / 1 m² / 125 LC (80–200 л · від 18 095 ₴) · HTTPS Live',
       domain: 'drazice-combi.bogemia.ua',
       url: 'https://drazice-combi.bogemia.ua/',
-      wave: 'Хвиля №1',
-      waveGroup: 'wave1',
+      wave: 'Готова (HTTPS)',
+      waveGroup: 'ready',
+      marketingStep: 'Крок 1–3 · IG / FB окремо',
       category: 'b2c',
+      segments: ['b2c'],
       categoryLabel: 'B2C · Комбіновані ГВП',
-      channels: ['Meta', 'Google'],
+      channels: ['Instagram', 'Facebook', 'Google'],
       status: 'launching',
       statusLabel: 'HTTPS Live · GA4 OK',
       dailyBudgetUsd: 20,
       avgCheckUah: 24500,
-      grossMarginPct: 24,
-      aiAction: 'Запустити в 692 та Meta (GA4 570787587 + 692 live)',
+      aiAction: 'Запустити в 692 + IG / FB окремо',
       aiTone: 'positive',
       dataNote: 'Виведено на бойовий HTTPS через Cloudflare (drazice-combi.bogemia.ua, HTTP 200, навісні комбіновані Dražice OKC, OKC 1 m² та OKC 125 LC 80–200 л від 18 095 ₴). Підключено leads.jsonl, AW-18613676986 та GA4 Property 570787587 (G-NLK8M13S8R, Realtime працює, звʼязку з 692-468-7094 підтверджено 17.12).',
       metricsByPeriod: {
@@ -1102,19 +1112,20 @@ window.BOGEMIA_DASHBOARD_DATA = {
     {
       id: 'attack-kotly',
       name: 'Attack DPX / SLX',
-      subtitle: 'Піролізні котли високого ККД · Резерв Хвилі №2',
+      subtitle: 'Піролізні котли високого ККД · У плані',
       domain: 'attack.bogemia.ua',
       url: 'https://bogemia.ua/',
-      wave: 'Хвиля №2',
-      waveGroup: 'wave2',
+      wave: 'У плані',
+      waveGroup: 'backlog',
+      marketingStep: 'Крок 1–3 · Черга',
       category: 'b2c',
+      segments: ['b2c'],
       categoryLabel: 'B2C · Твердопаливні котли',
-      channels: ['Meta', 'Google'],
+      channels: ['Instagram', 'Facebook', 'Google', 'YouTube'],
       status: 'backlog',
-      statusLabel: 'Хвиля №2 · Слот',
+      statusLabel: 'У плані · Слот',
       dailyBudgetUsd: 20,
       avgCheckUah: 86500,
-      grossMarginPct: 23,
       aiAction: 'Узгодити складські залишки',
       aiTone: 'neutral',
       dataNote: 'Слот Хвилі №2. Перевірка попиту в приватному секторі та комерційних обʼєктах.',
@@ -1134,19 +1145,20 @@ window.BOGEMIA_DASHBOARD_DATA = {
     {
       id: 'drazice-nad-buffer',
       name: 'Dražice NAD / NADO',
-      subtitle: 'Буферні (акумулюючі) ємності 500–1000 л · Хвиля №2',
+      subtitle: 'Буферні (акумулюючі) ємності 500–1000 л · У плані',
       domain: 'buffer.bogemia.ua',
       url: 'https://bogemia.ua/',
-      wave: 'Хвиля №2',
-      waveGroup: 'wave2',
+      wave: 'У плані',
+      waveGroup: 'backlog',
+      marketingStep: 'Крок 1–3 · Черга',
       category: 'b2c',
+      segments: ['b2c'],
       categoryLabel: 'B2C · Буферні ємності',
-      channels: ['Google', 'Meta'],
+      channels: ['Google', 'Instagram', 'Facebook'],
       status: 'backlog',
-      statusLabel: 'Хвиля №2 · Слот',
+      statusLabel: 'У плані · Слот',
       dailyBudgetUsd: 18,
       avgCheckUah: 39800,
-      grossMarginPct: 24,
       aiAction: 'Крос-звʼязка з котлами Atmos',
       aiTone: 'neutral',
       dataNote: 'Слот Хвилі №2. Наскрізний підбір до твердопаливних котлів і теплових насосів.',
@@ -1166,19 +1178,20 @@ window.BOGEMIA_DASHBOARD_DATA = {
     {
       id: 'moratop-sirius',
       name: 'Mora-Top Electra / Sirius',
-      subtitle: 'Електричні та газові котли · Хвиля №2',
+      subtitle: 'Електричні та газові котли · У плані',
       domain: 'moratop.bogemia.ua',
       url: 'https://bogemia.ua/',
-      wave: 'Хвиля №2',
-      waveGroup: 'wave2',
+      wave: 'У плані',
+      waveGroup: 'backlog',
+      marketingStep: 'Крок 1–3 · Черга',
       category: 'b2c',
+      segments: ['b2c'],
       categoryLabel: 'B2C · Опалення',
-      channels: ['Google', 'Meta'],
+      channels: ['Google', 'Instagram', 'Facebook'],
       status: 'backlog',
-      statusLabel: 'Хвиля №2 · Слот',
+      statusLabel: 'У плані · Слот',
       dailyBudgetUsd: 18,
       avgCheckUah: 28900,
-      grossMarginPct: 24,
       aiAction: 'Підготувати прайс та фото зі складу',
       aiTone: 'neutral',
       dataNote: 'Слот конвеєра Хвилі №2 (архітектура на 20–30 лендінгів).',
@@ -1198,20 +1211,21 @@ window.BOGEMIA_DASHBOARD_DATA = {
     {
       id: 'b2b-ovik-projects',
       name: 'B2B Проєктні бюро ОВіК',
-      subtitle: 'Спецзамовлення з заводів ЄС та інжиніринг · Хвиля №2',
+      subtitle: 'Спецзамовлення з заводів ЄС та інжиніринг · У плані',
       domain: 'proekt.bogemia.ua',
       url: 'https://bogemia.ua/',
-      wave: 'Хвиля №2',
-      waveGroup: 'wave2',
+      wave: 'У плані',
+      waveGroup: 'backlog',
+      marketingStep: 'Крок 1–3 · B2B черга',
       category: 'b2b',
+      segments: ['b2b'],
       categoryLabel: 'B2B · Проєктанти',
-      channels: ['Meta', 'TikTok'],
+      channels: ['Instagram', 'Facebook', 'TikTok', 'YouTube'],
       status: 'backlog',
-      statusLabel: 'Хвиля №2 · Слот',
+      statusLabel: 'У плані · Слот',
       dailyBudgetUsd: 15,
       avgCheckUah: 118000,
-      grossMarginPct: 21,
-      aiAction: 'Масштабувати за підсумками Кута Г',
+      aiAction: 'Передача заявок напряму в B2B-відділ',
       aiTone: 'neutral',
       dataNote: 'Виділений піддомен під проєктно-монтажні компанії, якщо Кут Г покаже високий чек.',
       metricsByPeriod: {
@@ -1229,146 +1243,158 @@ window.BOGEMIA_DASHBOARD_DATA = {
   ],
 
   funnelByPeriod: {
-    today: { crmStatusLabel: '16.12 · Логи leads.jsonl: 0', avgReactionMinutes: null, slaTargetMinutes: 15 },
-    '7d':  { crmStatusLabel: '15–16.12 · 3 дзв. GA4 (2 з RM1)', avgReactionMinutes: null, slaTargetMinutes: 15 },
-    '14d': { crmStatusLabel: 'Логи: 5 форм · Пілот CRM 2+', avgReactionMinutes: null, slaTargetMinutes: 15 },
-    '30d': { crmStatusLabel: 'Пілот: 100% дозвон (4/4) · CR 50%', avgReactionMinutes: null, slaTargetMinutes: 15 },
-    all:   { crmStatusLabel: 'Логи: 5 форм · Пілот CRM 2+', avgReactionMinutes: null, slaTargetMinutes: 15 }
+    today: { crmStatusLabel: '16.12 · SLA 15–30 хв · Логи: 0', avgReactionMinutes: null, slaTargetMinutes: 15 },
+    '7d':  { crmStatusLabel: '15–16.12 · 4 дзв. (GA4+692)', avgReactionMinutes: null, slaTargetMinutes: 15 },
+    '14d': { crmStatusLabel: '15–30 хв · B2C цикл 14–30 дн.', avgReactionMinutes: null, slaTargetMinutes: 15 },
+    '30d': { crmStatusLabel: 'Пілот Ferroli: 100% контакт (4/4) · 50% РН', avgReactionMinutes: null, slaTargetMinutes: 15 },
+    all:   { crmStatusLabel: 'GA4 17.12: 5 дзв., 3 Viber · Пілот 2+ РН', avgReactionMinutes: null, slaTargetMinutes: 15 }
   },
 
   diagnosticsAudit: [
     {
-      reason: 'Dražice OKCE: $91.99 у Meta без заявок (16.12 CTR 1.07%, CPC $0.54), але Google 692 вже дав 1 дзвінок tel:',
-      badge: 'Meta $91.99 / 0',
+      severity: 'crit',
+      reason: 'СТОП-СИГНАЛ (5+ днів без заявок у CRM): Dražice OKCE у Meta витратив 86 € (0 лідів у CRM)',
+      badge: 'КРИТИЧНО · Вимкнути',
       pct: 100,
-      action: 'Пошук 692 привів 1 дзвінок за брендовим запитом «Dražice бойлер» (44 ₴) + 4 кліки зранку 17.12, а Meta OKCE спалив $91.99 без форм — зупинити або перезібрати Meta-офер і звірити дзвінки в Bitrix24.'
+      action: 'За рішенням наради 18.12: негайно зупинити Meta OKCE, перевірити інтеграцію 1 ліда з кабінету в Bitrix24 і перезапустити новими відео «по кроках» від відділу контенту.'
     },
     {
-      reason: 'Dražice OKHE ONE/E: AD02 (1:45) зʼїв 75.5% бюджету ($66.40) і має «Нижче середнього» в AS1',
-      badge: '$38.85 AS1 · 0 лідів',
-      pct: 88,
-      action: 'Вимкнути AD02 у групі TOP-4 (AS1) і дати окремі бюджети коротким відео AD03 (3.14% CTR, $0.13 CPC) та AD01 (2.06% CTR).'
+      severity: 'warn',
+      reason: 'Перекіс креативу в Dražice OKHE ONE/E: AD02 (1:45) зʼїв 75.5% бюджету (62 €) · Поділ IG / FB',
+      badge: 'УВАГА · Спліт IG/FB',
+      pct: 86,
+      action: 'Вимкнути AD02 в AS1, дати бюджет коротким відео AD03 (3.14% CTR) і на наступних 4–5 запусках розділити Instagram та Facebook у різні кампанії.'
     },
     {
+      severity: 'warn',
+      reason: 'Колтрекінг (60% усіх звернень — дзвінки по телефону, без підмінних номерів на лендінгах)',
+      badge: '60% сліпа зона',
+      pct: 78,
+      action: 'Поточні 13 номерів на bogemia.ua коштують 7 000+ ₴ (потрібно 30–40). Підібрати пакетного провайдера підміни, щоб бачити шлях «Instagram → Дзвінок → Купив (РН)».'
+    },
+    {
+      severity: 'warn',
       reason: 'Основний Google Ads 715-232-7344: низька передоплата + битий URL OKHE 100 + allowlist Pixel',
       badge: '3 техзадачі',
-      pct: 72,
-      action: 'Поповнити баланс 715-232-7344 (на відміну від 692, де баланс 50 991 ₴), виправити URL www.bogemia.ua/drazice/okhe-100 та підтвердити 2 домени в allowlist Meta Pixel.'
+      pct: 66,
+      action: 'Поповнити баланс 715-232-7344 (у 692 запас 49 679 ₴), виправити URL www.bogemia.ua/drazice/okhe-100 та підтвердити 2 домени в allowlist Meta Pixel.'
     },
     {
-      reason: 'Google Ads 692-468-7094: усі 9 цілей GA4 імпортовано без задвоєння (очікують 1-шу живу заявку)',
-      badge: 'Виконано 17.12',
-      pct: 55,
-      action: '3 × generate_lead стоять Основними (Primary), старі success.html і 6 × phone/viber — Додатковими при активній tel:. Статус перемкнеться в «Активно» автоматично (24–48 год після першої реальної заявки).'
+      severity: 'ok',
+      reason: 'Пороги контролю 6-етапної воронки та окупності (налаштовані під Bitrix24 API)',
+      badge: 'Пороги активні',
+      pct: 52,
+      action: 'Контакт < 75% · ЦА ≤ 60% · Потенційний → РН ≤ 20% · Окупність < 1:3 (33% ДРР) · B2C без закриття > 14 дн. (повернення в маркетинг > 30 дн., B2B > 60 дн.).'
     },
     {
-      reason: 'Автозбір заявок із leads_log/leads.jsonl, інтеграція Bitrix24 і переїзд на adm.tools (серверна авторизація)',
-      badge: 'Наступний реліз',
-      pct: 45,
-      action: 'Після узгодження структури CRM із керівником відділу продажів підключити api/metrics.php на adm.tools (leads.jsonl + Bitrix24 read-only + Meta + Google 692/715).'
+      severity: 'ok',
+      reason: 'Зворотні конверсії (CAPI / Offline) + чиста воронка Bitrix24 без «Сортування»',
+      badge: 'Наступний спринт',
+      pct: 40,
+      action: 'Підключити нову воронку Bitrix24 (єдина угода + світлофор потенційних) та передавати факт «Купив (РН)» назад у Meta та Google Ads для навчання на покупцях.'
     }
   ],
 
   scalingLab: {
     verticalCurve: [
-      { budget: '$20/д', frequency: 1.85, cpl: 7.83, cr: 50, note: 'Модельний орієнтир за пілотом Ferroli AS1 (3 активні відео: $7.83)' },
-      { budget: '$30/д', frequency: 2.25, cpl: 8.60, cr: 46, note: 'Теоретична зона для TOP-4 міст (Київ, Львів, Дніпро, Одеса)' },
-      { budget: '$40/д', frequency: 2.75, cpl: 10.40, cr: 40, note: 'Межа частоти 2.8 — зростає втома креативу' },
-      { budget: '$50/д', frequency: 3.35, cpl: 13.20, cr: 33, note: 'Агресивний розгін 1 лендінгу: перегрів аукціону' }
+      { budget: '20 €/д', frequency: 1.85, cpl: 7.83, cr: 25, note: 'Орієнтир пілоту Ferroli AS1' },
+      { budget: '30 €/д', frequency: 2.25, cpl: 8.60, cr: 23, note: 'Робоча зона у великих містах' },
+      { budget: '40 €/д', frequency: 2.75, cpl: 10.40, cr: 20, note: 'Межа частоти 2.8 — зростає втома креативу' },
+      { budget: '50 €/д', frequency: 3.35, cpl: 13.20, cr: 16, note: 'Перегрів аукціону на одній сторінці' }
     ],
     horizontalBenchmark: {
-      landingsCount: 18,
+      landingsCount: 25,
       dailyBudgetPerLandingUsd: 20,
       avgFrequency: 1.82,
       avgCplUsd: 8.20,
-      avgCrPct: 44,
-      note: 'Теоретична модель горизонтальної сітки (не є фінансовим прогнозом або гарантією).'
+      avgCrPct: 22,
+      note: 'Симулятор планування ОП та ДРР (без собівартості).'
     },
     presets: [
-      { id: 'current', label: 'Поточний старт (3 B2C · $56/д)', landings: 3, budget: 19, cpl: 10.50, cr: 45, checkUah: 21000, margin: 24 },
-      { id: 'wave1', label: 'Модель Хвиля №1 (7 B2C × $20/д)', landings: 7, budget: 20, cpl: 8.50, cr: 42, checkUah: 24500, margin: 24 },
-      { id: 'grid20', label: 'Модель сітки (15 серій × $20/д)', landings: 15, budget: 20, cpl: 8.20, cr: 40, checkUah: 26000, margin: 24 },
-      { id: 'vertical3', label: 'Агресивно 3 хіти × $50/д', landings: 3, budget: 50, cpl: 13.20, cr: 34, checkUah: 20500, margin: 24 }
+      { id: 'current', label: 'Поточний старт (3 сторінки · 52 €/д)', landings: 3, budget: 18, cpl: 10.50, cr: 22, checkUah: 21000 },
+      { id: 'wave1', label: '7 готових сторінок × 20 €/д', landings: 7, budget: 20, cpl: 8.50, cr: 20, checkUah: 32000 },
+      { id: 'grid25', label: 'Сітка 25 сторінок × 20 €/д', landings: 25, budget: 20, cpl: 8.20, cr: 20, checkUah: 36000 },
+      { id: 'vertical3', label: 'Агресивно 3 сторінки × 50 €/д', landings: 3, budget: 50, cpl: 13.20, cr: 16, checkUah: 21000 }
     ]
   },
 
   executiveDigest: {
     growthPoints: [
       {
-        title: 'Ремаркетинг Ferroli RM1 дав 5.24% CTR, $0.10 CPC і вже 2 дзвінки в GA4',
-        metric: '$5.49 · $2.75 / дзвінок',
-        detail: 'За 2 доби (15–16.12) ремаркетинг привів 56 кліків (54 сеанси в GA4) і 2 кліки по телефону при бюджеті $4/день — найефективніша звʼязка Meta.'
+        title: 'Усі 4 нові сторінки на бойовому HTTPS (Cloudflare) + 7 з 7 GA4 (421296013) звʼязано з 692',
+        metric: 'ferroli-rrt · atmos · ntr · combi',
+        detail: 'Перевірено HTTP 200, AW-18613676986 та Realtime GA4. Запускаємо з роздільним тестом Instagram vs Facebook та 3 кроками (Попит → Ремаркетинг → УТП).'
       },
       {
-        title: 'Усі 4 нові сайти Хвилі №1 виведено на HTTPS (Cloudflare) + GA4 421296013 + AW-18613676986',
-        metric: '7 з 7 GA4 звʼязано з 692',
-        detail: 'ferroli-rrt, atmos-dc, drazice-ntr та drazice-combi працюють на бойовому HTTPS (HTTP 200), передають події в GA4 і готові до запуску кампаній у 692-468-7094 (баланс 49 679 ₴; за 17.12 на 3 активних сайтах GA4 зафіксував 162 користувачі, 5 дзвінків і 3 Viber).'
+        title: 'Ремаркетинг Ferroli RM1 (Крок 2) — 5.24% CTR, 0.09 € CPC та вже 2 дзвінки в GA4',
+        metric: '5.13 € · 2.57 € / дзвінок',
+        detail: 'Довів ефективність 3-крокової моделі: повернення теплих відвідувачів дає найнижчу ціну звернення, а бренд Google 692 тримає CTR 23.5–38.5%.'
       },
       {
-        title: 'Швидкі перемоги: спліт AD03 в OKHE ONE/E (3.14% CTR, $0.13 CPC) + 4 піддомени Хвилі №1',
-        metric: 'Atmos CPA 583 ₴ · 4 слоти',
-        detail: 'У 715-232-7344 Atmos (10 конв. по 583 ₴) та SH Dražice Електро (443 ₴) підтверджують попит під atmos-dc, drazice-ntr, drazice-combi і ferroli-rrt.'
+        title: 'Зворотні конверсії (CAPI / Offline) + єдина угода в Bitrix24 (B2C / B2B2C / B2B)',
+        metric: 'Купив (РН) → Meta/Google',
+        detail: 'Узгоджено чисту 6-етапну воронку без перестворення угод, світлофор якості потенційних та повернення продажів (РН) у рекламні алгоритми.'
       }
     ],
     attentionSignals: [
       {
-        title: 'Dražice OKCE у Meta: $91.99 витрат і 0 лідів (16.12 CTR 1.07%, CPC $0.54)',
-        metric: '15–16.12: $34.99 / 0',
-        detail: 'Найвища денна витрата 16.12 ($19.44) без жодної форми навіть після заміни AD02 на AD02v2 — узгодити паузу Meta (пошук 692 залишити) або перезбірку офера.'
+        title: 'Негайно зупинити Meta Dražice OKCE (86 € / 0 у CRM) і перевірити інтеграцію 1 ліда',
+        metric: 'СТОП · Перезапуск відео',
+        detail: 'За 14–16.12 витрачено ~110 € разом (Meta + Google) без заявок у Bitrix24 — причина у відеоогляді без кроків. Після відео від відділу контенту — повний перезапуск.'
       },
       {
-        title: 'Dražice OKHE ONE/E у Meta: AD02 (1:45) зʼїв 75.5% бюджету і має «Нижче середнього» в AS1',
-        metric: '$38.85 AS1 · 0 лідів',
-        detail: 'Вимкнути AD02 у групі TOP-4 (AS1) та перерозподілити бюджет на короткі ролики AD03 (3.14% CTR, $0.13 CPC) і AD01 (2.06% CTR).'
+        title: '60% усіх звернень — дзвінки по телефону, але на нових сторінках немає підмінних номерів',
+        metric: 'Потрібно 30–40 номерів',
+        detail: 'За 17.12 новий GA4 зафіксував 5 кліків по телефону та 3 по Viber на 3 сайтах; шукаємо вигідного пакетного провайдера колтрекінгу замість 7 000+ ₴ за 13 номерів.'
       },
       {
-        title: 'Google Ads 715-232-7344: низька передоплата + битий URL OKHE 100 + allowlist Pixel',
-        metric: 'Терміново перевірити',
-        detail: 'Поповнити передоплату 715-232-7344, виправити посилання www.bogemia.ua/drazice/okhe-100 та підтвердити 2 домени в Meta Pixel.'
+        title: 'Google Ads 715-232-7344 (низький баланс + битий URL OKHE 100) + спліт AD02 в OKHE ONE/E',
+        metric: '3 швидкі правки',
+        detail: 'Поповнити передоплату 715-232-7344, виправити посилання OKHE 100, вимкнути AD02 в AS1 та додати 2 домени в allowlist Meta Pixel.'
       }
     ]
   },
 
   bogemiaUaSync: [
     {
-      name: 'Ferroli Titano Twin (Meta Cold + RM1 + GA4 570650370 + Google 692)',
+      name: 'Ferroli Titano Twin (Крок 1+2 · IG/FB + Google 692 + GA4 570650370)',
       url: 'ferroli-twin.com.ua · G-W3G9KWB7P2',
-      stage: 'У бойовій рекламі з 04.12',
+      stage: 'Активна реклама · Норма',
       progress: 100,
-      statusLabel: 'Live · 692 + GA4 цілі OK',
-      note: 'Google Ads 692 (5 218 ₴ чист. за 04–17.12): брендова 300 ₴/д 07–22 дала CTR 38.5% (16.12) і 75% зранку 17.12; GA4 generate_lead (Primary) + phone/viber імпортовано без задвоєння.'
+      statusLabel: 'Активна · 692 + GA4 OK',
+      note: 'Працюють Cold + RM1 (Крок 2) + брендовий Google 692 (17.12 CTR 23.5%, 2 дзв. + 1 Viber у GA4). Додаємо нові креативи клієнта + перевіряємо звʼязку з CRM.'
     },
     {
-      name: 'Dražice OKHE ONE/E (Meta + GA4 570639158 + Google 692)',
+      name: 'Dražice OKHE ONE/E (Крок 1 · IG/FB + Google 692 + GA4 570639158)',
       url: 'drazice-one.com.ua · G-SJ2R46BE20',
-      stage: '692 + GA4 цілі OK · Спліт AD01/AD03',
-      progress: 96,
-      statusLabel: 'Live · 692 + GA4 цілі OK',
-      note: 'Google Ads 692 (407 ₴ чист., 18 кліків): «КУПИТИ і ЗАМОВИТИ» 450 ₴/д + GA4 generate_lead (Primary) імпортовано; по Meta вимкнути AD02 в AS1 та додати домен в allowlist Pixel.'
+      stage: 'Активна · Правка AD02 + IG/FB',
+      progress: 94,
+      statusLabel: 'Активна · Спліт AD01/AD03',
+      note: 'За 17.12 у новому GA4: 55 користувачів, 1 дзвінок, 1 Viber. Вимкнути довгий AD02 в AS1, додати домен в allowlist Pixel.'
     },
     {
-      name: 'Dražice OKCE 50–200 (Meta + GA4 570652395 + Google 692)',
+      name: 'Dražice OKCE 50–200 (СТОП Meta · Перезапуск по кроках + GA4 570652395)',
       url: 'dzd-okce.com.ua · G-G8T2KYBTMT',
-      stage: '692 + GA4 цілі OK · Стоп-контроль Meta',
-      progress: 95,
-      statusLabel: 'Live · 692 OK / аудит Meta',
-      note: 'Google Ads 692 (2 135 ₴ чист. за 04–17.12, 89 кліків, 1 дзвінок tel: за 44 ₴) + GA4 generate_lead (Primary) імпортовано; по Meta ($91.99 / 0 лідів) узгодити паузу або офер.'
+      stage: 'Пауза Meta · Аудит інтеграції CRM',
+      progress: 86,
+      statusLabel: 'Перезапуск · 692 OK',
+      note: 'Google 692 дав 26 кліків 17.12 (CTR 14.9%) + 2 дзвінки і 1 Viber у GA4. Перевірити 1 лід у Bitrix24 та перезапустити Meta новими відео по кроках.'
     },
     {
-      name: '4 нові піддомени Хвилі №1 (ferroli-rrt, atmos-dc, drazice-ntr, drazice-combi)',
+      name: '4 нові HTTPS-сторінки (ferroli-rrt, atmos-dc, drazice-ntr, drazice-combi)',
       url: '*.bogemia.ua · Cloudflare HTTPS + AW-18613676986',
-      stage: 'Виведено на бойовий HTTPS 17.12',
-      progress: 88,
+      stage: 'Готові до запуску (IG / FB окремо)',
+      progress: 90,
       statusLabel: 'HTTPS Live · 4 GA4 + 692 OK',
-      note: 'Усі 4 сайти відкриваються по HTTPS (HTTP 200), пишуть у єдиний leads.jsonl, мають 4 нові ресурси GA4 (570800068, 570772288, 570780062, 570787587) у 421296013 та звʼязані з 692-468-7094. Залишилось запустити рекламні кампанії.'
+      note: 'Усі 4 сторінки на бойовому HTTPS (HTTP 200), пишуть у leads.jsonl, мають 4 нові GA4 у 421296013 та звʼязані з 692. Старт після ревізії Тетяни з роздільними IG/FB.'
     },
     {
-      name: 'B2B Партнерство + перенесення дашборду на adm.tools (серверна авторизація)',
-      url: 'partners.bogemia.ua · dashboard.bogemia.ua',
-      stage: 'Превʼю B2B готове · PHP-шлюз',
-      progress: 80,
-      statusLabel: 'Очікує деплою adm.tools',
-      note: 'Серверний api/metrics.php підтягне leads.jsonl, Meta, Google 692+715 і Bitrix24 без зберігання PIN чи ключів у браузері.'
+      name: 'Чиста 6-етапна воронка Bitrix24 + CAPI + Панель керування (adm.tools)',
+      url: 'dashboard.bogemia.ua · api/metrics.php',
+      stage: 'ТЗ затверджено 18.12',
+      progress: 70,
+      statusLabel: 'Наступний спринт',
+      note: 'Єдина угода (B2C/B2B2C/B2B після контакту + світлофор), повернення «Купив (РН)» у Meta/Google Ads, колтрекінг та голосовий AI-координатор (2–5 голосів).'
     }
   ]
 };

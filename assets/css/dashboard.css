@@ -353,7 +353,7 @@ output {
 .topbar {
   background: var(--ink-950);
   color: #ffffff;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 2px solid var(--bogemia-yellow);
 }
 
 .topbar-inner {
@@ -542,6 +542,11 @@ output {
   font-size: 12px;
 }
 
+.segmented--compact .seg-btn.active {
+  background: var(--ink-950);
+  color: var(--bogemia-yellow);
+}
+
 .period-caption {
   font-family: var(--font-mono);
   font-size: 11.5px;
@@ -696,7 +701,9 @@ output {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--ink-500);
+  color: var(--ink-600);
+  border-left: 3px solid var(--bogemia-yellow);
+  padding-left: 7px;
 }
 
 .capacity-pill {
@@ -872,6 +879,115 @@ output {
   background: var(--ink-950);
   color: #ffffff;
   border-color: var(--ink-950);
+}
+
+.pill-btn.active .pill-count {
+  color: var(--bogemia-yellow);
+  opacity: 1;
+}
+
+.kpi-card--accent {
+  border-top: 3px solid var(--bogemia-yellow);
+  background: linear-gradient(180deg, rgba(251, 246, 104, 0.14) 0%, #ffffff 34%);
+}
+
+.wave-tag--yellow {
+  background: var(--bogemia-yellow);
+  color: var(--ink-950);
+  border-color: rgba(25, 29, 26, 0.16);
+  font-weight: 600;
+}
+
+.funnel-extra-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-hair);
+}
+
+.funnel-subbox {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hair);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+
+.funnel-subbox-title {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--ink-600);
+  margin-bottom: 8px;
+}
+
+.seg-split-row,
+.tl-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.seg-chip,
+.tl-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--ink-800);
+  background: #ffffff;
+  border: 1px solid var(--border-hair);
+  border-radius: var(--radius-pill);
+  padding: 3px 8px;
+}
+
+.tl-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.tl-dot--green { background: #16a34a; }
+.tl-dot--amber { background: #d97706; }
+.tl-dot--red   { background: #dc2626; }
+
+.alert-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.alert-badge--crit {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid rgba(153, 27, 27, 0.24);
+}
+
+.alert-badge--warn {
+  background: var(--amber-bg);
+  color: var(--amber-ink);
+  border: 1px solid var(--amber-border);
+}
+
+.alert-badge--ok {
+  background: var(--green-bg);
+  color: var(--green-ink);
+  border: 1px solid var(--green-border);
+}
+
+.progress-fill--crit {
+  background: #dc2626;
 }
 
 .pill-count {
@@ -2669,7 +2785,8 @@ output {
   .lab-comparison-grid,
   .calc-grid,
   .quiz-two-col,
-  .regions-grid {
+  .regions-grid,
+  .funnel-extra-grid {
     grid-template-columns: 1fr;
   }
   .arch-diagram {

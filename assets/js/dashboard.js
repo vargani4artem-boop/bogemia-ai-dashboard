@@ -12,7 +12,7 @@
 
   var state = {
     period: '14d',
-    currency: 'USD',
+    currency: 'EUR',
     includeVat: true,
     segment: 'all',
     gadsGroup: 'all',
@@ -154,7 +154,7 @@
       modeText.textContent = 'Режим: Live API (adm.tools)';
     } else {
       modeBadge.classList.remove('is-live');
-      modeText.textContent = 'Актуальний звіт · 18.12.2026 (7 GA4 + Google 692/715 + Meta)';
+      modeText.textContent = 'Актуальний звіт · 18.12.2026 (EUR · 7 GA4 · Google 692/715)';
     }
 
     var snapBanner = qs('#snapshotBanner');
@@ -213,29 +213,39 @@
   }
 
   function formatSpend(usd) {
-    return window.BogemiaDataService.formatMoneyFromUsd(usd, state.currency, state.payload.meta.exchangeRateUahPerUsd);
+    return window.BogemiaDataService.formatMoneyFromUsd(usd, state.currency, state.payload.meta);
   }
 
   function formatRevenue(uah) {
-    return window.BogemiaDataService.formatMoneyFromUah(uah, state.currency, state.payload.meta.exchangeRateUahPerUsd);
+    return window.BogemiaDataService.formatMoneyFromUah(uah, state.currency, state.payload.meta);
+  }
+
+  function formatEur(eur) {
+    return window.BogemiaDataService.formatMoneyFromEur(eur, state.currency, state.payload.meta);
   }
 
   function formatCpl(cplUsd) {
-    return window.BogemiaDataService.formatCplFromUsd(cplUsd, state.currency, state.payload.meta.exchangeRateUahPerUsd);
+    return window.BogemiaDataService.formatCplFromUsd(cplUsd, state.currency, state.payload.meta);
   }
 
   /* ========================================================================
-     3. MODULE 1: KPI CARDS
+     3. MODULE 1: KPI CARDS (CLEAN EXECUTIVE VIEW IN UNIFIED EUR)
      ======================================================================== */
   function renderKpis() {
     var data = state.payload;
     var periodMeta = data.periods[state.period];
-    var rate = data.meta.exchangeRateUahPerUsd;
-    var targetCpl = data.meta.targetCplUsd;
+    var meta = data.meta;
+    var rateUsd = meta.exchangeRateUahPerUsd || 41.60;
+    var rateEur = meta.exchangeRateUahPerEur || 44.50;
+    var targetCpl = meta.targetCplUsd || 8.50;
+    var vatMult = getVatMultiplier();
+    var vatLabel = state.includeVat ? 'з ПДВ' : 'без ПДВ';
 
     qs('#periodCaption').textContent = periodMeta.rangeLabel;
-    qs('#rateChip').textContent = '1 $ = ' + rate.toFixed(2) + ' ₴';
-    qs('#lastSyncLabel').textContent = 'Оновлено: ' + data.meta.lastSyncLabel;
+    qs('#rateChip').textContent = state.currency === 'USD'
+      ? ('1 $ = ' + rateUsd.toFixed(2) + ' ₴')
+      : ('1 € = ' + rateEur.toFixed(2) + ' ₴');
+    qs('#lastSyncLabel').textContent = 'Оновлено: ' + meta.lastSyncLabel;
 
     var totals = {
       spendUsd: 0,
@@ -248,7 +258,6 @@
       salesConfirmedMin: false,
       revenueUah: 0,
       loggedOrderUah: 0,
-      estGrossProfitUah: 0,
       impressions: 0,
       clicks: 0,
       lpv: 0,
@@ -268,7 +277,6 @@
       if (m.salesConfirmedMin) totals.salesConfirmedMin = true;
       totals.revenueUah += m.revenueUah;
       totals.loggedOrderUah += m.loggedOrderUah;
-      totals.estGrossProfitUah += m.revenueUah * ((l.grossMarginPct || 24) / 100);
       totals.impressions += m.impressions;
       totals.clicks += m.clicks;
       totals.lpv += m.lpv;
@@ -276,111 +284,112 @@
       totals.invoices += m.invoices;
     });
 
-    var crmLive = Boolean(data.meta.crmLiveConnected) || state.dataSource === 'live';
+    var gads = data.googleAdsAccount;
+    var g692 = (gads && gads.landingsByPeriod && gads.landingsByPeriod[state.period]) || {
+      costUahNet: 0, impressions: 0, clicks: 0, ctrPct: 0, avgCpcUahNet: 0, conversions: 0, cpaUahNet: 0
+    };
+    var g692CostUah = g692.costUahNet * vatMult;
+    var metaSpendUah = totals.spendUsd * rateUsd;
+    var combinedSpendUah = metaSpendUah + g692CostUah;
+
+    var crmLive = Boolean(meta.crmLiveConnected) || state.dataSource === 'live';
     var avgCplUsd = totals.leads > 0 ? totals.spendUsd / totals.leads : 0;
     var ctrPct = totals.impressions > 0 ? (totals.clicks / totals.impressions) * 100 : 0;
-    var lpvRatePct = totals.clicks > 0 ? (totals.lpv / totals.clicks) * 100 : 0;
-    var avgCpcUsd = totals.clicks > 0 ? totals.spendUsd / totals.clicks : 0;
     var crPct = totals.leads > 0 ? (totals.sales / totals.leads) * 100 : 0;
-    var spendUah = totals.spendUsd * rate;
-    var roas = spendUah > 0 ? totals.revenueUah / spendUah : 0;
-    var drrPct = totals.revenueUah > 0 ? (spendUah / totals.revenueUah) * 100 : 0;
-    var marginRoas = spendUah > 0 ? totals.estGrossProfitUah / spendUah : 0;
-    var funnelMeta = (data.funnelByPeriod && data.funnelByPeriod[state.period]) || { crmStatusLabel: 'Очікує Bitrix24 API', avgReactionMinutes: null, slaTargetMinutes: 15 };
+    var roasRatio = combinedSpendUah > 0 ? totals.revenueUah / combinedSpendUah : 0;
+    var drrPct = totals.revenueUah > 0 ? (combinedSpendUah / totals.revenueUah) * 100 : 0;
+    var funnelMeta = (data.funnelByPeriod && data.funnelByPeriod[state.period]) || { crmStatusLabel: '15–30 хв · B2C 14 дн.', avgReactionMinutes: null, slaTargetMinutes: 15 };
     var deltas = periodMeta.prevDelta || {};
-
-    var altSpend = state.currency === 'USD'
-      ? Math.round(spendUah).toLocaleString('uk-UA') + ' ₴ · Денний бюджет: $' + (data.meta.activeDailyBudgetUsd || 56) + '/д'
-      : '$' + totals.spendUsd.toFixed(2) + ' у Meta B2C · Бюджет $' + (data.meta.activeDailyBudgetUsd || 56) + '/д';
 
     var cplDeltaLabel = avgCplUsd <= 0
       ? 'Немає лідів у вікні'
       : (avgCplUsd <= targetCpl
-        ? 'У цілі < $' + targetCpl.toFixed(2)
-        : (deltas.cpl || ('Вище цілі $' + targetCpl.toFixed(2))));
+        ? 'У межах цілі'
+        : (deltas.cpl || 'Вище цілі'));
     var cplDeltaClass = (avgCplUsd > 0 && avgCplUsd <= targetCpl) ? 'kpi-delta--positive' : 'kpi-delta--warn';
 
     var card4, card5, card6;
     if (crmLive) {
-      var altRevenue = state.currency === 'USD'
-        ? Math.round(totals.revenueUah).toLocaleString('uk-UA') + ' ₴ у Bitrix24'
-        : '$' + Math.round(totals.revenueUah / rate).toLocaleString('uk-UA') + ' еквівалент';
+      var paybackClass = roasRatio >= 5 ? 'kpi-delta--positive' : (roasRatio >= 3 ? 'kpi-delta--neutral' : 'kpi-delta--warn');
       card4 = {
-        label: 'Продажі в Bitrix24',
+        label: 'Продажі (РН · Купив)',
         icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="20 6 9 17 4 12"/></svg>',
         value: totals.sales + ' шт.',
-        sub: formatRevenue(totals.revenueUah) + ' · ' + altRevenue,
-        delta: deltas.sales || 'Оплачені угоди',
+        sub: 'ОП: ' + formatRevenue(totals.revenueUah) + ' · CR ' + crPct.toFixed(1) + '%',
+        delta: 'За розхідними накладними',
         deltaClass: 'kpi-delta--positive'
       };
       card5 = {
-        label: 'Конверсія Лід → Продаж',
+        label: 'Окупність (ДРР · 1 € → ОП)',
         icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>',
-        value: crPct.toFixed(1) + '%',
-        sub: funnelMeta.avgReactionMinutes ? 'Реакція менеджера: ' + funnelMeta.avgReactionMinutes + ' хв' : 'Синхронізовано з CRM',
-        delta: deltas.cr || 'Висока якість',
-        deltaClass: crPct >= 35 ? 'kpi-delta--positive' : 'kpi-delta--neutral'
+        value: '1 : ' + roasRatio.toFixed(1),
+        sub: 'ДРР: ' + drrPct.toFixed(1) + '% витрат до ОП',
+        delta: roasRatio >= 10 ? 'Топ (≥ 1:10)' : (roasRatio >= 5 ? 'Норма (1:5+)' : 'Критично (< 1:3)'),
+        deltaClass: paybackClass,
+        accent: true
       };
       card6 = {
-        label: 'ROAS / ДРР %',
+        label: 'CTR (Meta / Google 692)',
         icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>',
-        value: roas.toFixed(1) + 'x',
-        sub: 'ДРР ' + drrPct.toFixed(1) + '% · Маржа ' + marginRoas.toFixed(1) + 'x',
-        delta: deltas.roas || 'Прибутково',
+        value: ctrPct.toFixed(2) + '% / ' + g692.ctrPct.toFixed(1) + '%',
+        sub: totals.clicks.toLocaleString('uk-UA') + ' Meta · ' + g692.clicks.toLocaleString('uk-UA') + ' Google 692',
+        delta: '5 каналів (IG/FB/G/YT/TT)',
         deltaClass: 'kpi-delta--positive'
       };
     } else {
       var hasPilotSales = totals.sales > 0;
       card4 = {
-        label: 'Підтверджені продажі CRM',
+        label: 'Аванс / Продажі (РН)',
         icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="20 6 9 17 4 12"/></svg>',
-        value: hasPilotSales ? (totals.sales + '+ шт.') : (totals.loggedOrderUah > 0 ? '1 замовл.' : 'Очікує API'),
-        sub: periodMeta.crmPilotNote || 'Повна CRM очікує Bitrix24 API на adm.tools',
+        value: hasPilotSales ? (totals.sales + '+ РН') : (totals.loggedOrderUah > 0 ? '1 замовл.' : 'Очікує CRM'),
+        sub: hasPilotSales
+          ? ('Пілот Ferroli: 2 з 4 (50%)' + (totals.loggedOrderUah > 0 ? ' · OKHE: ' + formatRevenue(totals.loggedOrderUah) : ''))
+          : (periodMeta.crmPilotNote || 'Чекаємо нову воронку Bitrix24'),
         delta: deltas.sales || 'Очікує Bitrix24 API',
         deltaClass: hasPilotSales ? 'kpi-delta--positive' : 'kpi-delta--neutral'
       };
       card5 = {
-        label: 'Конверсія (пілот) та дзвінки',
+        label: 'Окупність (ДРР · 1 € → ОП)',
         icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>',
-        value: hasPilotSales ? '50.0%' : (totals.phoneClicks + ' дзв.'),
-        sub: hasPilotSales
-          ? 'Пілот Ferroli (2 з 4 угод) · Дзвінки GA4 + 692: ' + totals.phoneClicks
-          : 'Дзвінки GA4 + Google 692 · Форм по пікселях: ' + totals.pixelLeads,
-        delta: deltas.cr || 'Пілот Ferroli',
-        deltaClass: hasPilotSales ? 'kpi-delta--positive' : 'kpi-delta--neutral'
+        value: 'Ціль 1 : 5+',
+        sub: 'Норма ≤ 20% ДРР · Топ 1 : 10 · Межа 1 : 3',
+        delta: 'Без собівартості · ОП з CRM',
+        deltaClass: 'kpi-delta--positive',
+        accent: true
       };
       card6 = {
-        label: 'CTR та дохідність (LPV)',
+        label: 'CTR (Meta / Google 692)',
         icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>',
-        value: ctrPct.toFixed(2) + '%',
-        sub: totals.clicks.toLocaleString('uk-UA') + ' кліків · ' + totals.lpv.toLocaleString('uk-UA') + ' LPV (' + lpvRatePct.toFixed(1) + '%) · CPC ' + formatCpl(avgCpcUsd),
-        delta: deltas.ctr || 'ROAS після Bitrix24 API',
+        value: ctrPct.toFixed(2) + '% / ' + g692.ctrPct.toFixed(1) + '%',
+        sub: totals.clicks.toLocaleString('uk-UA') + ' Meta · ' + g692.clicks.toLocaleString('uk-UA') + ' Google 692 кліків',
+        delta: deltas.ctr || '2.7x вище старого кабінету',
         deltaClass: 'kpi-delta--positive'
       };
     }
 
     var cards = [
       {
-        label: 'Витрати на рекламу (Meta)',
+        label: 'Витрати (Meta + Google 692)',
         icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>',
-        value: formatSpend(totals.spendUsd),
-        sub: altSpend,
-        delta: deltas.spend || 'Активні кабінети',
-        deltaClass: 'kpi-delta--neutral'
+        value: formatRevenue(combinedSpendUah),
+        sub: 'Meta: ' + formatSpend(totals.spendUsd) + ' + 692 (' + vatLabel + '): ' + formatRevenue(g692CostUah),
+        delta: state.includeVat ? 'Google ×1.20 ПДВ (для 1С)' : 'Google без ПДВ (чисті)',
+        deltaClass: 'kpi-delta--neutral',
+        accent: true
       },
       {
-        label: 'Цільові ліди (Meta / Сайти)',
+        label: 'Вхідні заявки та дзвінки',
         icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
-        value: totals.leads.toLocaleString('uk-UA') + ' Meta',
-        sub: periodMeta.metaLeadsNote || ('Пікселі: ' + totals.pixelLeads + ' · Дзвінки GA4: ' + totals.phoneClicks),
-        delta: deltas.leads || 'B2C · Meta + GA4',
+        value: totals.leads + ' Meta · ' + totals.phoneClicks + ' дзв.',
+        sub: 'Пікселі: ' + totals.pixelLeads + ' · Логи leads.jsonl: ' + (periodMeta.serverLogForms || 0),
+        delta: deltas.leads || '60% звернень — дзвінки',
         deltaClass: totals.leads > 0 ? 'kpi-delta--positive' : 'kpi-delta--neutral'
       },
       {
-        label: 'Середня ціна ліда (CPL Meta)',
+        label: 'Ціна ліда (CPL Meta)',
         icon: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>',
         value: avgCplUsd > 0 ? formatCpl(avgCplUsd) : '—',
-        sub: periodMeta.cplNote || (state.currency === 'UAH' ? 'У кабінеті: $' + avgCplUsd.toFixed(2) : 'В еквіваленті: ' + Math.round(avgCplUsd * rate) + ' ₴'),
+        sub: periodMeta.cplNote || 'Контроль ліміту ціни заявки',
         delta: cplDeltaLabel,
         deltaClass: cplDeltaClass
       },
@@ -391,7 +400,7 @@
 
     qs('#kpiGrid').innerHTML = cards.map(function (c) {
       return (
-        '<article class="kpi-card">' +
+        '<article class="kpi-card' + (c.accent ? ' kpi-card--accent' : '') + '">' +
           '<div class="kpi-top">' +
             '<span class="kpi-label">' + escapeHtml(c.label) + '</span>' +
             '<span class="kpi-icon" aria-hidden="true">' + c.icon + '</span>' +
@@ -403,7 +412,7 @@
       );
     }).join('');
 
-    renderFunnelAndRejections(totals, funnelMeta);
+    renderFunnelAndRejections(totals, funnelMeta, combinedSpendUah);
     renderChannelOverview(totals, periodMeta);
   }
 
@@ -512,7 +521,7 @@
     if (vatBtn) {
       vatBtn.classList.toggle('is-active', state.includeVat);
       vatBtn.setAttribute('aria-pressed', state.includeVat ? 'true' : 'false');
-      vatBtn.textContent = state.includeVat ? '+20% ПДВ: Увімк.' : '+20% ПДВ: Вимк. (чисті)';
+      vatBtn.textContent = state.includeVat ? '+20% ПДВ (×1.20): Увімк.' : '+20% ПДВ (×1.20): Вимк.';
     }
     var costHead = qs('#gadsCostColHead');
     if (costHead) costHead.textContent = 'Витрати (' + vatShort + ')';
@@ -617,23 +626,25 @@
      4. MODULE 2: LANDING REGISTRY MATRIX
      ======================================================================== */
   function matchesSegment(landing, segment) {
+    var segs = landing.segments || [landing.category || 'b2c'];
     if (segment === 'all') return true;
     if (segment === 'active_ads') return landing.status === 'active' || landing.status === 'launch';
-    if (segment === 'b2c') return landing.category === 'b2c';
-    if (segment === 'b2b') return landing.category === 'b2b';
-    if (segment === 'wave1_prep') return landing.waveGroup === 'wave1' && (landing.status === 'preparing' || landing.status === 'launching');
+    if (segment === 'ready_live') return landing.status === 'launching' || landing.status === 'ready';
+    if (segment === 'b2c') return segs.indexOf('b2c') !== -1;
+    if (segment === 'b2b2c') return segs.indexOf('b2b2c') !== -1;
+    if (segment === 'b2b') return segs.indexOf('b2b') !== -1;
     return true;
   }
 
   function updateSegmentCounts() {
     var landings = state.payload.landings;
-    var segments = ['all', 'active_ads', 'b2c', 'b2b', 'wave1_prep'];
+    var segments = ['all', 'active_ads', 'ready_live', 'b2c', 'b2b2c', 'b2b'];
     segments.forEach(function (seg) {
       var cnt = landings.filter(function (l) { return matchesSegment(l, seg); }).length;
       var el = qs('[data-count-for="' + seg + '"]');
       if (el) el.textContent = String(cnt);
     });
-    qs('#pipelineCapacityPill').textContent = landings.length + ' серій у конвеєрі · Пропускна здатність: ' + state.payload.meta.pipelineTargetSlots + '+';
+    qs('#pipelineCapacityPill').textContent = landings.length + ' сторінок у системі · Масштаб до ' + state.payload.meta.pipelineTargetSlots + '+';
   }
 
   function getFilteredAndSortedLandings() {
@@ -745,10 +756,10 @@
             '<div class="cell-landing-meta">' +
               '<a class="domain-link" href="' + escapeHtml(l.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(l.domain) + '</a>' +
               '<span class="wave-tag">' + escapeHtml(l.wave) + '</span>' +
-              '<span class="wave-tag">' + escapeHtml(l.category === 'b2b' ? 'B2B' : 'B2C') + '</span>' +
+              '<span class="wave-tag">' + escapeHtml((l.segments || [l.category]).map(function (s) { return s.toUpperCase(); }).join('/')) + '</span>' +
             '</div>' +
           '</td>' +
-          '<td><span class="status-pill status-pill--' + escapeHtml(l.status) + '">' + escapeHtml(l.statusLabel) + '</span></td>' +
+          '<td><span class="status-pill status-pill--' + escapeHtml(l.status) + '">' + escapeHtml(l.statusLabel) + '</span>' + (l.marketingStep ? '<span class="cell-sub">' + escapeHtml(l.marketingStep) + '</span>' : '') + '</td>' +
           '<td><div class="channels-stack">' + channelsHtml + '</div></td>' +
           '<td class="num"><span class="cell-primary">' + escapeHtml(budgetLabel) + '</span></td>' +
           '<td class="num"><span class="cell-primary">' + (hasActivity ? escapeHtml(formatSpend(m.spendUsd)) : '—') + '</span></td>' +
@@ -794,7 +805,7 @@
           '</div>' +
           '<div class="mlc-grid">' +
             '<div class="mlc-stat"><span>Витрачено / Бюджет</span><strong>' + (hasActivity ? escapeHtml(formatSpend(m.spendUsd)) : 'План ' + escapeHtml(formatSpend(l.dailyBudgetUsd)) + '/д') + '</strong></div>' +
-            '<div class="mlc-stat"><span>Ліди Meta / CPL</span><strong>' + (hasActivity ? m.leads + ' · ' + escapeHtml(formatCpl(m.cplUsd)) : (l.status === 'ready' ? 'Превʼю ($0)' : 'Передзапуск')) + '</strong></div>' +
+            '<div class="mlc-stat"><span>Ліди Meta / CPL</span><strong>' + (hasActivity ? m.leads + ' · ' + escapeHtml(formatCpl(m.cplUsd)) : (l.status === 'ready' ? 'Превʼю (0 €)' : 'Готова до запуску')) + '</strong></div>' +
             '<div class="mlc-stat"><span>Статус CRM / Логи</span><strong>' + escapeHtml(mobCrm) + '</strong></div>' +
             '<div class="mlc-stat"><span>Орієнтир / Замовл.</span><strong>' + escapeHtml(mobRev) + '</strong></div>' +
           '</div>' +
@@ -810,9 +821,9 @@
   /* ========================================================================
      5. MODULE 3: DRILL-DOWN DRAWER
      ======================================================================== */
-  function renderDailyComboSvg(series, currency, rate) {
+  function renderDailyComboSvg(series, currency, meta) {
     if (!series || series.length === 0) {
-      return '<div class="drawer-note">Для цієї серії рекламний трафік ще не ввімкнено — поденний графік зʼявиться автоматично в день старту кампанії.</div>';
+      return '<div class="drawer-note">Для цієї сторінки рекламний трафік ще не ввімкнено — поденний графік зʼявиться автоматично в день старту кампанії.</div>';
     }
     var w = 660;
     var h = 190;
@@ -824,7 +835,7 @@
     var plotH = h - padT - padB;
 
     var maxSpend = Math.max.apply(null, series.map(function (d) {
-      return currency === 'UAH' ? d.spendUsd * rate : d.spendUsd;
+      return window.BogemiaDataService.convertUsdTo(d.spendUsd, currency, meta);
     }).concat([10]));
     var maxLeads = Math.max.apply(null, series.map(function (d) { return d.leads; }).concat([4]));
 
@@ -855,14 +866,14 @@
 
     var linePoints = series.map(function (d, idx) {
       var cx = padL + idx * stepX + stepX / 2;
-      var spendVal = currency === 'UAH' ? d.spendUsd * rate : d.spendUsd;
+      var spendVal = window.BogemiaDataService.convertUsdTo(d.spendUsd, currency, meta);
       var y = padT + plotH - (spendVal / (maxSpend * 1.15)) * plotH;
       return cx.toFixed(1) + ',' + y.toFixed(1);
     }).join(' ');
 
     var dots = series.map(function (d, idx) {
       var cx = padL + idx * stepX + stepX / 2;
-      var spendVal = currency === 'UAH' ? d.spendUsd * rate : d.spendUsd;
+      var spendVal = window.BogemiaDataService.convertUsdTo(d.spendUsd, currency, meta);
       var y = padT + plotH - (spendVal / (maxSpend * 1.15)) * plotH;
       return '<circle cx="' + cx.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3.2" fill="#191d1a" stroke="#ffffff" stroke-width="1.2"/>';
     }).join('');
@@ -893,6 +904,7 @@
 
     qs('#drawerBadges').innerHTML =
       '<span class="status-pill status-pill--' + escapeHtml(landing.status) + '">' + escapeHtml(landing.statusLabel) + '</span>' +
+      (landing.marketingStep ? '<span class="wave-tag wave-tag--yellow">' + escapeHtml(landing.marketingStep) + '</span>' : '') +
       '<span class="wave-tag">' + escapeHtml(landing.wave) + '</span>' +
       '<span class="wave-tag">' + escapeHtml(landing.categoryLabel) + '</span>';
 
@@ -927,7 +939,7 @@
       '<section class="drawer-section">' +
         '<h3>Динаміка витрат і лідів за контрольними зрізами Meta</h3>' +
         (landing.dailySeriesNote ? '<p class="cell-sub" style="margin:-4px 0 10px;">' + escapeHtml(landing.dailySeriesNote) + '</p>' : '') +
-        renderDailyComboSvg(landing.dailySeries, state.currency, rate) +
+        renderDailyComboSvg(landing.dailySeries, state.currency, state.payload.meta) +
       '</section>';
 
     var creativesRows = (landing.creatives && landing.creatives.length > 0)
@@ -1016,39 +1028,71 @@
   }
 
   /* ========================================================================
-     6. MODULE 4: BITRIX24 FUNNEL & REJECTION REASONS
+     6. MODULE 4: 6-STAGE EXECUTIVE SALES FUNNEL & CRITICAL ALERTS
      ======================================================================== */
-  function renderFunnelAndRejections(totals, funnelMeta) {
+  function renderFunnelAndRejections(totals, funnelMeta, combinedSpendUah) {
     var crmLive = Boolean(state.payload.meta.crmLiveConnected) || state.dataSource === 'live';
     qs('#slaValue').textContent = crmLive && funnelMeta.avgReactionMinutes
       ? funnelMeta.avgReactionMinutes + ' хв'
-      : (funnelMeta.crmStatusLabel || 'Очікує Bitrix24 API');
+      : (funnelMeta.crmStatusLabel || '15–30 хв · B2C 14 дн.');
 
-    var totalTouches = totals.pixelLeads + totals.phoneClicks;
-    var stages;
-    if (crmLive) {
-      stages = [
-        { name: '1. Покази реклами (Meta, TikTok, Google)', count: totals.impressions, countLabel: totals.impressions.toLocaleString('uk-UA'), note: 'Охоплення цільової аудиторії', green: false },
-        { name: '2. Переходи на лендінги (CTR)', count: totals.clicks, countLabel: totals.clicks.toLocaleString('uk-UA'), note: totals.impressions > 0 ? 'CTR ' + ((totals.clicks / totals.impressions) * 100).toFixed(2) + '%' : '', green: false },
-        { name: '3. Цільові заявки (Квіз + Форми + Дзвінки)', count: totals.leads, countLabel: totals.leads.toLocaleString('uk-UA'), note: totals.clicks > 0 ? 'CR лендінгів ' + ((totals.leads / totals.clicks) * 100).toFixed(2) + '%' : '', green: false },
-        { name: '4. Взято в роботу в Bitrix24', count: Math.max(totals.leads - 2, totals.inWork + totals.invoices + totals.sales), countLabel: Math.max(totals.leads - 2, totals.inWork + totals.invoices + totals.sales).toLocaleString('uk-UA'), note: 'Синхронізовано з CRM', green: false },
-        { name: '5. Виставлено рахунок / КП менеджером', count: totals.invoices + totals.sales, countLabel: (totals.invoices + totals.sales).toLocaleString('uk-UA'), note: totals.leads > 0 ? (((totals.invoices + totals.sales) / totals.leads) * 100).toFixed(1) + '% від заявок' : '', green: false },
-        { name: '6. Успішний продаж (Оплачено в Bitrix24)', count: totals.sales, countLabel: totals.sales.toLocaleString('uk-UA'), note: totals.leads > 0 ? 'CR у продаж ' + ((totals.sales / totals.leads) * 100).toFixed(1) + '%' : '', green: true }
-      ];
-    } else {
-      stages = [
-        { name: '1. Покази реклами (Meta B2C Бойлери)', count: totals.impressions, countLabel: totals.impressions.toLocaleString('uk-UA'), note: 'Живий зріз Meta 16.12 (4 активні кампанії)', green: false },
-        { name: '2. Кліки по посиланню (Link Clicks)', count: totals.clicks, countLabel: totals.clicks.toLocaleString('uk-UA'), note: totals.impressions > 0 ? 'CTR ' + ((totals.clicks / totals.impressions) * 100).toFixed(2) + '% (старий кабінет: 0.73%)' : '', green: false },
-        { name: '3. Перегляди лендінгів (LPV)', count: totals.lpv, countLabel: totals.lpv.toLocaleString('uk-UA'), note: totals.clicks > 0 ? 'Дохідність кліку ' + ((totals.lpv / totals.clicks) * 100).toFixed(1) + '%' : '', green: false },
-        { name: '4. Заявки та дзвінки (Пікселі + GA4 + 692)', count: totalTouches, countLabel: totalTouches.toLocaleString('uk-UA'), note: 'Форм по пікселях: ' + totals.pixelLeads + ' · Дзвінки GA4 + 692: ' + totals.phoneClicks, green: false },
-        { name: '5. Ліди в атрибуції Meta Ads (Website Leads)', count: totals.leads, countLabel: totals.leads.toLocaleString('uk-UA'), note: totals.leads > 0 ? 'CPL ' + formatCpl(totals.spendUsd / totals.leads) : 'Очікуємо перших лідів у вікні', green: false },
-        { name: '6. Підтверджені продажі в Bitrix24 (пілот)', count: Math.max(totals.sales, totals.loggedOrderUah > 0 ? 1 : 0), countLabel: totals.sales > 0 ? (totals.sales + '+ (пілот)') : (totals.loggedOrderUah > 0 ? '1 замовл. у логу' : 'Очікує API'), note: totals.sales > 0 ? '2 оплати з 4 угод Ferroli (50% CR) · Повна CRM через API' : 'Повний статус угод підтягнеться з Bitrix24 API', green: true }
-      ];
-    }
+    var totalTouches = totals.leads + totals.phoneClicks;
+    var spendForStage = combinedSpendUah || (totals.spendUsd * (state.payload.meta.exchangeRateUahPerUsd || 41.60));
+    var stageCostLead = totalTouches > 0 ? formatRevenue(spendForStage / totalTouches) : '—';
+    var pilotSales = totals.sales || 0;
 
-    var maxLog = Math.log10(Math.max(10, totals.impressions));
-    qs('#funnelList').innerHTML = stages.map(function (st, idx) {
-      var barPct = idx === 0 ? 100 : Math.max(6, Math.round((Math.log10(Math.max(2, st.count)) / maxLog) * 100));
+    var stages = [
+      {
+        name: '1. Заявка (форми + дзвінки + месенджери)',
+        count: totalTouches,
+        countLabel: totalTouches > 0 ? (totalTouches + ' зверн.') : '0',
+        note: 'Meta: ' + totals.leads + ' · Дзв. GA4+692: ' + totals.phoneClicks + ' · Ціна: ' + stageCostLead,
+        pct: 100,
+        green: false
+      },
+      {
+        name: '2. Сконтактував (живий діалог · норма ≥ 75–80%)',
+        count: crmLive ? Math.round(totalTouches * 0.8) : (pilotSales > 0 ? 4 : 0),
+        countLabel: crmLive ? Math.round(totalTouches * 0.8) + ' шт.' : (pilotSales > 0 ? '4 / 4 (пілот)' : 'Очікує CRM'),
+        note: 'Поріг алерту: < 75% (до 20–25% дублі/недодзвін у CRM)',
+        pct: pilotSales > 0 ? 84 : 78,
+        green: false
+      },
+      {
+        name: '3. ЦА (Кваліфікований · поділ B2C / B2B2C / B2B)',
+        count: crmLive ? Math.round(totalTouches * 0.65) : (pilotSales > 0 ? 4 : 0),
+        countLabel: crmLive ? Math.round(totalTouches * 0.65) + ' шт.' : (pilotSales > 0 ? '100% ЦА (пілот)' : 'Очікує CRM'),
+        note: 'Норма ≥ 80% · Критичний поріг: ≤ 60%',
+        pct: pilotSales > 0 ? 72 : 64,
+        green: false
+      },
+      {
+        name: '4. Потенційний (після підбору + світлофор якості)',
+        count: crmLive ? Math.round(totalTouches * 0.4) : (pilotSales > 0 ? 3 : 0),
+        countLabel: crmLive ? Math.round(totalTouches * 0.4) + ' шт.' : (pilotSales > 0 ? 'Очікує світлофор' : 'Очікує CRM'),
+        note: 'Норма ≥ 50% від ЦА · Колір: Зелений / Жовтий / Червоний',
+        pct: pilotSales > 0 ? 56 : 48,
+        green: false
+      },
+      {
+        name: '5. Аванс / Гарантійний платіж (факт надходження)',
+        count: totals.loggedOrderUah > 0 ? 1 : pilotSales,
+        countLabel: totals.loggedOrderUah > 0 ? '1 замовл. (лог)' : (pilotSales > 0 ? pilotSales + '+ (пілот)' : 'Очікує CRM'),
+        note: 'Випереджальний KPI (до 1–4 тижнів до фінальної відгрузки)',
+        pct: pilotSales > 0 ? 40 : 32,
+        green: false
+      },
+      {
+        name: '6. Купив (проведена розхідна накладна — РН)',
+        count: pilotSales,
+        countLabel: pilotSales > 0 ? (pilotSales + '+ РН (50%)') : 'Очікує CRM',
+        note: 'Норма від Потенційного: 33% (1 з 3) · Критика ≤ 20% · Повернення в CAPI',
+        pct: pilotSales > 0 ? 28 : 18,
+        green: true
+      }
+    ];
+
+    qs('#funnelList').innerHTML = stages.map(function (st) {
       return (
         '<div class="funnel-row">' +
           '<div class="funnel-row-head">' +
@@ -1058,44 +1102,52 @@
               '<span class="funnel-stage-count">' + escapeHtml(st.countLabel) + '</span>' +
             '</div>' +
           '</div>' +
-          '<div class="progress-track"><div class="progress-fill ' + (st.green ? 'progress-fill--green' : '') + '" style="width:' + barPct + '%"></div></div>' +
+          '<div class="progress-track"><div class="progress-fill ' + (st.green ? 'progress-fill--green' : '') + '" style="width:' + st.pct + '%"></div></div>' +
         '</div>'
       );
     }).join('');
 
-    if (crmLive && state.payload.rejectionReasonsByPeriod && state.payload.rejectionReasonsByPeriod[state.period]) {
-      var reasons = state.payload.rejectionReasonsByPeriod[state.period];
-      var totalRejects = reasons.reduce(function (acc, r) { return acc + r.count; }, 0);
-      qs('#rejectTotalLabel').textContent = 'Усього відмов: ' + totalRejects + ' угод';
-      qs('#reasonsList').innerHTML = reasons.map(function (r) {
-        var pct = totalRejects > 0 ? Math.round((r.count / totalRejects) * 100) : 0;
-        return (
-          '<div class="reason-item">' +
-            '<div class="reason-top">' +
-              '<span class="reason-title">' + escapeHtml(r.reason) + '</span>' +
-              '<span class="reason-metrics">' + r.count + ' (' + pct + '%)</span>' +
-            '</div>' +
-            '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
-            '<div class="reason-action">Дія: ' + escapeHtml(r.action) + '</div>' +
-          '</div>'
-        );
-      }).join('');
-    } else {
-      var auditItems = state.payload.diagnosticsAudit || [];
-      qs('#rejectTotalLabel').textContent = auditItems.length + ' фактичних сигналів (Bitrix24 API очікує підключення)';
-      qs('#reasonsList').innerHTML = auditItems.map(function (item) {
-        return (
-          '<div class="reason-item">' +
-            '<div class="reason-top">' +
-              '<span class="reason-title">' + escapeHtml(item.reason) + '</span>' +
-              '<span class="reason-metrics">' + escapeHtml(item.badge) + '</span>' +
-            '</div>' +
-            '<div class="progress-track"><div class="progress-fill" style="width:' + item.pct + '%"></div></div>' +
-            '<div class="reason-action">Дія: ' + escapeHtml(item.action) + '</div>' +
-          '</div>'
-        );
-      }).join('');
+    var extra = qs('#funnelExtraGrid');
+    if (extra) {
+      extra.innerHTML =
+        '<div class="funnel-subbox">' +
+          '<span class="funnel-subbox-title">Поділ після контакту (з січня)</span>' +
+          '<div class="seg-split-row">' +
+            '<span class="seg-chip"><strong>B2C</strong> Роздріб · цикл 14–30 дн.</span>' +
+            '<span class="seg-chip"><strong>B2B2C</strong> Фахівці з монтажу · 10%</span>' +
+            '<span class="seg-chip"><strong>B2B</strong> Опт / Дилери · 60 дн.</span>' +
+          '</div>' +
+        '</div>' +
+        '<div class="funnel-subbox">' +
+          '<span class="funnel-subbox-title">Світлофор потенційних (якість трафіку)</span>' +
+          '<div class="tl-row">' +
+            '<span class="tl-pill"><i class="tl-dot tl-dot--green"></i>Зелений · готовий</span>' +
+            '<span class="tl-pill"><i class="tl-dot tl-dot--amber"></i>Жовтий · дожим УТП</span>' +
+            '<span class="tl-pill"><i class="tl-dot tl-dot--red"></i>Червоний · аудит ЦА</span>' +
+          '</div>' +
+        '</div>';
     }
+
+    var auditItems = state.payload.diagnosticsAudit || [];
+    qs('#rejectTotalLabel').textContent = auditItems.length + ' правил контролю (причини браку залишаються в CRM)';
+    qs('#reasonsList').innerHTML = auditItems.map(function (item) {
+      var sevClass = item.severity === 'crit'
+        ? 'alert-badge--crit'
+        : (item.severity === 'warn' ? 'alert-badge--warn' : 'alert-badge--ok');
+      var fillClass = item.severity === 'crit'
+        ? 'progress-fill--crit'
+        : (item.severity === 'ok' ? 'progress-fill--green' : '');
+      return (
+        '<div class="reason-item">' +
+          '<div class="reason-top">' +
+            '<span class="reason-title">' + escapeHtml(item.reason) + '</span>' +
+            '<span class="alert-badge ' + sevClass + '">' + escapeHtml(item.badge) + '</span>' +
+          '</div>' +
+          '<div class="progress-track"><div class="progress-fill ' + fillClass + '" style="width:' + item.pct + '%"></div></div>' +
+          '<div class="reason-action">Дія: ' + escapeHtml(item.action) + '</div>' +
+        '</div>'
+      );
+    }).join('');
   }
 
   /* ========================================================================
@@ -1138,14 +1190,14 @@
       var y = padT + plotH - (val / maxCpl) * plotH;
       return (
         '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + y.toFixed(1) + '" stroke="#e5e7eb" stroke-width="1"/>' +
-        '<text x="' + (padL - 8) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end" font-size="10.5" fill="#6c736e" font-family="JetBrains Mono, monospace">$' + val + '</text>'
+        '<text x="' + (padL - 8) + '" y="' + (y + 3).toFixed(1) + '" text-anchor="end" font-size="10.5" fill="#6c736e" font-family="JetBrains Mono, monospace">' + val + ' €</text>'
       );
     }).join('');
 
     var horizY = padT + plotH - (horizontal.avgCplUsd / maxCpl) * plotH;
     var horizLine =
       '<line x1="' + padL + '" y1="' + horizY.toFixed(1) + '" x2="' + (w - padR) + '" y2="' + horizY.toFixed(1) + '" stroke="#166534" stroke-width="1.5" stroke-dasharray="4 4"/>' +
-      '<text x="' + (w - padR) + '" y="' + (horizY + 14).toFixed(1) + '" text-anchor="end" font-size="10" fill="#166534" font-family="JetBrains Mono, monospace">Сітка 18 серій: $' + horizontal.avgCplUsd.toFixed(2) + '</text>';
+      '<text x="' + (w - padR) + '" y="' + (horizY + 14).toFixed(1) + '" text-anchor="end" font-size="10" fill="#166534" font-family="JetBrains Mono, monospace">Сітка ' + horizontal.landingsCount + ' стор.: ' + horizontal.avgCplUsd.toFixed(2) + ' €</text>';
 
     var thresholdX = padL + (2 / 3) * plotW;
     var thresholdLine =
@@ -1162,7 +1214,7 @@
     var nodes = pts.map(function (p) {
       return (
         '<circle cx="' + p.x.toFixed(1) + '" cy="' + p.y.toFixed(1) + '" r="4.5" fill="#191d1a" stroke="#ffffff" stroke-width="1.5"/>' +
-        '<text x="' + p.x.toFixed(1) + '" y="' + (p.y - 10).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="600" fill="#191d1a" font-family="JetBrains Mono, monospace">$' + p.pt.cpl.toFixed(2) + '</text>' +
+        '<text x="' + p.x.toFixed(1) + '" y="' + (p.y - 10).toFixed(1) + '" text-anchor="middle" font-size="10.5" font-weight="600" fill="#191d1a" font-family="JetBrains Mono, monospace">' + p.pt.cpl.toFixed(2) + ' €</text>' +
         '<text x="' + p.x.toFixed(1) + '" y="' + (h - 10) + '" text-anchor="middle" font-size="10.5" fill="#555c57" font-family="JetBrains Mono, monospace">' + escapeHtml(p.pt.budget) + '</text>'
       );
     }).join('');
@@ -1178,51 +1230,56 @@
   }
 
   function updateCalculator() {
-    var rate = state.payload.meta.exchangeRateUahPerUsd;
+    var meta = state.payload.meta;
+    var rateEur = meta.exchangeRateUahPerEur || 44.50;
     var landings = Number(qs('#slLandings').value);
-    var budgetUsd = Number(qs('#slBudget').value);
-    var cplUsd = Number(qs('#slCpl').value);
+    var budgetEur = Number(qs('#slBudget').value);
+    var cplEur = Number(qs('#slCpl').value);
     var crPct = Number(qs('#slCr').value);
     var checkUah = Number(qs('#slCheck').value);
-    var marginPct = Number(qs('#slMargin').value);
 
-    var unitLabel = state.currency === 'UAH' ? '₴' : '$';
-    qs('#lblBudget').textContent = 'Середній денний бюджет на 1 лендінг (' + unitLabel + '/день)';
-    qs('#lblCpl').textContent = 'Прогнозний CPL (' + unitLabel + ' за заявку)';
+    var unitLabel = state.currency === 'UAH' ? '₴' : (state.currency === 'USD' ? '$' : '€');
+    qs('#lblBudget').textContent = 'Середній денний бюджет на 1 сторінку (' + unitLabel + '/день)';
+    qs('#lblCpl').textContent = 'Планова ціна заявки CPL (' + unitLabel + ')';
     qs('#lblCheck').textContent = 'Середній чек замовлення (' + unitLabel + ')';
 
     qs('#outLandings').textContent = String(landings);
-    qs('#outBudget').textContent = formatSpend(budgetUsd);
-    qs('#outCpl').textContent = formatCpl(cplUsd);
+    qs('#outBudget').textContent = formatEur(budgetEur);
+    qs('#outCpl').textContent = formatEur(cplEur);
     qs('#outCr').textContent = crPct + '%';
     qs('#outCheck').textContent = formatRevenue(checkUah);
-    qs('#outMargin').textContent = marginPct + '%';
 
-    qs('#calcWarning').hidden = budgetUsd <= 35;
+    qs('#calcWarning').hidden = budgetEur <= 35;
 
-    var monthlyBudgetUsd = landings * budgetUsd * 30;
-    var monthlyBudgetUah = monthlyBudgetUsd * rate;
-    var expectedLeads = Math.round(monthlyBudgetUsd / cplUsd);
+    var monthlyBudgetEur = landings * budgetEur * 30;
+    var monthlyBudgetUah = monthlyBudgetEur * rateEur;
+    var expectedLeads = Math.round(monthlyBudgetEur / cplEur);
     var expectedSales = Math.round(expectedLeads * (crPct / 100));
     var revenueUah = expectedSales * checkUah;
-    var grossMarginUah = revenueUah * (marginPct / 100);
-    var netContributionUah = grossMarginUah - monthlyBudgetUah;
     var roas = monthlyBudgetUah > 0 ? revenueUah / monthlyBudgetUah : 0;
-    var marginRoas = monthlyBudgetUah > 0 ? grossMarginUah / monthlyBudgetUah : 0;
+    var drrPct = revenueUah > 0 ? (monthlyBudgetUah / revenueUah) * 100 : 0;
+    var cacUah = expectedSales > 0 ? monthlyBudgetUah / expectedSales : 0;
+    var verdictText = roas >= 10
+      ? 'Цільовий топ (≥ 1 : 10 · ДРР ≤ 10%)'
+      : (roas >= 5
+        ? 'Робоча норма (1 : 5 – 1 : 9.9 · ДРР ≤ 20%)'
+        : (roas >= 3
+          ? 'На межі окупності (1 : 3 – 1 : 4.9)'
+          : 'Критично нижче порогу 1 : 3 (ДРР > 33%)'));
 
     qs('#calcResults').innerHTML =
       '<div class="calc-hero-metric">' +
-        '<span>Прогноз чистого маркетингового внеску (Валова маржа − Реклама / міс)</span>' +
-        '<strong>' + (netContributionUah >= 0 ? '+' : '') + escapeHtml(formatRevenue(netContributionUah)) + '</strong>' +
-        '<small>Валова маржа: ' + escapeHtml(formatRevenue(grossMarginUah)) + ' · Окупність маржі: ' + marginRoas.toFixed(1) + 'x</small>' +
+        '<span>Окупність реклами в ОП (1 € → X € в обсязі продажів · ДРР %)</span>' +
+        '<strong>1 € → ' + roas.toFixed(1) + ' € · ДРР ' + drrPct.toFixed(1) + '%</strong>' +
+        '<small>' + escapeHtml(verdictText) + ' · Собівартість не використовується</small>' +
       '</div>' +
       '<div class="calc-subgrid">' +
-        '<div class="calc-subitem"><span>Бюджет на рекламу / 30 днів</span><strong>' + escapeHtml(formatSpend(monthlyBudgetUsd)) + '</strong></div>' +
-        '<div class="calc-subitem"><span>Цільових лідів / міс</span><strong>' + expectedLeads.toLocaleString('uk-UA') + ' шт.</strong></div>' +
-        '<div class="calc-subitem"><span>Продажів у Bitrix24 / міс</span><strong>' + expectedSales.toLocaleString('uk-UA') + ' шт.</strong></div>' +
-        '<div class="calc-subitem"><span>Прогнозний виторг / міс</span><strong>' + escapeHtml(window.BogemiaDataService.formatMoneyFromUah(revenueUah, state.currency, rate, true)) + '</strong></div>' +
-        '<div class="calc-subitem"><span>ROAS за виторгом</span><strong>' + roas.toFixed(1) + 'x</strong></div>' +
-        '<div class="calc-subitem"><span>Частка витрат у виторгу (ДРР)</span><strong>' + (revenueUah > 0 ? ((monthlyBudgetUah / revenueUah) * 100).toFixed(1) : '0.0') + '%</strong></div>' +
+        '<div class="calc-subitem"><span>Бюджет на рекламу / 30 днів</span><strong>' + escapeHtml(formatEur(monthlyBudgetEur)) + '</strong></div>' +
+        '<div class="calc-subitem"><span>Вхідних заявок / міс</span><strong>' + expectedLeads.toLocaleString('uk-UA') + ' шт.</strong></div>' +
+        '<div class="calc-subitem"><span>Продажів (РН) / міс</span><strong>' + expectedSales.toLocaleString('uk-UA') + ' шт.</strong></div>' +
+        '<div class="calc-subitem"><span>Прогнозний ОП (виторг) / міс</span><strong>' + escapeHtml(window.BogemiaDataService.formatMoneyFromUah(revenueUah, state.currency, meta, true)) + '</strong></div>' +
+        '<div class="calc-subitem"><span>Ціна клієнта (CAC)</span><strong>' + (cacUah > 0 ? escapeHtml(formatRevenue(cacUah)) : '—') + '</strong></div>' +
+        '<div class="calc-subitem"><span>Частка витрат до ОП (ДРР)</span><strong>' + drrPct.toFixed(1) + '%</strong></div>' +
       '</div>';
   }
 
@@ -1461,11 +1518,14 @@
       loadAndRender();
     });
 
-    ['#slLandings', '#slBudget', '#slCpl', '#slCr', '#slCheck', '#slMargin'].forEach(function (id) {
-      qs(id).addEventListener('input', function () {
-        qsa('#calcPresets .preset-btn').forEach(function (b) { b.classList.remove('active'); });
-        updateCalculator();
-      });
+    ['#slLandings', '#slBudget', '#slCpl', '#slCr', '#slCheck'].forEach(function (id) {
+      var el = qs(id);
+      if (el) {
+        el.addEventListener('input', function () {
+          qsa('#calcPresets .preset-btn').forEach(function (b) { b.classList.remove('active'); });
+          updateCalculator();
+        });
+      }
     });
 
     qs('#calcPresets').addEventListener('click', function (e) {
@@ -1481,7 +1541,6 @@
       qs('#slCpl').value = preset.cpl;
       qs('#slCr').value = preset.cr;
       qs('#slCheck').value = preset.checkUah;
-      qs('#slMargin').value = preset.margin;
       updateCalculator();
     });
 

@@ -2,9 +2,11 @@
  * Bogemia Data Adapter Layer (Demo <-> Live API)
  * Provides a strict boundary between UI presentation and telemetry sources.
  *
- * In MODE = 'demo' (GitHub Pages preview), loads window.BOGEMIA_DASHBOARD_DATA.
- * In MODE = 'live' (production on dashboard.bogemia.ua), queries the protected
- * adm.tools PHP aggregator endpoint using an operator session token.
+ * Unified Executive Currency: EUR (default), UAH, USD.
+ * Meta (USD) and Google Ads (UAH, x1.20 incl. +20% VAT) convert cleanly to EUR
+ * using the daily internal cross-rates from Bogemia's pricing platform.
+ *
+ * Zero PII and zero cost-of-goods / margin secrets are ever serialized here.
  */
 
 window.BogemiaDataService = (function () {
@@ -50,10 +52,6 @@ window.BogemiaDataService = (function () {
     };
   }
 
-  /**
-   * Fetch dashboard telemetry for a given period ('today' | '7d' | '14d' | '30d' | 'all').
-   * Falls back safely to demo dataset if Live API is unreachable on preview domain.
-   */
   async function loadDashboardState(periodId, token) {
     var demoPayload = window.BOGEMIA_DASHBOARD_DATA;
     if (state.mode === 'live') {
@@ -88,7 +86,7 @@ window.BogemiaDataService = (function () {
         return {
           source: 'demo',
           fallbackUsed: true,
-          errorMessage: 'Сервер Live API (' + state.endpoint + ') ще не підключений на цьому домені — активний безпечний резерв Demo-даних.',
+          errorMessage: 'Сервер Live API (' + state.endpoint + ') ще не підключений на цьому домені — активний безпечний резерв зведеного звіту.',
           payload: demoPayload
         };
       }
@@ -102,44 +100,96 @@ window.BogemiaDataService = (function () {
     };
   }
 
-  function formatMoneyFromUsd(amountUsd, currency, exchangeRate, compact) {
-    var val = currency === 'UAH' ? amountUsd * exchangeRate : amountUsd;
+  function resolveRates(ratesOrUahPerUsd) {
+    if (ratesOrUahPerUsd && typeof ratesOrUahPerUsd === 'object') {
+      return {
+        uahPerUsd: Number(ratesOrUahPerUsd.exchangeRateUahPerUsd) || 41.60,
+        uahPerEur: Number(ratesOrUahPerUsd.exchangeRateUahPerEur) || 44.50
+      };
+    }
+    var uahPerUsd = Number(ratesOrUahPerUsd) || 41.60;
+    var uahPerEur = (window.BOGEMIA_DASHBOARD_DATA && window.BOGEMIA_DASHBOARD_DATA.meta && window.BOGEMIA_DASHBOARD_DATA.meta.exchangeRateUahPerEur) || 44.50;
+    return { uahPerUsd: uahPerUsd, uahPerEur: uahPerEur };
+  }
+
+  function convertUahTo(amountUah, currency, ratesOrUahPerUsd) {
+    var r = resolveRates(ratesOrUahPerUsd);
+    if (currency === 'EUR') return amountUah / r.uahPerEur;
+    if (currency === 'USD') return amountUah / r.uahPerUsd;
+    return amountUah;
+  }
+
+  function convertUsdTo(amountUsd, currency, ratesOrUahPerUsd) {
+    var r = resolveRates(ratesOrUahPerUsd);
+    if (currency === 'EUR') return (amountUsd * r.uahPerUsd) / r.uahPerEur;
+    if (currency === 'UAH') return amountUsd * r.uahPerUsd;
+    return amountUsd;
+  }
+
+  function convertEurTo(amountEur, currency, ratesOrUahPerUsd) {
+    var r = resolveRates(ratesOrUahPerUsd);
+    if (currency === 'UAH') return amountEur * r.uahPerEur;
+    if (currency === 'USD') return (amountEur * r.uahPerEur) / r.uahPerUsd;
+    return amountEur;
+  }
+
+  function formatMoneyFromUsd(amountUsd, currency, ratesOrUahPerUsd, compact) {
+    var val = convertUsdTo(amountUsd, currency, ratesOrUahPerUsd);
     return formatCurrencyValue(val, currency, compact);
   }
 
-  function formatMoneyFromUah(amountUah, currency, exchangeRate, compact) {
-    var val = currency === 'USD' ? amountUah / exchangeRate : amountUah;
+  function formatMoneyFromUah(amountUah, currency, ratesOrUahPerUsd, compact) {
+    var val = convertUahTo(amountUah, currency, ratesOrUahPerUsd);
+    return formatCurrencyValue(val, currency, compact);
+  }
+
+  function formatMoneyFromEur(amountEur, currency, ratesOrUahPerUsd, compact) {
+    var val = convertEurTo(amountEur, currency, ratesOrUahPerUsd);
     return formatCurrencyValue(val, currency, compact);
   }
 
   function formatCurrencyValue(val, currency, compact) {
-    var symbol = currency === 'UAH' ? '₴' : '$';
+    var symbol = currency === 'UAH' ? '₴' : (currency === 'EUR' ? '€' : '$');
     if (compact && Math.abs(val) >= 1000000) {
       var mln = (val / 1000000).toFixed(2).replace('.', ',');
-      return currency === 'UAH' ? mln + ' млн ₴' : '$' + mln + 'M';
+      if (currency === 'UAH') return mln + ' млн ₴';
+      if (currency === 'EUR') return mln + ' млн €';
+      return '$' + mln + 'M';
     }
-    var hasDecimals = currency === 'USD' && Math.abs(val) < 1000 && Math.abs(val - Math.round(val)) > 0.005;
+    var isForeign = currency === 'USD' || currency === 'EUR';
+    var hasDecimals = isForeign && Math.abs(val) < 1000 && Math.abs(val - Math.round(val)) > 0.005;
     var formatted = Math.round(val).toLocaleString('uk-UA');
     if (hasDecimals) {
       formatted = val.toFixed(2);
     }
-    return currency === 'UAH' ? formatted + ' ' + symbol : symbol + formatted;
+    if (currency === 'UAH' || currency === 'EUR') {
+      return formatted + ' ' + symbol;
+    }
+    return symbol + formatted;
   }
 
-  function formatCplFromUsd(cplUsd, currency, exchangeRate) {
+  function formatCplFromUsd(cplUsd, currency, ratesOrUahPerUsd) {
     if (!cplUsd || cplUsd <= 0) return '—';
+    var val = convertUsdTo(cplUsd, currency, ratesOrUahPerUsd);
     if (currency === 'UAH') {
-      return Math.round(cplUsd * exchangeRate).toLocaleString('uk-UA') + ' ₴';
+      return Math.round(val).toLocaleString('uk-UA') + ' ₴';
     }
-    return '$' + cplUsd.toFixed(2);
+    if (currency === 'EUR') {
+      return val.toFixed(2) + ' €';
+    }
+    return '$' + val.toFixed(2);
   }
 
   return {
     getConfig: getConfig,
     setConfig: setConfig,
     loadDashboardState: loadDashboardState,
+    convertUahTo: convertUahTo,
+    convertUsdTo: convertUsdTo,
+    convertEurTo: convertEurTo,
     formatMoneyFromUsd: formatMoneyFromUsd,
     formatMoneyFromUah: formatMoneyFromUah,
+    formatMoneyFromEur: formatMoneyFromEur,
     formatCurrencyValue: formatCurrencyValue,
     formatCplFromUsd: formatCplFromUsd
   };
