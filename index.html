@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/dashboard.css?v=2026_12_18_2">
+  <link rel="stylesheet" href="./assets/css/dashboard.css?v=2026_12_18_3">
 </head>
 <body class="is-locked">
 
@@ -86,6 +86,11 @@
         </div>
 
         <div class="topbar-actions">
+          <button type="button" id="voiceToggleBtn" class="btn-voice" title="Голосове керування без токенів (uk-UA / ru-RU · будь-які голоси)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            <span id="voiceBtnLabel">Голос · 0 ₴</span>
+          </button>
+
           <button type="button" id="openArchBtn" class="mode-badge">
             <span class="mode-dot" aria-hidden="true"></span>
             <span id="modeBadgeText">Актуальний звіт · 18.12.2026 (EUR · 7 GA4 · Google 692/715)</span>
@@ -116,6 +121,10 @@
             <button type="button" class="seg-btn" data-period="30d" role="tab" aria-selected="false">04–10.12</button>
             <button type="button" class="seg-btn" data-period="all" role="tab" aria-selected="false">04–17.12</button>
           </div>
+          <button type="button" id="customDateBtn" class="btn-date-range" aria-expanded="false" aria-controls="customDateBar" title="Довільний період дат (від — до)">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span>Дати</span>
+          </button>
           <span class="period-caption" id="periodCaption">04.12 – 16.12.2026 · Meta + Google 692/715</span>
         </div>
 
@@ -123,9 +132,9 @@
           <nav class="quick-anchors" aria-label="Швидка навігація">
             <a href="#sec-matrix" class="anchor-link">Сторінки</a>
             <a href="#sec-google-ads" class="anchor-link">Google Ads</a>
-            <a href="#sec-funnel" class="anchor-link">Воронка і Алерти</a>
-            <a href="#sec-digest" class="anchor-link">Рішення</a>
-            <a href="#sec-lab" class="anchor-link">Модель</a>
+            <a href="#sec-funnel" class="anchor-link">Воронка</a>
+            <a href="#sec-autopilot" class="anchor-link">Автопілот</a>
+            <a href="#sec-digest" class="anchor-link">Доступи</a>
           </nav>
 
           <div class="currency-box">
@@ -136,6 +145,64 @@
             </div>
             <span class="rate-chip" id="rateChip" title="Внутрішній крос-курс компанії для звірки з 1С">1 € = 44.50 ₴</span>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Custom Date Range Drawer Strip (expandable) -->
+    <div id="customDateBar" class="utility-strip" hidden>
+      <div class="container utility-strip-inner">
+        <div class="date-range-inputs">
+          <label for="dateFromInput">Від:</label>
+          <input type="date" id="dateFromInput" class="date-input" value="2026-12-04" min="2026-12-01" max="2026-12-31">
+          <label for="dateToInput">До:</label>
+          <input type="date" id="dateToInput" class="date-input" value="2026-12-17" min="2026-12-01" max="2026-12-31">
+          <button type="button" id="applyCustomDateBtn" class="btn-mini-dark">Застосувати</button>
+        </div>
+        <span class="utility-note" id="customDateNote"><strong>Реалізація довільного періоду в реальному часі:</strong> інтерфейс готовий · очікуємо переїзд на <code>adm.tools</code> + API-доступи Meta / Google / Bitrix24 (зараз відображається найближчий підтверджений зріз).</span>
+      </div>
+    </div>
+
+    <!-- Zero-Token Multi-User Voice Command Bar (expandable) -->
+    <div id="voiceBar" class="voice-bar" hidden>
+      <div class="container voice-bar-inner">
+        <div class="voice-bar-top">
+          <div class="voice-status-wrap">
+            <button type="button" id="voiceListenBtn" class="btn-mic-start">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+              <span id="voiceListenText">Натисніть і говоріть</span>
+            </button>
+            <select id="voiceLangSelect" class="voice-lang-select" aria-label="Мова розпізнавання">
+              <option value="uk-UA" selected>УКР (uk-UA)</option>
+              <option value="ru-RU">РУС (ru-RU)</option>
+            </select>
+            <span class="voice-zero-pill">0 токенів · 0 € · 2–5+ голосів (Web Speech API)</span>
+          </div>
+          <form id="voiceTextForm" class="voice-text-form" autocomplete="off">
+            <input type="text" id="voiceTextInput" class="voice-text-input" placeholder="Або введіть команду текстом: «Вимкни OKCE», «Валюта гривня», «Розгорни канали»..." aria-label="Текстова команда">
+            <button type="submit" class="btn-mini-dark">Виконати</button>
+            <button type="button" id="voiceCloseBtn" class="btn-mini-ghost" aria-label="Закрити панель голосу">Закрити</button>
+          </form>
+        </div>
+
+        <div class="voice-feedback-row">
+          <div id="voiceTranscript" class="voice-transcript" aria-live="polite">Готовий до команд українською або російською. Спробуйте натиснути мікрофон або швидку команду нижче.</div>
+          <div id="voiceConfirmBox" class="voice-confirm-box" hidden>
+            <span id="voiceConfirmText"></span>
+            <button type="button" id="voiceConfirmYes" class="btn-mini-ok">Так (Підтвердити)</button>
+            <button type="button" id="voiceConfirmNo" class="btn-mini-ghost">Ні (Скасувати)</button>
+          </div>
+        </div>
+
+        <div class="voice-chips" id="voiceQuickChips" aria-label="Приклади голосових команд">
+          <button type="button" class="voice-chip" data-cmd="Розгорни канали">«Розгорни канали»</button>
+          <button type="button" class="voice-chip" data-cmd="Покажи OKCE">«Покажи OKCE»</button>
+          <button type="button" class="voice-chip" data-cmd="Вимкни OKCE в Meta">«Вимкни OKCE в Meta»</button>
+          <button type="button" class="voice-chip" data-cmd="Додай 10 євро на Ferroli">«Додай 10 € на Ferroli»</button>
+          <button type="button" class="voice-chip" data-cmd="Валюта гривня">«Валюта гривня»</button>
+          <button type="button" class="voice-chip" data-cmd="Валюта євро">«Валюта євро»</button>
+          <button type="button" class="voice-chip" data-cmd="Тільки B2B2C">«Тільки B2B2C»</button>
+          <button type="button" class="voice-chip" data-cmd="Скинь фільтри">«Скинь фільтри»</button>
         </div>
       </div>
     </div>
@@ -203,7 +270,7 @@
               <button type="button" class="pill-btn" data-segment="b2b">B2B (Опт / Дилери) <span class="pill-count" data-count-for="b2b">2</span></button>
             </div>
 
-            <div class="filter-controls">
+            <div class="filter-controls filter-controls--five">
               <div class="search-field">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
                 <input type="search" id="matrixSearch" placeholder="Пошук за моделлю або доменом..." aria-label="Пошук сторінок">
@@ -218,6 +285,13 @@
                 <option value="TikTok">TikTok</option>
               </select>
 
+              <select id="stepFilter" class="select-control" aria-label="Фільтр за кроком реклами">
+                <option value="all">Усі 3 кроки</option>
+                <option value="step1">Крок 1 · Попит</option>
+                <option value="step2">Крок 2 · Ремаркетинг</option>
+                <option value="step3">Крок 3 · УТП / Акція</option>
+              </select>
+
               <select id="statusFilter" class="select-control" aria-label="Фільтр за статусом">
                 <option value="all">Усі статуси</option>
                 <option value="active">Активна реклама</option>
@@ -226,6 +300,11 @@
                 <option value="ready">Превʼю готове</option>
                 <option value="backlog">У плані (черга)</option>
               </select>
+
+              <button type="button" id="toggleInlineChannelsBtn" class="btn-inline-expand" aria-pressed="false" title="Показати розбивку Instagram / Facebook / Google прямо під сторінками">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                <span>Розгорнути канали</span>
+              </button>
 
               <select id="sortSelect" class="select-control sort-mobile-select" aria-label="Сортування">
                 <option value="default">Сортування: Пріоритет</option>
@@ -361,12 +440,42 @@
           </div>
         </section>
 
-        <!-- ==================== MODULE 5: EXECUTIVE DECISIONS & INFRASTRUCTURE ==================== -->
+        <!-- ==================== MODULE 5: COORDINATOR AUTOPILOT & RBAC (2 LEVELS + VOICE) ==================== -->
+        <section id="sec-autopilot" class="section-block card-panel" aria-labelledby="autopilotHeading">
+          <div class="panel-head">
+            <div>
+              <div class="kicker-row">
+                <span class="kicker">Модуль 5 · Панель керування (Автопілот координатора)</span>
+                <span class="capacity-pill">Голосом (0 токенів) + Кнопками · 2 рівні прав</span>
+                <span class="await-pill">Автовиконання API: очікуємо доступи на adm.tools та Bitrix24</span>
+              </div>
+              <h2 id="autopilotHeading" class="panel-title">Черга дій за алертами (пауза, бюджет, передача протермінованих лідів)</h2>
+            </div>
+            <div class="role-switch-box">
+              <span class="role-switch-label">Роль оператора:</span>
+              <div class="segmented segmented--compact" role="group" aria-label="Рівень доступу" id="roleToggle">
+                <button type="button" class="seg-btn active" data-role="owner">Власник / Запуск</button>
+                <button type="button" class="seg-btn" data-role="coordinator">Координатор</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="autopilot-grid" id="autopilotQueueGrid">
+            <!-- Populated dynamically by dashboard.js -->
+          </div>
+
+          <div class="autopilot-log-bar" id="autopilotLogBar">
+            <span id="autopilotLogText">Протокол дій: оберіть дію кнопкою або натисніть «Голос · 0 ₴» зверху (напр., «Вимкни OKCE в Meta»). Реальне списання/зміна в Meta, Google та Bitrix24 увімкнеться одразу після надання API-доступів на <code>adm.tools</code>.</span>
+            <button type="button" id="resetAutopilotBtn" class="btn-inline-link" hidden>Скинути симуляцію</button>
+          </div>
+        </section>
+
+        <!-- ==================== MODULE 6: EXECUTIVE DECISIONS & CLIENT ACCESS CHECKLIST ==================== -->
         <section id="sec-digest" class="section-block two-col-grid two-col-grid--equal" aria-labelledby="digestHeading">
           <div class="card-panel">
             <div class="panel-head panel-head--compact">
               <div>
-                <span class="kicker">Модуль 5 · Управлінське зведення</span>
+                <span class="kicker">Модуль 6 · Управлінське зведення</span>
                 <h2 id="digestHeading" class="panel-title">Точки росту та термінові рішення</h2>
               </div>
               <span class="panel-meta">Оновлено 18.12.2026</span>
@@ -386,25 +495,29 @@
           <div class="card-panel">
             <div class="panel-head panel-head--compact">
               <div>
-                <span class="kicker">Інфраструктура та підготовка запусків</span>
-                <h2 class="panel-title">Сайти, аналітика GA4 (7 ресурсів) та CRM</h2>
+                <span class="kicker">Прозорий статус інтеграцій · Очікуємо від команди ТМ «Богемія»</span>
+                <h2 class="panel-title">Що вже працює та які доступи потрібні для 100% Live</h2>
               </div>
-              <span class="seo-pill">7 з 7 GA4 звʼязано з 692</span>
+              <span class="seo-pill">7 з 7 GA4 підключено</span>
             </div>
-            <p class="panel-subdesc">Готовність активних сторінок, 4 нових HTTPS-піддоменів (<code>ferroli-rrt</code>, <code>atmos-dc</code>, <code>drazice-ntr</code>, <code>drazice-combi</code>), нової воронки Bitrix24 та повернення конверсій (CAPI).</p>
+            <p class="panel-subdesc">Чіткий перелік пунктів, реалізація яких у реальному часі очікує лише на доступи або фінальне узгодження з боку вашої команди.</p>
 
-            <div class="sync-list" id="bogemiaSyncList">
+            <div class="access-checklist" id="accessChecklist">
+              <!-- Populated dynamically -->
+            </div>
+
+            <div class="sync-list" id="bogemiaSyncList" style="margin-top:14px;">
               <!-- Populated dynamically -->
             </div>
           </div>
         </section>
 
-        <!-- ==================== MODULE 6: THEORETICAL SCALING MODEL (COLLAPSED BY DEFAULT) ==================== -->
+        <!-- ==================== MODULE 7: THEORETICAL SCALING MODEL (COLLAPSED BY DEFAULT) ==================== -->
         <section id="sec-lab" class="section-block card-panel" aria-labelledby="labHeading">
           <div class="model-collapse-head">
             <div>
               <div class="kicker-row">
-                <span class="kicker">Модуль 6 · Модель планування окупності (ДРР та 1 € → ОП)</span>
+                <span class="kicker">Модуль 7 · Модель планування окупності (ДРР та 1 € → ОП)</span>
                 <span class="model-disclaimer-pill">Симулятор планування · Без собівартості</span>
               </div>
               <h2 id="labHeading" class="panel-title">Планування бюджетів: вертикальний розгін vs сітка сторінок</h2>
@@ -631,8 +744,8 @@
     </div>
   </div>
 
-  <script src="./assets/js/dashboard-data.js?v=2026_12_18_2"></script>
-  <script src="./assets/js/data-service.js?v=2026_12_18_2"></script>
-  <script src="./assets/js/dashboard.js?v=2026_12_18_2"></script>
+  <script src="./assets/js/dashboard-data.js?v=2026_12_18_3"></script>
+  <script src="./assets/js/data-service.js?v=2026_12_18_3"></script>
+  <script src="./assets/js/dashboard.js?v=2026_12_18_3"></script>
 </body>
 </html>

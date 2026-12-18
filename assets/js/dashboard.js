@@ -18,7 +18,12 @@
     gadsGroup: 'all',
     search: '',
     channel: 'all',
+    stepFilter: 'all',
     status: 'all',
+    inlineChannelsExpanded: false,
+    operatorRole: 'owner',
+    executedActions: {},
+    pendingVoiceAction: null,
     sortKey: 'default',
     sortDir: 'desc',
     activeLandingId: null,
@@ -651,6 +656,10 @@
     var list = state.payload.landings.filter(function (l) {
       if (!matchesSegment(l, state.segment)) return false;
       if (state.channel !== 'all' && l.channels.indexOf(state.channel) === -1) return false;
+      if (state.stepFilter !== 'all') {
+        var keys = l.marketingStepKeys || [];
+        if (keys.indexOf(state.stepFilter) === -1) return false;
+      }
       if (state.status !== 'all' && l.status !== state.status) return false;
       if (state.search) {
         var q = state.search.toLowerCase();
@@ -749,6 +758,49 @@
         revCellHtml = '<span class="cell-sub">—</span>';
       }
 
+      var expandBtn = qs('#toggleInlineChannelsBtn');
+      if (expandBtn) {
+        expandBtn.setAttribute('aria-pressed', state.inlineChannelsExpanded ? 'true' : 'false');
+        var sp = expandBtn.querySelector('span');
+        if (sp) sp.textContent = state.inlineChannelsExpanded ? 'Згорнути канали' : 'Розгорнути канали';
+      }
+
+      var subRowsHtml = '';
+      if (state.inlineChannelsExpanded && (hasActivity || (l.gadsPeriodTotals && l.gadsPeriodTotals[state.period]))) {
+        var vatMult = getVatMultiplier();
+        var vatShort = state.includeVat ? 'з ПДВ' : 'без ПДВ';
+        var gp = (l.gadsPeriodTotals && l.gadsPeriodTotals[state.period]) || { costUahNet: 0, clicks: 0, ctrPct: 0, conv: 0 };
+        var gCost = gp.costUahNet * vatMult;
+        var gCpa = gp.conv > 0 ? formatRevenue(gCost / gp.conv) : '—';
+        subRowsHtml +=
+          '<tr class="channel-subrow">' +
+            '<td><div class="subrow-indent"><strong>Instagram + Facebook (Meta)</strong><span class="cell-sub">Роздільний спліт IG/FB стартує з 4 нових сайтів</span></div></td>' +
+            '<td><span class="cell-sub">' + escapeHtml(l.marketingStep || 'Крок 1') + '</span></td>' +
+            '<td><span class="channel-chip">IG</span> <span class="channel-chip">FB</span></td>' +
+            '<td class="num"><span class="cell-sub">' + escapeHtml(formatSpend(l.dailyBudgetUsd)) + '</span></td>' +
+            '<td class="num"><strong>' + escapeHtml(formatSpend(m.spendUsd)) + '</strong></td>' +
+            '<td class="num"><span>' + m.clicks.toLocaleString('uk-UA') + '</span><span class="cell-sub">CTR ' + m.ctr.toFixed(2) + '%</span></td>' +
+            '<td class="num"><span>' + m.leads + ' Meta</span></td>' +
+            '<td class="num"><span>' + (m.cplUsd > 0 ? escapeHtml(formatCpl(m.cplUsd)) : '—') + '</span></td>' +
+            '<td class="num"><span class="cell-sub">Піксель: ' + m.pixelLeads + '</span></td>' +
+            '<td class="num"><span class="cell-sub">LPV: ' + m.lpv + '</span></td>' +
+            '<td><span class="cell-sub">Живі дані Meta</span></td>' +
+          '</tr>' +
+          '<tr class="channel-subrow">' +
+            '<td><div class="subrow-indent"><strong>Google Пошук (692-468-7094)</strong><span class="cell-sub">Графік 07:00–22:00 · ' + vatShort + '</span></div></td>' +
+            '<td><span class="cell-sub">Пошук · ' + escapeHtml(state.payload.periods[state.period].label) + '</span></td>' +
+            '<td><span class="channel-chip">Google</span></td>' +
+            '<td class="num"><span class="cell-sub">692 (акт.)</span></td>' +
+            '<td class="num"><strong>' + (gp.costUahNet > 0 ? escapeHtml(formatRevenue(gCost)) : '0') + '</strong></td>' +
+            '<td class="num"><span>' + (gp.clicks > 0 ? gp.clicks.toLocaleString('uk-UA') : '0') + '</span><span class="cell-sub">' + (gp.clicks > 0 ? ('CTR ' + gp.ctrPct.toFixed(1) + '%') : '—') + '</span></td>' +
+            '<td class="num"><span>' + gp.conv + ' конв.</span></td>' +
+            '<td class="num"><span>' + gCpa + '</span></td>' +
+            '<td class="num"><span class="cell-sub">GA4 цілі OK</span></td>' +
+            '<td class="num"><span class="cell-sub">×1.20 для 1С</span></td>' +
+            '<td><span class="cell-sub">Живі дані 692</span></td>' +
+          '</tr>';
+      }
+
       return (
         '<tr data-landing-id="' + escapeHtml(l.id) + '" tabindex="0">' +
           '<td>' +
@@ -777,7 +829,7 @@
           '<td class="num col-funnel-sub">' + crmCellHtml + '</td>' +
           '<td class="num">' + revCellHtml + '</td>' +
           '<td><span class="ai-action-chip ' + aiToneClass + '">' + escapeHtml(l.aiAction) + '</span></td>' +
-        '</tr>'
+        '</tr>' + subRowsHtml
       );
     }).join('');
 
@@ -791,6 +843,16 @@
       var mobRev = m.revenueUah > 0
         ? formatRevenue(m.revenueUah)
         : (m.loggedOrderUah > 0 ? formatRevenue(m.loggedOrderUah) : (m.revPrimary || '—'));
+      var mobSubHtml = '';
+      if (state.inlineChannelsExpanded && (hasActivity || (l.gadsPeriodTotals && l.gadsPeriodTotals[state.period]))) {
+        var gpMob = (l.gadsPeriodTotals && l.gadsPeriodTotals[state.period]) || { costUahNet: 0, clicks: 0, ctrPct: 0, conv: 0 };
+        var gCostMob = gpMob.costUahNet * getVatMultiplier();
+        mobSubHtml =
+          '<div class="mob-channel-sublist">' +
+            '<div class="mob-ch-row"><span><strong>IG + FB (Meta)</strong></span><span class="mono">' + escapeHtml(formatSpend(m.spendUsd)) + ' · ' + m.clicks + ' кл. · ' + m.leads + ' лід.</span></div>' +
+            '<div class="mob-ch-row"><span><strong>Google 692</strong></span><span class="mono">' + (gpMob.costUahNet > 0 ? escapeHtml(formatRevenue(gCostMob)) : '0') + ' · ' + gpMob.clicks + ' кл. · ' + gpMob.conv + ' конв.</span></div>' +
+          '</div>';
+      }
       return (
         '<article class="mobile-landing-card" data-landing-id="' + escapeHtml(l.id) + '">' +
           '<div class="mlc-top">' +
@@ -809,6 +871,7 @@
             '<div class="mlc-stat"><span>Статус CRM / Логи</span><strong>' + escapeHtml(mobCrm) + '</strong></div>' +
             '<div class="mlc-stat"><span>Орієнтир / Замовл.</span><strong>' + escapeHtml(mobRev) + '</strong></div>' +
           '</div>' +
+          mobSubHtml +
           '<div class="mlc-bottom">' +
             '<span class="ai-action-chip ' + aiToneClass + '">' + escapeHtml(l.aiAction) + '</span>' +
             '<span class="mlc-open">Деталі &rarr;</span>' +
@@ -1038,55 +1101,55 @@
 
     var totalTouches = totals.leads + totals.phoneClicks;
     var spendForStage = combinedSpendUah || (totals.spendUsd * (state.payload.meta.exchangeRateUahPerUsd || 41.60));
-    var stageCostLead = totalTouches > 0 ? formatRevenue(spendForStage / totalTouches) : '—';
+    var baseUnitUah = totalTouches > 0 ? (spendForStage / totalTouches) : 0;
+    var costLead = baseUnitUah > 0 ? formatRevenue(baseUnitUah) : '—';
+    var costContact = baseUnitUah > 0 ? formatRevenue(baseUnitUah / 0.80) : '—';
+    var costCa = baseUnitUah > 0 ? formatRevenue(baseUnitUah / (0.80 * 0.80)) : '—';
+    var costPotential = baseUnitUah > 0 ? formatRevenue(baseUnitUah / (0.80 * 0.80 * 0.50)) : '—';
+    var costDeposit = baseUnitUah > 0 ? formatRevenue(baseUnitUah / (0.80 * 0.80 * 0.50 * 0.45)) : '—';
+    var costCac = baseUnitUah > 0 ? formatRevenue(baseUnitUah / (0.80 * 0.80 * 0.50 * 0.33)) : '—';
     var pilotSales = totals.sales || 0;
 
     var stages = [
       {
         name: '1. Заявка (форми + дзвінки + месенджери)',
-        count: totalTouches,
-        countLabel: totalTouches > 0 ? (totalTouches + ' зверн.') : '0',
-        note: 'Meta: ' + totals.leads + ' · Дзв. GA4+692: ' + totals.phoneClicks + ' · Ціна: ' + stageCostLead,
+        countLabel: (totalTouches > 0 ? (totalTouches + ' зверн.') : '0') + ' · ' + costLead,
+        note: 'Meta: ' + totals.leads + ' · Дзв. GA4+692: ' + totals.phoneClicks + ' · Факт ціна заявки',
         pct: 100,
         green: false
       },
       {
         name: '2. Сконтактував (живий діалог · норма ≥ 75–80%)',
-        count: crmLive ? Math.round(totalTouches * 0.8) : (pilotSales > 0 ? 4 : 0),
-        countLabel: crmLive ? Math.round(totalTouches * 0.8) + ' шт.' : (pilotSales > 0 ? '4 / 4 (пілот)' : 'Очікує CRM'),
-        note: 'Поріг алерту: < 75% (до 20–25% дублі/недодзвін у CRM)',
+        countLabel: (pilotSales > 0 ? '4 / 4 (пілот)' : 'Очікує Bitrix24') + ' · ~' + costContact,
+        note: 'Орієнтир ціни контакту (при 80%) · Реалізація: очікуємо доступ Bitrix24',
         pct: pilotSales > 0 ? 84 : 78,
         green: false
       },
       {
-        name: '3. ЦА (Кваліфікований · поділ B2C / B2B2C / B2B)',
-        count: crmLive ? Math.round(totalTouches * 0.65) : (pilotSales > 0 ? 4 : 0),
-        countLabel: crmLive ? Math.round(totalTouches * 0.65) + ' шт.' : (pilotSales > 0 ? '100% ЦА (пілот)' : 'Очікує CRM'),
-        note: 'Норма ≥ 80% · Критичний поріг: ≤ 60%',
+        name: '3. ЦА (Кваліфікований · B2C / B2B2C / B2B)',
+        countLabel: (pilotSales > 0 ? '100% ЦА (пілот)' : 'Очікує Bitrix24') + ' · ~' + costCa,
+        note: 'Норма ≥ 80% (критика ≤ 60%) · Орієнтир ціни ЦА · Очікуємо доступ Bitrix24',
         pct: pilotSales > 0 ? 72 : 64,
         green: false
       },
       {
-        name: '4. Потенційний (після підбору + світлофор якості)',
-        count: crmLive ? Math.round(totalTouches * 0.4) : (pilotSales > 0 ? 3 : 0),
-        countLabel: crmLive ? Math.round(totalTouches * 0.4) + ' шт.' : (pilotSales > 0 ? 'Очікує світлофор' : 'Очікує CRM'),
-        note: 'Норма ≥ 50% від ЦА · Колір: Зелений / Жовтий / Червоний',
+        name: '4. Потенційний (підбір + світлофор якості)',
+        countLabel: 'Очікує Bitrix24 · ~' + costPotential,
+        note: 'Норма ≥ 50% від ЦА · Орієнтир ціни потенційного · Очікуємо доступ Bitrix24',
         pct: pilotSales > 0 ? 56 : 48,
         green: false
       },
       {
         name: '5. Аванс / Гарантійний платіж (факт надходження)',
-        count: totals.loggedOrderUah > 0 ? 1 : pilotSales,
-        countLabel: totals.loggedOrderUah > 0 ? '1 замовл. (лог)' : (pilotSales > 0 ? pilotSales + '+ (пілот)' : 'Очікує CRM'),
-        note: 'Випереджальний KPI (до 1–4 тижнів до фінальної відгрузки)',
+        countLabel: (totals.loggedOrderUah > 0 ? '1 замовл. (лог)' : 'Очікує Bitrix24') + ' · ~' + costDeposit,
+        note: 'Випереджальний KPI · Очікуємо доступ Bitrix24 та єдиний термін',
         pct: pilotSales > 0 ? 40 : 32,
         green: false
       },
       {
         name: '6. Купив (проведена розхідна накладна — РН)',
-        count: pilotSales,
-        countLabel: pilotSales > 0 ? (pilotSales + '+ РН (50%)') : 'Очікує CRM',
-        note: 'Норма від Потенційного: 33% (1 з 3) · Критика ≤ 20% · Повернення в CAPI',
+        countLabel: (pilotSales > 0 ? (pilotSales + '+ РН') : 'Очікує Bitrix24') + ' · CAC ~' + costCac,
+        note: 'Норма 33% (критика ≤ 20%) · Ціна клієнта CAC + повернення в CAPI (очікуємо доступ)',
         pct: pilotSales > 0 ? 28 : 18,
         green: true
       }
@@ -1284,7 +1347,72 @@
   }
 
   /* ========================================================================
-     8. MODULE 6: EXECUTIVE AI DIGEST & BOGEMIA.UA SYNC
+     8. MODULE 5: COORDINATOR AUTOPILOT (2-LEVEL RBAC + ZERO-TOKEN VOICE)
+     ======================================================================== */
+  function renderAutopilot() {
+    var grid = qs('#autopilotQueueGrid');
+    var list = (state.payload && state.payload.autopilotQueue) || [];
+    if (!grid || !list.length) return;
+
+    var isCoordinator = state.operatorRole === 'coordinator';
+    var doneCount = Object.keys(state.executedActions).length;
+    var resetBtn = qs('#resetAutopilotBtn');
+    if (resetBtn) resetBtn.hidden = doneCount === 0;
+
+    grid.innerHTML = list.map(function (item) {
+      var isDone = Boolean(state.executedActions[item.id]);
+      var lockedByRole = isCoordinator && item.requiresOwner;
+      var cardCls = isDone
+        ? 'autopilot-card--done'
+        : (item.severity === 'crit' ? 'autopilot-card--crit' : '');
+      var badgeCls = isDone
+        ? 'alert-badge--ok'
+        : (item.severity === 'crit' ? 'alert-badge--crit' : (item.severity === 'warn' ? 'alert-badge--warn' : 'alert-badge--ok'));
+      var badgeTxt = isDone
+        ? 'Підтверджено'
+        : (lockedByRole ? 'Лише Власник' : (item.severity === 'crit' ? 'КРИТИЧНО' : item.voiceCmd));
+      var btnTxt = isDone
+        ? item.doneLabel
+        : (lockedByRole ? 'Заблоковано для Координатора' : item.btnLabel);
+
+      return (
+        '<article class="autopilot-card ' + cardCls + '">' +
+          '<div>' +
+            '<div class="autopilot-card-head">' +
+              '<h3>' + escapeHtml(item.title) + '</h3>' +
+              '<span class="alert-badge ' + badgeCls + '">' + escapeHtml(badgeTxt) + '</span>' +
+            '</div>' +
+            '<p>' + escapeHtml(item.detail) + '</p>' +
+          '</div>' +
+          '<div class="autopilot-card-foot">' +
+            '<span class="autopilot-dep">' + escapeHtml(item.dependency) + '</span>' +
+            '<button type="button" class="btn-auto-exec ' + (isDone ? 'btn-auto-exec--done' : '') + '" data-autopilot-id="' + escapeHtml(item.id) + '"' + (lockedByRole || isDone ? ' disabled' : '') + '>' + escapeHtml(btnTxt) + '</button>' +
+          '</div>' +
+        '</article>'
+      );
+    }).join('');
+  }
+
+  function confirmAutopilotAction(actionId, viaVoice) {
+    var list = (state.payload && state.payload.autopilotQueue) || [];
+    var item = list.find(function (a) { return a.id === actionId; });
+    if (!item) return false;
+    if (state.operatorRole === 'coordinator' && item.requiresOwner) {
+      var logEl = qs('#autopilotLogText');
+      if (logEl) logEl.textContent = 'Відмова прав доступу: «' + item.title + '» доступно лише для ролі «Власник / Запуск» (Координатор не запускає нові кампанії).';
+      return false;
+    }
+    state.executedActions[actionId] = true;
+    var log = qs('#autopilotLogText');
+    if (log) {
+      log.textContent = (viaVoice ? '[Голос · 0 токенів] ' : '[Кнопка] ') + 'Підтверджено: «' + item.title + '». Статус: ' + item.dependency + '.';
+    }
+    renderAutopilot();
+    return true;
+  }
+
+  /* ========================================================================
+     9. MODULE 6: EXECUTIVE DIGEST, CLIENT ACCESS CHECKLIST & SYNC
      ======================================================================== */
   function renderDigestAndSync() {
     var d = state.payload.executiveDigest;
@@ -1306,6 +1434,22 @@
       );
     }).join('');
 
+    var accessWrap = qs('#accessChecklist');
+    if (accessWrap && state.payload.clientAccessChecklist) {
+      accessWrap.innerHTML = state.payload.clientAccessChecklist.map(function (a) {
+        var pillCls = a.statusType === 'inwork' ? 'access-pill access-pill--inwork' : 'access-pill';
+        return (
+          '<div class="access-item">' +
+            '<div class="access-item-top">' +
+              '<strong>' + escapeHtml(a.title) + '</strong>' +
+              '<span class="' + pillCls + '">' + escapeHtml(a.status) + '</span>' +
+            '</div>' +
+            '<p>' + escapeHtml(a.detail) + '</p>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
     qs('#bogemiaSyncList').innerHTML = state.payload.bogemiaUaSync.map(function (s) {
       return (
         '<div class="sync-item">' +
@@ -1318,6 +1462,299 @@
         '</div>'
       );
     }).join('');
+  }
+
+  /* ========================================================================
+     10. ZERO-TOKEN MULTI-USER VOICE ENGINE (Web Speech API, uk-UA / ru-RU)
+     ======================================================================== */
+  var voiceRecognizer = null;
+  var voiceListening = false;
+
+  function setVoiceMessage(msg) {
+    var el = qs('#voiceTranscript');
+    if (el) el.textContent = msg;
+  }
+
+  function showVoiceConfirm(actionId, promptText) {
+    state.pendingVoiceAction = actionId;
+    var box = qs('#voiceConfirmBox');
+    var txt = qs('#voiceConfirmText');
+    if (txt) txt.textContent = promptText;
+    if (box) box.hidden = false;
+  }
+
+  function clearVoiceConfirm() {
+    state.pendingVoiceAction = null;
+    var box = qs('#voiceConfirmBox');
+    if (box) box.hidden = true;
+  }
+
+  function clickControl(selector) {
+    var el = qs(selector);
+    if (el) el.click();
+  }
+
+  function executeVoiceCommand(rawText) {
+    var text = String(rawText || '').trim();
+    if (!text) return;
+    var q = text.toLowerCase();
+
+    if (state.pendingVoiceAction) {
+      if (/(?:^|[\s,!?.])(так|да|ок|добре|підтверд|подтверд|виконай|в\u044bполн)/i.test(q)) {
+        var actId = state.pendingVoiceAction;
+        clearVoiceConfirm();
+        var ok = confirmAutopilotAction(actId, true);
+        setVoiceMessage(ok
+          ? 'Команду підтверджено голосом («' + text + '»). Реальне виконання API запрацює одразу після надання доступів на adm.tools.'
+          : 'Дію заблоковано рівнем доступу поточної ролі.');
+        return;
+      }
+      if (/(?:^|[\s,!?.])(ні|нет|скасу|отмен|стоп)/i.test(q)) {
+        clearVoiceConfirm();
+        setVoiceMessage('Команду скасовано («' + text + '»).');
+        return;
+      }
+    }
+
+    // Autopilot write commands (require explicit confirmation!)
+    if (/(вимкн|пауз|зупин|отключ|останов)/i.test(q) && /(okce|окц|мета|meta)/i.test(q)) {
+      var ap = qs('#sec-autopilot');
+      if (ap) ap.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setVoiceMessage('Розпізнано: «' + text + '» → підготовлено паузу Meta Dražice OKCE.');
+      showVoiceConfirm('act-pause-okce', 'Підтвердити паузу Meta Dražice OKCE? Скажіть «Так» або натисніть:');
+      return;
+    }
+    if (/(додай|піднім|добав|увелич|бюджет|10)/i.test(q) && /(ferroli|ферол|титано|тітано)/i.test(q)) {
+      var ap2 = qs('#sec-autopilot');
+      if (ap2) ap2.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setVoiceMessage('Розпізнано: «' + text + '» → підготовлено +10 €/д на Ferroli Titano Twin.');
+      showVoiceConfirm('act-budget-ferroli', 'Підтвердити підняття бюджету Ferroli (20 → 30 €/д)?');
+      return;
+    }
+    if (/(передай|протермін|просроч)/i.test(q) && /(лід|лид|менеджер)/i.test(q)) {
+      var ap3 = qs('#sec-autopilot');
+      if (ap3) ap3.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setVoiceMessage('Розпізнано: «' + text + '» → підготовлено передачу протермінованого B2C-ліда.');
+      showVoiceConfirm('act-reassign-sla', 'Підтвердити передачу протермінованого ліда (>14 дн.)?');
+      return;
+    }
+    if (/(запуст)/i.test(q) && /(atmos|атмос)/i.test(q)) {
+      var ap4 = qs('#sec-autopilot');
+      if (ap4) ap4.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      if (state.operatorRole === 'coordinator') {
+        clearVoiceConfirm();
+        setVoiceMessage('Заборонено для ролі «Координатор»: запуск нових кампаній доступний лише для ролі «Власник / Запуск».');
+      } else {
+        setVoiceMessage('Розпізнано: «' + text + '» → підготовлено запуск Atmos DC S.');
+        showVoiceConfirm('act-launch-atmos', 'Підтвердити запуск нової кампанії Atmos DC S (IG / FB окремо)?');
+      }
+      return;
+    }
+
+    // Instant UI controls & navigation
+    if (/(розгорн|раскрой|покаж)/i.test(q) && /канал/i.test(q)) {
+      state.inlineChannelsExpanded = true;
+      renderMatrix();
+      var mEl = qs('#sec-matrix');
+      if (mEl) mEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setVoiceMessage('Виконано: розгорнуто розбивку каналів (Instagram / Facebook / Google) прямо під сторінками.');
+      return;
+    }
+    if (/(згорн|скрой|закр)/i.test(q) && /канал/i.test(q)) {
+      state.inlineChannelsExpanded = false;
+      renderMatrix();
+      setVoiceMessage('Виконано: згорнуто підрядки каналів.');
+      return;
+    }
+    if (/(гривн|uah|грн)/i.test(q)) {
+      clickControl('#currencyToggle button[data-currency="UAH"]');
+      setVoiceMessage('Виконано: валюту перемкнено на гривні (UAH ₴).');
+      return;
+    }
+    if (/(євро|евро|eur)/i.test(q)) {
+      clickControl('#currencyToggle button[data-currency="EUR"]');
+      setVoiceMessage('Виконано: валюту перемкнено на євро (EUR €).');
+      return;
+    }
+    if (/(долар|доллар|usd)/i.test(q)) {
+      clickControl('#currencyToggle button[data-currency="USD"]');
+      setVoiceMessage('Виконано: валюту перемкнено на долари (USD $).');
+      return;
+    }
+    if (/(пдв|ндс|vat)/i.test(q)) {
+      clickControl('#vatToggleBtn');
+      setVoiceMessage('Виконано: перемкнено множник +20% ПДВ (×1.20) для Google Ads.');
+      return;
+    }
+    if (/(b2b2c|фахівц|монтаж)/i.test(q)) {
+      clickControl('#segmentTabs button[data-segment="b2b2c"]');
+      setVoiceMessage('Виконано: показано сегмент B2B2C (фахівці з монтажу).');
+      return;
+    }
+    if (/b2b|опт|дилер/i.test(q)) {
+      clickControl('#segmentTabs button[data-segment="b2b"]');
+      setVoiceMessage('Виконано: показано сегмент B2B (опт / дилери / проєктанти).');
+      return;
+    }
+    if (/b2c|роздріб|розниц/i.test(q)) {
+      clickControl('#segmentTabs button[data-segment="b2c"]');
+      setVoiceMessage('Виконано: показано сегмент B2C (роздрібні сторінки).');
+      return;
+    }
+    if (/(16 груд|16\.12|сьогодн|сегодн)/i.test(q)) {
+      clickControl('#periodTabs button[data-period="today"]');
+      setVoiceMessage('Виконано: обрано зріз за 16.12.');
+      return;
+    }
+    if (/(15–16|15-16|дві доб|2 дн)/i.test(q)) {
+      clickControl('#periodTabs button[data-period="7d"]');
+      setVoiceMessage('Виконано: обрано період 15–16.12.');
+      return;
+    }
+    if (/(17 груд|04–17|04-17|увесь|весь)/i.test(q)) {
+      clickControl('#periodTabs button[data-period="all"]');
+      setVoiceMessage('Виконано: обрано повний період 04–17.12.');
+      return;
+    }
+    if (/(okce|окц)/i.test(q)) {
+      openDrawer('drazice-okce');
+      setVoiceMessage('Виконано: відкрито деталізацію Dražice OKCE 50–200.');
+      return;
+    }
+    if (/(okhe|ван|one)/i.test(q)) {
+      openDrawer('drazice-okhe-one');
+      setVoiceMessage('Виконано: відкрито деталізацію Dražice OKHE ONE/E.');
+      return;
+    }
+    if (/(ferroli|ферол|тітано|титано)/i.test(q)) {
+      openDrawer('ferroli-titano-twin');
+      setVoiceMessage('Виконано: відкрито деталізацію Ferroli Titano Twin.');
+      return;
+    }
+    if (/(алерт|воронк|світлофор)/i.test(q)) {
+      var fEl = qs('#sec-funnel');
+      if (fEl) fEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setVoiceMessage('Виконано: перехід до 6-етапної воронки та критичних алертів.');
+      return;
+    }
+    if (/(доступ|очіку|бітрікс|битрикс)/i.test(q)) {
+      var dEl = qs('#sec-digest');
+      if (dEl) dEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      setVoiceMessage('Виконано: перехід до статусу підключень і доступів.');
+      return;
+    }
+    if (/(скин|сброс|усі|все)/i.test(q)) {
+      closeDrawer();
+      clearVoiceConfirm();
+      state.inlineChannelsExpanded = false;
+      clickControl('#resetMatrixFilters');
+      setVoiceMessage('Виконано: усі фільтри скинуто.');
+      return;
+    }
+
+    setVoiceMessage('Розпізнано «' + text + '», але команду не знайдено. Спробуйте: «Розгорни канали», «Покажи OKCE», «Вимкни OKCE в Meta», «Валюта гривня», «Тільки B2B2C».');
+  }
+
+  function initVoiceControl() {
+    var toggleBtn = qs('#voiceToggleBtn');
+    var bar = qs('#voiceBar');
+    var closeBtn = qs('#voiceCloseBtn');
+    var listenBtn = qs('#voiceListenBtn');
+    var listenText = qs('#voiceListenText');
+    var langSel = qs('#voiceLangSelect');
+    var textForm = qs('#voiceTextForm');
+    var textInput = qs('#voiceTextInput');
+
+    function setListeningUi(active) {
+      voiceListening = active;
+      if (toggleBtn) toggleBtn.classList.toggle('is-listening', active);
+      if (listenBtn) listenBtn.classList.toggle('is-listening', active);
+      if (listenText) listenText.textContent = active ? 'Слухаю... (натисніть щоб стоп)' : 'Натисніть і говоріть';
+    }
+
+    if (toggleBtn && bar) {
+      toggleBtn.addEventListener('click', function () {
+        var willOpen = bar.hidden;
+        bar.hidden = !willOpen;
+        toggleBtn.classList.toggle('is-open', willOpen);
+      });
+    }
+    if (closeBtn && bar) {
+      closeBtn.addEventListener('click', function () {
+        bar.hidden = true;
+        if (toggleBtn) toggleBtn.classList.remove('is-open');
+        if (voiceRecognizer && voiceListening) {
+          try { voiceRecognizer.stop(); } catch (e) {}
+        }
+      });
+    }
+    if (listenBtn) {
+      listenBtn.addEventListener('click', function () {
+        var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          setVoiceMessage('Цей браузер не підтримує Web Speech API — скористайтеся текстовим полем або швидкими кнопками нижче (Chrome / Edge / Safari підтримують голос без токенів).');
+          if (textInput) textInput.focus();
+          return;
+        }
+        if (voiceListening && voiceRecognizer) {
+          try { voiceRecognizer.stop(); } catch (e) {}
+          return;
+        }
+        try {
+          voiceRecognizer = new SR();
+          voiceRecognizer.lang = (langSel && langSel.value) || 'uk-UA';
+          voiceRecognizer.interimResults = false;
+          voiceRecognizer.maxAlternatives = 1;
+          voiceRecognizer.onstart = function () {
+            setListeningUi(true);
+            setVoiceMessage('Слухаю мікрофон (' + voiceRecognizer.lang + ', 0 токенів)... Говоріть команду.');
+          };
+          voiceRecognizer.onresult = function (ev) {
+            var said = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : '';
+            if (textInput) textInput.value = said;
+            executeVoiceCommand(said);
+          };
+          voiceRecognizer.onerror = function (ev) {
+            setListeningUi(false);
+            setVoiceMessage('Доступ до мікрофона недоступний (' + (ev.error || 'blocked') + ') — скористайтеся швидкими кнопками або полем команди.');
+          };
+          voiceRecognizer.onend = function () {
+            setListeningUi(false);
+          };
+          voiceRecognizer.start();
+        } catch (err) {
+          setListeningUi(false);
+          setVoiceMessage('Не вдалося запустити мікрофон — скористайтеся швидкими командами нижче.');
+        }
+      });
+    }
+    if (textForm && textInput) {
+      textForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        executeVoiceCommand(textInput.value);
+        textInput.value = '';
+      });
+    }
+    var quickChips = qs('#voiceQuickChips');
+    if (quickChips) {
+      quickChips.addEventListener('click', function (e) {
+        var chip = e.target.closest('.voice-chip');
+        if (!chip) return;
+        executeVoiceCommand(chip.getAttribute('data-cmd'));
+      });
+    }
+    var yesBtn = qs('#voiceConfirmYes');
+    if (yesBtn) {
+      yesBtn.addEventListener('click', function () {
+        executeVoiceCommand('так');
+      });
+    }
+    var noBtn = qs('#voiceConfirmNo');
+    if (noBtn) {
+      noBtn.addEventListener('click', function () {
+        executeVoiceCommand('ні');
+      });
+    }
   }
 
   /* ========================================================================
@@ -1342,6 +1779,7 @@
     renderKpis();
     renderMatrix();
     renderGoogleAdsSection();
+    renderAutopilot();
     renderScalingLab();
     renderDigestAndSync();
     if (state.activeLandingId) {
@@ -1430,6 +1868,77 @@
       renderMatrix();
     });
 
+    var stepFilterEl = qs('#stepFilter');
+    if (stepFilterEl) {
+      stepFilterEl.addEventListener('change', function (e) {
+        state.stepFilter = e.target.value;
+        renderMatrix();
+      });
+    }
+
+    var inlineBtn = qs('#toggleInlineChannelsBtn');
+    if (inlineBtn) {
+      inlineBtn.addEventListener('click', function () {
+        state.inlineChannelsExpanded = !state.inlineChannelsExpanded;
+        renderMatrix();
+      });
+    }
+
+    var customDateBtn = qs('#customDateBtn');
+    var customDateBar = qs('#customDateBar');
+    if (customDateBtn && customDateBar) {
+      customDateBtn.addEventListener('click', function () {
+        var willOpen = customDateBar.hidden;
+        customDateBar.hidden = !willOpen;
+        customDateBtn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      });
+    }
+    var applyDateBtn = qs('#applyCustomDateBtn');
+    if (applyDateBtn) {
+      applyDateBtn.addEventListener('click', function () {
+        var f = (qs('#dateFromInput') && qs('#dateFromInput').value) || '2026-12-04';
+        var t = (qs('#dateToInput') && qs('#dateToInput').value) || '2026-12-17';
+        var mapped = 'all';
+        if (f === '2026-12-16' && t === '2026-12-16') mapped = 'today';
+        else if (f >= '2026-12-15' && t <= '2026-12-16') mapped = '7d';
+        else if (t <= '2026-12-10') mapped = '30d';
+        else if (t === '2026-12-16') mapped = '14d';
+        clickControl('#periodTabs button[data-period="' + mapped + '"]');
+        var note = qs('#customDateNote');
+        if (note) {
+          note.innerHTML = 'Обрано <strong>' + escapeHtml(f) + ' — ' + escapeHtml(t) + '</strong> (показано найближчий підтверджений зріз). <strong>Живий довільний запит:</strong> очікуємо переїзд на <code>adm.tools</code> + API-доступи.';
+        }
+      });
+    }
+
+    qsa('#roleToggle .seg-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        qsa('#roleToggle .seg-btn').forEach(function (b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        state.operatorRole = btn.getAttribute('data-role') || 'owner';
+        renderAutopilot();
+      });
+    });
+
+    var apGrid = qs('#autopilotQueueGrid');
+    if (apGrid) {
+      apGrid.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-autopilot-id]');
+        if (!btn || btn.disabled) return;
+        confirmAutopilotAction(btn.getAttribute('data-autopilot-id'), false);
+      });
+    }
+
+    var resetApBtn = qs('#resetAutopilotBtn');
+    if (resetApBtn) {
+      resetApBtn.addEventListener('click', function () {
+        state.executedActions = {};
+        var log = qs('#autopilotLogText');
+        if (log) log.textContent = 'Симуляцію скинуто. Оберіть дію кнопкою або через «Голос · 0 ₴».';
+        renderAutopilot();
+      });
+    }
+
     qs('#statusFilter').addEventListener('change', function (e) {
       state.status = e.target.value;
       renderMatrix();
@@ -1464,10 +1973,12 @@
       state.segment = 'all';
       state.search = '';
       state.channel = 'all';
+      state.stepFilter = 'all';
       state.status = 'all';
       state.sortKey = 'default';
       qs('#matrixSearch').value = '';
       qs('#channelFilter').value = 'all';
+      if (qs('#stepFilter')) qs('#stepFilter').value = 'all';
       qs('#statusFilter').value = 'all';
       qs('#sortSelect').value = 'default';
       qsa('#segmentTabs .pill-btn').forEach(function (b) {
@@ -1555,6 +2066,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     initPinGate();
     bindEvents();
+    initVoiceControl();
     loadAndRender();
   });
 })();

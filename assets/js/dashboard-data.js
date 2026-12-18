@@ -571,6 +571,14 @@ window.BOGEMIA_DASHBOARD_DATA = {
       wave: 'Активна',
       waveGroup: 'active',
       marketingStep: 'Крок 1+2 · Попит + Ремарк.',
+      marketingStepKeys: ['step1', 'step2'],
+      gadsPeriodTotals: {
+        today: { costUahNet: 271.48,  clicks: 10,  ctrPct: 21.28, conv: 0 },
+        '7d':  { costUahNet: 572.06,  clicks: 27,  ctrPct: 10.98, conv: 0 },
+        '14d': { costUahNet: 5099.48, clicks: 214, ctrPct: 9.22,  conv: 0 },
+        '30d': { costUahNet: 1809.71, clicks: 73,  ctrPct: 9.75,  conv: 0 },
+        all:   { costUahNet: 5337.38, clicks: 220, ctrPct: 9.37,  conv: 0 }
+      },
       category: 'b2c',
       segments: ['b2c'],
       categoryLabel: 'B2C · Бойлери',
@@ -677,6 +685,14 @@ window.BOGEMIA_DASHBOARD_DATA = {
       wave: 'Активна',
       waveGroup: 'active',
       marketingStep: 'Крок 1 · Попит',
+      marketingStepKeys: ['step1'],
+      gadsPeriodTotals: {
+        today: { costUahNet: 63.71,  clicks: 2,  ctrPct: 5.56, conv: 0 },
+        '7d':  { costUahNet: 334.61, clicks: 14, ctrPct: 8.48, conv: 0 },
+        '14d': { costUahNet: 406.74, clicks: 18, ctrPct: 7.26, conv: 0 },
+        '30d': { costUahNet: 0,      clicks: 0,  ctrPct: 0,    conv: 0 },
+        all:   { costUahNet: 480.32, clicks: 19, ctrPct: 6.62, conv: 0 }
+      },
       category: 'b2c',
       segments: ['b2c'],
       categoryLabel: 'B2C · Бойлери',
@@ -775,6 +791,14 @@ window.BOGEMIA_DASHBOARD_DATA = {
       wave: 'Активна',
       waveGroup: 'active',
       marketingStep: 'Крок 1→3 · Перезапуск',
+      marketingStepKeys: ['step1', 'step2', 'step3'],
+      gadsPeriodTotals: {
+        today: { costUahNet: 783.94,  clicks: 31,  ctrPct: 12.55, conv: 0 },
+        '7d':  { costUahNet: 1435.78, clicks: 58,  ctrPct: 8.63,  conv: 1 },
+        '14d': { costUahNet: 2001.41, clicks: 85,  ctrPct: 9.18,  conv: 1 },
+        '30d': { costUahNet: 0,       clicks: 0,   ctrPct: 0,     conv: 0 },
+        all:   { costUahNet: 2783.53, clicks: 111, ctrPct: 10.09, conv: 1 }
+      },
       category: 'b2c',
       segments: ['b2c'],
       categoryLabel: 'B2C · Бойлери',
@@ -871,6 +895,7 @@ window.BOGEMIA_DASHBOARD_DATA = {
       wave: 'Превʼю',
       waveGroup: 'ready',
       marketingStep: 'Крок 1–3 · Окремо IG/FB/TT',
+      marketingStepKeys: ['step1', 'step2', 'step3'],
       category: 'b2b',
       segments: ['b2b2c', 'b2b'],
       categoryLabel: 'B2B2C / B2B · Партнери',
@@ -925,6 +950,7 @@ window.BOGEMIA_DASHBOARD_DATA = {
       wave: 'Готова (HTTPS)',
       waveGroup: 'ready',
       marketingStep: 'Крок 1–3 · IG / FB окремо',
+      marketingStepKeys: ['step1', 'step2', 'step3'],
       category: 'b2c',
       segments: ['b2c'],
       categoryLabel: 'B2C · Газові котли',
@@ -972,6 +998,7 @@ window.BOGEMIA_DASHBOARD_DATA = {
       wave: 'Готова (HTTPS)',
       waveGroup: 'ready',
       marketingStep: 'Крок 1–3 · IG / FB окремо',
+      marketingStepKeys: ['step1', 'step2', 'step3'],
       category: 'b2c',
       segments: ['b2c'],
       categoryLabel: 'B2C · Твердопаливні котли',
@@ -1021,6 +1048,7 @@ window.BOGEMIA_DASHBOARD_DATA = {
       wave: 'Готова (HTTPS)',
       waveGroup: 'ready',
       marketingStep: 'Крок 1–3 · IG / FB окремо',
+      marketingStepKeys: ['step1', 'step2', 'step3'],
       category: 'b2c',
       segments: ['b2c'],
       categoryLabel: 'B2C · Опалення та ГВП',
@@ -1069,6 +1097,7 @@ window.BOGEMIA_DASHBOARD_DATA = {
       wave: 'Готова (HTTPS)',
       waveGroup: 'ready',
       marketingStep: 'Крок 1–3 · IG / FB окремо',
+      marketingStepKeys: ['step1', 'step2', 'step3'],
       category: 'b2c',
       segments: ['b2c'],
       categoryLabel: 'B2C · Комбіновані ГВП',
@@ -1118,6 +1147,7 @@ window.BOGEMIA_DASHBOARD_DATA = {
       wave: 'У плані',
       waveGroup: 'backlog',
       marketingStep: 'Крок 1–3 · Черга',
+      marketingStepKeys: ['step1', 'step2', 'step3'],
       category: 'b2c',
       segments: ['b2c'],
       categoryLabel: 'B2C · Твердопаливні котли',
@@ -1151,6 +1181,7 @@ window.BOGEMIA_DASHBOARD_DATA = {
       wave: 'У плані',
       waveGroup: 'backlog',
       marketingStep: 'Крок 1–3 · Черга',
+      marketingStepKeys: ['step1', 'step2', 'step3'],
       category: 'b2c',
       segments: ['b2c'],
       categoryLabel: 'B2C · Буферні ємності',
@@ -1184,6 +1215,7 @@ window.BOGEMIA_DASHBOARD_DATA = {
       wave: 'У плані',
       waveGroup: 'backlog',
       marketingStep: 'Крок 1–3 · Черга',
+      marketingStepKeys: ['step1', 'step2', 'step3'],
       category: 'b2c',
       segments: ['b2c'],
       categoryLabel: 'B2C · Опалення',
@@ -1217,6 +1249,7 @@ window.BOGEMIA_DASHBOARD_DATA = {
       wave: 'У плані',
       waveGroup: 'backlog',
       marketingStep: 'Крок 1–3 · B2B черга',
+      marketingStepKeys: ['step1', 'step2', 'step3'],
       category: 'b2b',
       segments: ['b2b'],
       categoryLabel: 'B2B · Проєктанти',
@@ -1354,6 +1387,86 @@ window.BOGEMIA_DASHBOARD_DATA = {
       }
     ]
   },
+
+  autopilotQueue: [
+    {
+      id: 'act-pause-okce',
+      severity: 'crit',
+      title: 'Зупинити Meta Dražice OKCE 50–200 (86 € · 0 заявок у CRM > 5 днів)',
+      detail: 'Виявлено збій ефективності відеоогляду без кроків. Пошук Google 692 залишаємо активним; Meta ставимо на паузу до нових відео від відділу контенту.',
+      voiceCmd: '«Вимкни OKCE в Meta»',
+      btnLabel: 'Підтвердити паузу Meta',
+      doneLabel: 'Паузу підтверджено (очікує API)',
+      requiresOwner: false,
+      dependency: 'Реалізація: очікуємо Write-доступ Meta API на adm.tools'
+    },
+    {
+      id: 'act-budget-ferroli',
+      severity: 'ok',
+      title: 'Підняти бюджет Ferroli Titano Twin (20 € → 30 €/д · Крок 1+2)',
+      detail: 'Ремаркетинг RM1 дає 5.24% CTR (2.57 €/дзвінок), а бренд Google 692 — 23.5–38.5% CTR. Безпечний крок +10 €/д під норму 20 заявок/день.',
+      voiceCmd: '«Додай 10 євро на Ferroli»',
+      btnLabel: 'Підтвердити +10 €/д',
+      doneLabel: 'Бюджет +10 € підтверджено (очікує API)',
+      requiresOwner: false,
+      dependency: 'Реалізація: очікуємо Write-доступ Meta API на adm.tools'
+    },
+    {
+      id: 'act-reassign-sla',
+      severity: 'warn',
+      title: 'Передати протермінований B2C-лід (> 14 днів) іншому менеджеру',
+      detail: 'Контроль SLA: якщо лід B2C не закрито за 14 днів (без дозволу адміністратора Оксани на статус «відтермінований»), система пропонує передачу.',
+      voiceCmd: '«Передай протермінований лід»',
+      btnLabel: 'Підтвердити передачу в CRM',
+      doneLabel: 'Передачу підтверджено (очікує Bitrix24)',
+      requiresOwner: false,
+      dependency: 'Реалізація: очікуємо доступ Bitrix24 від Оксани'
+    },
+    {
+      id: 'act-launch-atmos',
+      severity: 'ok',
+      title: 'Запустити нову кампанію Atmos DC S (Instagram + Facebook окремо)',
+      detail: 'Сторінка atmos-dc.bogemia.ua вже на HTTPS (GA4 570772288 + 692 звʼязано). Запуск нової кампанії дозволений лише для ролі «Власник / Запуск».',
+      voiceCmd: '«Запусти Atmos»',
+      btnLabel: 'Запустити кампанію (Власник)',
+      doneLabel: 'Запуск підтверджено (очікує ревізію)',
+      requiresOwner: true,
+      dependency: 'Лише Власник / Запуск · Очікуємо правки Тетяни'
+    }
+  ],
+
+  clientAccessChecklist: [
+    {
+      title: 'Нова 6-етапна воронка Bitrix24 + read-only вебхук (від Оксани)',
+      status: 'Очікуємо доступ від вас',
+      statusType: 'wait',
+      detail: 'Потрібно для живих цифр етапів Сконтактував / ЦА / Потенційний (Світлофор) / Аванс / Купив (РН), цін кожного етапу та фактичного ОП / ДРР / 1 € → ОП.'
+    },
+    {
+      title: 'Доступ на хостинг adm.tools (dashboard.bogemia.ua) + Write API Meta / Google',
+      status: 'Очікуємо доступ від вас',
+      statusType: 'wait',
+      detail: 'Відкриє серверну авторизацію замість PIN, довільний календар дат (від — до), реальне виконання команд автопілота та зворотну відправку «Купив (РН)» у Meta CAPI / Google Offline.'
+    },
+    {
+      title: 'Колтрекінг 30–40 підмінних номерів для 60% телефонних звернень',
+      status: 'У роботі в Оксани',
+      statusType: 'inwork',
+      detail: 'Після підключення пакетного провайдера підміни кожен дзвінок автоматично привʼяжеться до сторінки та каналу (Instagram / Facebook / Google).'
+    },
+    {
+      title: 'Щоденний внутрішній курс EUR / USD / UAH (з платформи цін ТМ «Богемія»)',
+      status: 'Очікуємо API-доступ від вас',
+      statusType: 'wait',
+      detail: 'Забезпечить автоматичну щоденну конвертацію Meta (USD) та Google (UAH × 1.20 ПДВ) у EUR для точної звірки з 1С.'
+    },
+    {
+      title: 'Фінальний термін («Аванс» чи «Гарантійний») + ревізія 4 HTTPS-сайтів + відео по кроках',
+      status: 'Очікуємо узгодження від вас',
+      statusType: 'wait',
+      detail: 'Узгодження назви 5-го етапу (Тетяна + Оксана), правки по 4 нових сайтах та нові відеокреативи «по кроках» від Анастасії (відділ контенту) для перезапуску OKCE.'
+    }
+  ],
 
   bogemiaUaSync: [
     {
