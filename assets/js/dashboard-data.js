@@ -23,7 +23,7 @@
 
 window.BOGEMIA_DASHBOARD_DATA = {
   meta: {
-    version: '2026.12.17-v7-ga4-goals-imported',
+    version: '2026.12.18-v8-wave1-https-live',
     mode: 'snapshot',
     crmLiveConnected: false,
     exchangeRateUahPerUsd: 41.60,
@@ -33,8 +33,8 @@ window.BOGEMIA_DASHBOARD_DATA = {
     watchFrequencyThreshold: 2.30,
     pipelineTargetSlots: 30,
     activeDailyBudgetUsd: 56,
-    lastSyncLabel: '17.12.2026 (ранок) · Meta + Google (692 + 715) + GA4',
-    snapshotBanner: 'Єдиний звіт власника на 17.12.2026: у Google Ads нових лендінгів 692-468-7094 імпортовано всі 9 цілей із єдиного GA4 Bogemia (421296013) без задвоєння (3 × generate_lead Основні + phone/viber і старі success.html Додаткові при активному tel:). За 04–17.12: 324 кліки (9 312 ₴ з ПДВ, вкл. +7 ранкових кліків 17.12), баланс 50 991 ₴.',
+    lastSyncLabel: '18.12.2026 · Хвиля №1 HTTPS Live (7 GA4) + Google 692 (04–17.12)',
+    snapshotBanner: 'Єдиний звіт власника на 18.12.2026: усі 4 нові лендінги Хвилі №1 (ferroli-rrt, atmos-dc, drazice-ntr, drazice-combi) виведено на бойовий HTTPS через Cloudflare із leads.jsonl, AW-18613676986 та 4 новими GA4 в єдиному акаунті Bogemia 421296013 (усього 7 сайтів звʼязано з 692-468-7094). Підсумки Google 692 за 04–17.12: 350 кліків, 10 321 ₴ з ПДВ (8 601 ₴ чист.), залишок 49 679 ₴; новий GA4 за 17.12 зафіксував 162 користувачі (5 дзвінків, 3 Viber).',
     liveEndpointDefault: 'https://dashboard-api.bogemia.ua/api/metrics.php'
   },
 
@@ -130,23 +130,23 @@ window.BOGEMIA_DASHBOARD_DATA = {
     all: {
       id: 'all',
       label: 'Увесь період',
-      rangeLabel: '04.12 – 17.12.2026 · Увесь період (вкл. ранок 17.12 у 692)',
+      rangeLabel: '04.12 – 17.12.2026 · Повний зріз (вкл. 17.12 Google 692 + 7 GA4)',
       daysCount: 14,
-      gadsNote: '692-468-7094: 04–17.12 (324 кліки · +7 за ранок 17.12) · 715: 04–16.12',
+      gadsNote: '692-468-7094: 04–17.12 (350 кліків · 17.12: +36 кл.) · 715: 04–16.12',
       ga4FerroliGoogleSessions: 212,
       ga4FerroliTotalSessions: 1265,
       ga4FerroliFormStarts: 144,
       serverLogForms: 5,
-      metaLeadsNote: 'Meta: 8 · Пікселі: 17 · GA4 дзв.: 24 · 692: 1 tel:',
+      metaLeadsNote: 'Meta: 8 · Пікселі: 17 · GA4 17.12: 162 корист., 5 дзв., 3 Viber',
       crmPilotNote: 'Пілот Ferroli: 2+ оплати (50%) + 1 замовлення OKHE (27 020 ₴)',
       cplNote: 'Проти $43.31 та 0.73% CTR у старій кампанії Dražice',
       prevDelta: {
-        spend: 'Meta $56/д + 692: 9 312 ₴ з ПДВ · Баланс OK',
-        leads: '17 піксель + 25 дзв. (GA4+692)',
+        spend: 'Meta $56/д + 692: 10 321 ₴ з ПДВ · 49 679 ₴ бал.',
+        leads: 'GA4 17.12: 5 дзв. + 3 Viber (3 сайти)',
         cpl: 'Ferroli Cold $25.77 · RM1 $0.10',
         sales: 'Логи: 5 форм · CRM пілот 2+',
         cr: 'Пілот Ferroli (2 з 4)',
-        ctr: 'Meta 1.96% · Google 692: 9.17%'
+        ctr: 'Meta 1.96% · Google 692: 9.37%'
       }
     }
   },
@@ -155,7 +155,7 @@ window.BOGEMIA_DASHBOARD_DATA = {
     landingsAccountName: 'Богемія — Бойлери (Ferroli & Dražice)',
     landingsAccountId: '692-468-7094',
     landingsMccId: '515-570-7962',
-    landingsPrepaidBalanceUah: 50990.84,
+    landingsPrepaidBalanceUah: 49678.52,
     landingsTotalPaidUah: 60000.00,
     landingsActiveBudgetUahNet: 1250.00,
     landingsActiveCount: 3,
@@ -163,13 +163,13 @@ window.BOGEMIA_DASHBOARD_DATA = {
     mainAccountName: 'Bogemia Новий',
     mainAccountId: '715-232-7344',
     dateRange: '692: 04–17.12 · 715: 04–16.12.2026',
-    autoTagging: '692-468-7094 (9 цілей GA4 імпортовано 17.12 без задвоєння) · 715-232-7344: Так',
+    autoTagging: '692-468-7094 (7 ресурсів GA4 + 9 цілей імпортовано · AW-18613676986) · 715-232-7344: Так',
     landingsByPeriod: {
       today: { costUahNet: 1119.13, impressions: 330,  clicks: 43,  ctrPct: 13.03, avgCpcUahNet: 26.03, conversions: 0, cpaUahNet: 0 },
       '7d':  { costUahNet: 2342.45, impressions: 1083, clicks: 99,  ctrPct: 9.14,  avgCpcUahNet: 23.66, conversions: 1, cpaUahNet: 2342.45 },
       '14d': { costUahNet: 7507.63, impressions: 3494, clicks: 317, ctrPct: 9.07,  avgCpcUahNet: 23.68, conversions: 1, cpaUahNet: 7507.63 },
       '30d': { costUahNet: 1809.71, impressions: 749,  clicks: 73,  ctrPct: 9.75,  avgCpcUahNet: 24.79, conversions: 0, cpaUahNet: 0 },
-      all:   { costUahNet: 7760.11, impressions: 3533, clicks: 324, ctrPct: 9.17,  avgCpcUahNet: 23.95, conversions: 1, cpaUahNet: 7760.11 }
+      all:   { costUahNet: 8601.23, impressions: 3736, clicks: 350, ctrPct: 9.37,  avgCpcUahNet: 24.57, conversions: 1, cpaUahNet: 8601.23 }
     },
     totals: {
       costUahNet: 41773.63,
@@ -183,7 +183,7 @@ window.BOGEMIA_DASHBOARD_DATA = {
       draziceConv: 15
     },
     alerts: [
-      'Акаунт нових лендінгів 692-468-7094 (MCC 515-570-7962): 17.12 перевірено імпорт усіх 9 подій GA4 (421296013) без задвоєння — 3 × generate_lead встановлено Основними (Primary), 3 старі правила success.html та 6 × click_phone / click_viber переведено в Додаткові (Secondary) при активній цілі tel:. Статус автоматично стане «Активно» після першої живої заявки (24–48 год). За ранок 17.12 уже +7 кліків (CTR 17.95%, 252 ₴ чист.); баланс 50 991 ₴.',
+      'Акаунт нових лендінгів 692-468-7094 (MCC 515-570-7962): 17.12 повна доба дала 36 кліків (CTR 14.34%, 1 151 ₴ чистими / 1 382 ₴ з ПДВ); за 04–17.12 сумарно 8 601 ₴ чистими (10 321 ₴ з ПДВ), залишок передоплати 49 679 ₴. До акаунта вже привʼязано всі 7 ресурсів GA4 Bogemia (421296013), вкл. 4 нові сайти Хвилі №1 (AW-18613676986); кампанії під Хвилю №1 готові до старту.',
       'Основний акаунт 715-232-7344 (bogemia.ua): низький залишок передоплати (ризик зупинки пошуку й Shopping) + відхилене оголошення в DZD Search Models TEST 11.2026 (група OKHE 100 — битий URL на bogemia.ua).'
     ],
     campaigns: [
@@ -205,13 +205,13 @@ window.BOGEMIA_DASHBOARD_DATA = {
         cpaUahNet: 1828.69,
         convValueUah: 0,
         metricsByPeriod: {
-          today: { costUahNet: 783.94,  impressions: 247, clicks: 31, ctrPct: 12.55, conversions: 0, cpaUahNet: 0 },
-          '7d':  { costUahNet: 1435.78, impressions: 670, clicks: 58, ctrPct: 8.66,  conversions: 1, cpaUahNet: 1435.78 },
-          '14d': { costUahNet: 1828.69, impressions: 868, clicks: 74, ctrPct: 8.53,  conversions: 1, cpaUahNet: 1828.69 },
-          '30d': { costUahNet: 0,       impressions: 0,   clicks: 0,  ctrPct: 0,     conversions: 0, cpaUahNet: 0 },
-          all:   { costUahNet: 1962.38, impressions: 903, clicks: 78, ctrPct: 8.64,  conversions: 1, cpaUahNet: 1962.38 }
+          today: { costUahNet: 783.94,  impressions: 247,  clicks: 31,  ctrPct: 12.55, conversions: 0, cpaUahNet: 0 },
+          '7d':  { costUahNet: 1435.78, impressions: 670,  clicks: 58,  ctrPct: 8.66,  conversions: 1, cpaUahNet: 1435.78 },
+          '14d': { costUahNet: 1828.69, impressions: 868,  clicks: 74,  ctrPct: 8.53,  conversions: 1, cpaUahNet: 1828.69 },
+          '30d': { costUahNet: 0,       impressions: 0,    clicks: 0,   ctrPct: 0,     conversions: 0, cpaUahNet: 0 },
+          all:   { costUahNet: 2610.81, impressions: 1042, clicks: 100, ctrPct: 9.60,  conversions: 1, cpaUahNet: 2610.81 }
         },
-        verdict: '1 конв. tel: (44 ₴) · GA4 generate_lead (Primary) підключено',
+        verdict: '17.12: 26 кл. (CTR 14.9%, 782 ₴) · GA4 17.12: 2 дзв., 1 Viber',
         tone: 'positive'
       },
       {
@@ -236,9 +236,9 @@ window.BOGEMIA_DASHBOARD_DATA = {
           '7d':  { costUahNet: 330.98, impressions: 47,  clicks: 12, ctrPct: 25.53, conversions: 0, cpaUahNet: 0 },
           '14d': { costUahNet: 611.21, impressions: 202, clicks: 23, ctrPct: 11.39, conversions: 0, cpaUahNet: 0 },
           '30d': { costUahNet: 160.95, impressions: 48,  clicks: 7,  ctrPct: 14.58, conversions: 0, cpaUahNet: 0 },
-          all:   { costUahNet: 730.00, impressions: 206, clicks: 26, ctrPct: 12.62, conversions: 0, cpaUahNet: 0 }
+          all:   { costUahNet: 892.93, impressions: 236, clicks: 31, ctrPct: 13.14, conversions: 0, cpaUahNet: 0 }
         },
-        verdict: 'Топ бренд CTR (17.12: 75% · 16.12: 38.5%) · GA4 цілі імпортовано',
+        verdict: '17.12: 8 кл. (CTR 23.5%, 282 ₴) · GA4 17.12: 2 дзв., 1 Viber',
         tone: 'positive'
       },
       {
@@ -263,9 +263,9 @@ window.BOGEMIA_DASHBOARD_DATA = {
           '7d':  { costUahNet: 286.31, impressions: 125, clicks: 11, ctrPct: 8.80, conversions: 0, cpaUahNet: 0 },
           '14d': { costUahNet: 286.31, impressions: 141, clicks: 11, ctrPct: 7.80, conversions: 0, cpaUahNet: 0 },
           '30d': { costUahNet: 0,      impressions: 0,   clicks: 0,  ctrPct: 0,    conversions: 0, cpaUahNet: 0 },
-          all:   { costUahNet: 286.31, impressions: 141, clicks: 11, ctrPct: 7.80, conversions: 0, cpaUahNet: 0 }
+          all:   { costUahNet: 359.89, impressions: 180, clicks: 12, ctrPct: 6.67, conversions: 0, cpaUahNet: 0 }
         },
-        verdict: 'Старт навчання (11 кліків) · GA4 generate_lead (Primary) готовий',
+        verdict: '17.12: 2 кл. (87 ₴) · GA4 17.12: 55 корист., 1 дзв., 1 Viber',
         tone: 'neutral'
       },
       {
@@ -290,9 +290,9 @@ window.BOGEMIA_DASHBOARD_DATA = {
           '7d':  { costUahNet: 124.24,  impressions: 150,  clicks: 11,  ctrPct: 7.33, conversions: 0, cpaUahNet: 0 },
           '14d': { costUahNet: 2318.45, impressions: 1334, clicks: 117, ctrPct: 8.77, conversions: 0, cpaUahNet: 0 },
           '30d': { costUahNet: 1560.45, impressions: 662,  clicks: 63,  ctrPct: 9.52, conversions: 0, cpaUahNet: 0 },
-          all:   { costUahNet: 2318.45, impressions: 1334, clicks: 117, ctrPct: 8.77, conversions: 0, cpaUahNet: 0 }
+          all:   { costUahNet: 2274.63, impressions: 1329, clicks: 115, ctrPct: 8.65, conversions: 0, cpaUahNet: 0 }
         },
-        verdict: 'Вчасно зупинено 16.12 · 117 загальних кліків без заявок',
+        verdict: 'Вчасно зупинено 16.12 · 115 загальних кліків без заявок',
         tone: 'warn'
       },
       {
@@ -909,48 +909,48 @@ window.BOGEMIA_DASHBOARD_DATA = {
       regionalSplit: []
     },
 
-    /* ---- WAVE 1 APPROVED SUBDOMAINS (4 confirmed by Tatiana!) ---- */
+    /* ---- WAVE 1 LIVE HTTPS SUBDOMAINS (4 deployed via Cloudflare + GA4 421296013 + AW-18613676986!) ---- */
     {
       id: 'ferroli-rrt',
-      name: 'Ferroli RRT',
-      subtitle: 'Затверджена серія Хвилі №1 · піддомен ferroli-rrt.bogemia.ua',
+      name: 'Ferroli BLUEHELIX RRT H',
+      subtitle: 'Конденсаційні газові котли 28–45 кВт · 54 215 – 72 205 ₴ · HTTPS Live',
       domain: 'ferroli-rrt.bogemia.ua',
-      url: 'https://bogemia.ua/',
+      url: 'https://ferroli-rrt.bogemia.ua/',
       wave: 'Хвиля №1',
       waveGroup: 'wave1',
       category: 'b2c',
-      categoryLabel: 'B2C · Опалення',
+      categoryLabel: 'B2C · Газові котли',
       channels: ['Meta', 'Google'],
       status: 'launching',
-      statusLabel: 'Хвиля №1 · Затверджено',
+      statusLabel: 'HTTPS Live · GA4 OK',
       dailyBudgetUsd: 20,
-      avgCheckUah: 38500,
+      avgCheckUah: 63200,
       grossMarginPct: 24,
-      aiAction: 'Спринт розробки + підключення GA4 і 692-468-7094',
+      aiAction: 'Запустити пошук у 692 та Meta (GA4 570800068 live)',
       aiTone: 'positive',
-      dataNote: 'Затверджено Тетяною в першу хвилю піддоменів *.bogemia.ua (ferroli-rrt.bogemia.ua). Одразу планується з GA4, leads_log/leads.jsonl та Google Ads 692-468-7094.',
+      dataNote: 'Виведено на бойовий HTTPS через Cloudflare (ferroli-rrt.bogemia.ua, HTTP 200). Підключено єдиний leads_log/leads.jsonl, тег Google Ads AW-18613676986 та GA4 Property 570800068 (G-8LXW5NM19B, Realtime працює, звʼязано з 692-468-7094). Готовий до запуску кампаній.',
       metricsByPeriod: {
-        today: { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'Затверджено', crmPrimary: 'Хвиля №1', crmSub: 'Слот #1 · Затверджено', revPrimary: '—', revSub: 'План $20/д', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 },
-        '7d':  { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'Затверджено', crmPrimary: 'Хвиля №1', crmSub: 'Слот #1 · Затверджено', revPrimary: '—', revSub: 'План $20/д', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 },
-        '14d': { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'Затверджено', crmPrimary: 'Хвиля №1', crmSub: 'Слот #1 · Затверджено', revPrimary: '—', revSub: 'План $20/д', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 },
-        '30d': { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'Затверджено', crmPrimary: 'Хвиля №1', crmSub: 'Слот #1 · Затверджено', revPrimary: '—', revSub: 'План $20/д', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 },
-        all:   { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'Затверджено', crmPrimary: 'Хвиля №1', crmSub: 'Слот #1 · Затверджено', revPrimary: '—', revSub: 'План $20/д', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 }
+        today: { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'HTTPS Live 17.12', crmPrimary: 'HTTPS Live', crmSub: 'GA4 570800068 + AW OK', revPrimary: '54–72 тис. ₴', revSub: 'План $20/д · Очікує рекламу', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 },
+        '7d':  { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'HTTPS Live 17.12', crmPrimary: 'HTTPS Live', crmSub: 'GA4 570800068 + AW OK', revPrimary: '54–72 тис. ₴', revSub: 'План $20/д · Очікує рекламу', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 },
+        '14d': { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'HTTPS Live 17.12', crmPrimary: 'HTTPS Live', crmSub: 'GA4 570800068 + AW OK', revPrimary: '54–72 тис. ₴', revSub: 'План $20/д · Очікує рекламу', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 },
+        '30d': { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'HTTPS Live 17.12', crmPrimary: 'HTTPS Live', crmSub: 'GA4 570800068 + AW OK', revPrimary: '54–72 тис. ₴', revSub: 'План $20/д · Очікує рекламу', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 },
+        all:   { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'HTTPS Live 17.12', crmPrimary: 'HTTPS Live', crmSub: 'GA4 570800068 + AW OK', revPrimary: '54–72 тис. ₴', revSub: 'План $20/д · Очікує рекламу', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 }
       },
       dailySeries: [],
       creatives: [
-        { name: 'Спринт Ferroli RRT · Відеоогляд + квіз підбору + GA4', channel: 'Meta + Google 692', spendUsd: 0, frequency: 0, ctr: 0, leads: 0, cplUsd: 0, status: 'planned', statusLabel: 'Затверджено у Хвилю №1' }
+        { name: 'Пошук 692-468-7094 · Ferroli BLUEHELIX RRT H (28–45 кВт)', channel: 'Google 692 (AW-18613676986)', spendUsd: 0, frequency: 0, ctr: 0, leads: 0, cplUsd: 0, status: 'fresh', statusLabel: 'HTTPS + GA4 570800068 готові' }
       ],
       quizAnalytics: {
         type: 'b2c',
-        primaryTitle: 'План структури підбору Ferroli RRT (Хвиля №1)',
+        primaryTitle: 'План структури підбору Ferroli RRT H (28–45 кВт)',
         primaryItems: [
-          { label: 'Підбір потужності й моделі під обʼєкт', share: 60, count: 0, note: 'Дані зʼявляться після запуску' },
-          { label: 'Уточнення димоходу, обвʼязки та доставки зі складу', share: 40, count: 0, note: 'Фіксація UTM у leads.jsonl' }
+          { label: 'Підбір потужності 28 / 34 / 45 кВт під площу будинку', share: 60, count: 0, note: 'Ціновий діапазон на лендінгу: 54 215 – 72 205 ₴' },
+          { label: 'Звʼязка з бойлером непрямого нагріву (Dražice NTR) + димохід', share: 40, count: 0, note: 'Фіксація UTM у leads_log/leads.jsonl' }
         ],
-        secondaryTitle: 'Технічний стандарт запуску',
+        secondaryTitle: 'Технічна готовність запуску (перевірено 18.12)',
         secondaryItems: [
-          { label: 'Піддомен ferroli-rrt.bogemia.ua + SSL + leads.jsonl', share: 100, count: 0 },
-          { label: 'GA4 + Meta Pixel + Google Ads 692-468-7094', share: 100, count: 0 }
+          { label: 'Cloudflare HTTPS ferroli-rrt.bogemia.ua + leads.jsonl', share: 100, count: 1, note: 'HTTP 200 перевірено наживо' },
+          { label: 'GA4 570800068 (G-8LXW5NM19B) + AW-18613676986 + 692-468-7094', share: 100, count: 1, note: 'Realtime та збір подій активні' }
         ]
       },
       regionalSplit: []
@@ -958,48 +958,47 @@ window.BOGEMIA_DASHBOARD_DATA = {
 
     {
       id: 'atmos-dc',
-      name: 'Atmos DC',
-      subtitle: 'Піролізні твердопаливні котли · піддомен atmos-dc.bogemia.ua',
+      name: 'Atmos DC S',
+      subtitle: 'Піролізні дровʼяні котли 18–150 кВт (11 мод.) · 118–423 тис. ₴ · HTTPS Live',
       domain: 'atmos-dc.bogemia.ua',
-      url: 'https://bogemia.ua/',
+      url: 'https://atmos-dc.bogemia.ua/',
       wave: 'Хвиля №1',
       waveGroup: 'wave1',
       category: 'b2c',
       categoryLabel: 'B2C · Твердопаливні котли',
       channels: ['Meta', 'Google'],
       status: 'launching',
-      statusLabel: 'Хвиля №1 · Затверджено',
+      statusLabel: 'HTTPS Live · GA4 OK',
       dailyBudgetUsd: 20,
-      avgCheckUah: 92400,
+      avgCheckUah: 145000,
       grossMarginPct: 23,
-      aiAction: 'Старт на базі попиту Google (10 конв. по 583 ₴)',
+      aiAction: 'Пріоритет №1 для старту в 692 (Atmos CPA 583 ₴ · GA4 live)',
       aiTone: 'positive',
-      dataNote: 'Затверджений піддомен Хвилі №1: atmos-dc.bogemia.ua. Попит уже підтверджено в Google Ads 715-232-7344: «Бренд Atmos CPA 800» дав 10 конверсій по 583 ₴ (без ПДВ) при CTR 9.00% — найкращий CPA в акаунті.',
+      dataNote: 'Виведено на бойовий HTTPS через Cloudflare (atmos-dc.bogemia.ua, HTTP 200, 11 моделей 18–150 кВт: 118 720 – 423 325 ₴). Підключено leads.jsonl, AW-18613676986 та GA4 Property 570772288 (G-Q8G16M54NW, Realtime працює, звʼязку з 692-468-7094 підтверджено 17.12). Попит доведений у 715-232-7344: 10 конв. по 583 ₴.',
       metricsByPeriod: {
-        today: { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'Затверджено', crmPrimary: 'Хвиля №1', crmSub: 'Слот #2 · Затверджено', revPrimary: '—', revSub: 'План $20/д', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 },
-        '7d':  { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'Затверджено', crmPrimary: 'Хвиля №1', crmSub: 'Слот #2 · Затверджено', revPrimary: '—', revSub: 'План $20/д', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 },
-        '14d': { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'Затверджено', crmPrimary: 'Хвиля №1', crmSub: 'Слот #2 · Затверджено', revPrimary: '—', revSub: 'План $20/д', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 },
-        '30d': { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'Затверджено', crmPrimary: 'Хвиля №1', crmSub: 'Слот #2 · Затверджено', revPrimary: '—', revSub: 'План $20/д', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 },
-        all:   { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'Затверджено', crmPrimary: 'Хвиля №1', crmSub: 'Слот #2 · Затверджено', revPrimary: '—', revSub: 'План $20/д', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 }
+        today: { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'HTTPS Live 17.12', crmPrimary: 'HTTPS Live', crmSub: 'GA4 570772288 + 692 OK', revPrimary: '119–423 тис. ₴', revSub: 'Топ пріоритет запуску', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 },
+        '7d':  { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'HTTPS Live 17.12', crmPrimary: 'HTTPS Live', crmSub: 'GA4 570772288 + 692 OK', revPrimary: '119–423 тис. ₴', revSub: 'Топ пріоритет запуску', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 },
+        '14d': { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'HTTPS Live 17.12', crmPrimary: 'HTTPS Live', crmSub: 'GA4 570772288 + 692 OK', revPrimary: '119–423 тис. ₴', revSub: 'Топ пріоритет запуску', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 },
+        '30d': { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'HTTPS Live 17.12', crmPrimary: 'HTTPS Live', crmSub: 'GA4 570772288 + 692 OK', revPrimary: '119–423 тис. ₴', revSub: 'Топ пріоритет запуску', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 },
+        all:   { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'HTTPS Live 17.12', crmPrimary: 'HTTPS Live', crmSub: 'GA4 570772288 + 692 OK', revPrimary: '119–423 тис. ₴', revSub: 'Топ пріоритет запуску', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 }
       },
       dailySeries: [],
       creatives: [
-        { name: 'Сценарій #1 · Автономія на дровах до 12 годин (Atmos DC)', channel: 'Meta (FB/IG)', spendUsd: 0, frequency: 0, ctr: 0, leads: 0, cplUsd: 0, status: 'planned', statusLabel: 'У підготовці' },
-        { name: 'Пошукові групи «Піролізний котел Atmos DC»', channel: 'Google 692-468-7094', spendUsd: 0, frequency: 0, ctr: 0, leads: 0, cplUsd: 0, status: 'planned', statusLabel: 'Орієнтир CPA 583 ₴ (без ПДВ)' }
+        { name: 'Сценарій #1 · Автономія на дровах до 12 годин (Atmos DC S)', channel: 'Meta (FB/IG)', spendUsd: 0, frequency: 0, ctr: 0, leads: 0, cplUsd: 0, status: 'planned', statusLabel: 'У підготовці' },
+        { name: 'Пошукові групи «Піролізний котел Atmos DC» (AW-18613676986)', channel: 'Google 692-468-7094', spendUsd: 0, frequency: 0, ctr: 0, leads: 0, cplUsd: 0, status: 'fresh', statusLabel: 'GA4 570772288 звʼязано · CPA 583 ₴' }
       ],
       quizAnalytics: {
         type: 'b2c',
-        primaryTitle: 'Заплановані параметри підбору в квізі Atmos DC',
+        primaryTitle: 'Заплановані параметри підбору в квізі Atmos DC S',
         primaryItems: [
-          { label: 'Площа будинку 160–220 м² (Atmos DC 22 S / 25 S)', share: 55, count: 0, note: 'Пріоритетний попит' },
+          { label: 'Площа будинку 160–220 м² (Atmos DC 22 S / 25 S)', share: 55, count: 0, note: 'Пріоритетний попит (118 720 – 423 325 ₴)' },
           { label: 'Комплектація з буферною ємністю Dražice 800–1000 л', share: 30, count: 0, note: 'Апсейл комплексної котельні' },
-          { label: 'Потужність 32–50 кВт для великих обʼєктів', share: 15, count: 0 }
+          { label: 'Потужність 32–150 кВт для великих обʼєктів', share: 15, count: 0 }
         ],
-        secondaryTitle: 'Ключові заперечення для закриття на лендінгу',
+        secondaryTitle: 'Технічна готовність запуску (перевірено 18.12)',
         secondaryItems: [
-          { label: 'Вимоги до вологості дров та димоходу', share: 45, count: 0 },
-          { label: 'Термін служби керамічного вкладиша та запчастини', share: 35, count: 0 },
-          { label: 'Розрахунок обвʼязки котельні з Ladomat', share: 20, count: 0 }
+          { label: 'Cloudflare HTTPS atmos-dc.bogemia.ua + leads.jsonl', share: 100, count: 1, note: 'HTTP 200 · 11 моделей на сторінці' },
+          { label: 'GA4 570772288 (G-Q8G16M54NW) + AW-18613676986 + 692-468-7094', share: 100, count: 1, note: 'Realtime та звʼязка 692 підтверджені' }
         ]
       },
       regionalSplit: []
@@ -1008,46 +1007,45 @@ window.BOGEMIA_DASHBOARD_DATA = {
     {
       id: 'drazice-ntr',
       name: 'Dražice OKC NTR / BP',
-      subtitle: 'Бойлери непрямого нагріву · піддомен drazice-ntr.bogemia.ua',
+      subtitle: 'Підлогові бойлери непрямого нагріву 160–1000 л · 34–171 тис. ₴ · HTTPS Live',
       domain: 'drazice-ntr.bogemia.ua',
-      url: 'https://bogemia.ua/',
+      url: 'https://drazice-ntr.bogemia.ua/',
       wave: 'Хвиля №1',
       waveGroup: 'wave1',
       category: 'b2c',
       categoryLabel: 'B2C · Опалення та ГВП',
       channels: ['Meta', 'Google'],
       status: 'launching',
-      statusLabel: 'Хвиля №1 · Затверджено',
+      statusLabel: 'HTTPS Live · GA4 OK',
       dailyBudgetUsd: 20,
-      avgCheckUah: 34200,
+      avgCheckUah: 52000,
       grossMarginPct: 25,
-      aiAction: 'Запустити в Хвилі №1 (попит підтверджено SH DZD)',
+      aiAction: 'Запустити в 692 і Meta (попит SH DZD · GA4 570780062 live)',
       aiTone: 'positive',
-      dataNote: 'Затверджений піддомен Хвилі №1: drazice-ntr.bogemia.ua. Попит підтверджений у Google Ads 715-232-7344: SH | DZD | Непрямий нагрів дав 2 конв. (цінність 37 415 ₴), Search Непрямий нагрів — 2 конв.',
+      dataNote: 'Виведено на бойовий HTTPS через Cloudflare (drazice-ntr.bogemia.ua, HTTP 200, OKC NTR/BP, NTRR/BP, R/BP/S Клас B 160–1000 л: 33 915 – 170 590 ₴). Підключено leads.jsonl, AW-18613676986 та GA4 Property 570780062 (G-3LMLSPTG5X, Realtime активний, звʼязано з 692-468-7094).',
       metricsByPeriod: {
-        today: { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'Затверджено', crmPrimary: 'Хвиля №1', crmSub: 'Слот #3 · Затверджено', revPrimary: '—', revSub: 'План $20/д', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 },
-        '7d':  { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'Затверджено', crmPrimary: 'Хвиля №1', crmSub: 'Слот #3 · Затверджено', revPrimary: '—', revSub: 'План $20/д', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 },
-        '14d': { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'Затверджено', crmPrimary: 'Хвиля №1', crmSub: 'Слот #3 · Затверджено', revPrimary: '—', revSub: 'План $20/д', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 },
-        '30d': { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'Затверджено', crmPrimary: 'Хвиля №1', crmSub: 'Слот #3 · Затверджено', revPrimary: '—', revSub: 'План $20/д', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 },
-        all:   { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'Затверджено', crmPrimary: 'Хвиля №1', crmSub: 'Слот #3 · Затверджено', revPrimary: '—', revSub: 'План $20/д', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 }
+        today: { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'HTTPS Live 17.12', crmPrimary: 'HTTPS Live', crmSub: 'GA4 570780062 + AW OK', revPrimary: '34–171 тис. ₴', revSub: 'План $20/д · Очікує рекламу', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 },
+        '7d':  { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'HTTPS Live 17.12', crmPrimary: 'HTTPS Live', crmSub: 'GA4 570780062 + AW OK', revPrimary: '34–171 тис. ₴', revSub: 'План $20/д · Очікує рекламу', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 },
+        '14d': { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'HTTPS Live 17.12', crmPrimary: 'HTTPS Live', crmSub: 'GA4 570780062 + AW OK', revPrimary: '34–171 тис. ₴', revSub: 'План $20/д · Очікує рекламу', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 },
+        '30d': { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'HTTPS Live 17.12', crmPrimary: 'HTTPS Live', crmSub: 'GA4 570780062 + AW OK', revPrimary: '34–171 тис. ₴', revSub: 'План $20/д · Очікує рекламу', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 },
+        all:   { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'HTTPS Live 17.12', crmPrimary: 'HTTPS Live', crmSub: 'GA4 570780062 + AW OK', revPrimary: '34–171 тис. ₴', revSub: 'План $20/д · Очікує рекламу', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 }
       },
       dailySeries: [],
       creatives: [
-        { name: 'Теплообмінник 1,45 м² для газових і твердопаливних котлів', channel: 'Meta + Google 692', spendUsd: 0, frequency: 0, ctr: 0, leads: 0, cplUsd: 0, status: 'planned', statusLabel: 'Затверджено у Хвилю №1' }
+        { name: 'Теплообмінник 1,45 м² для котлів та ТН (OKC NTR/BP 160–1000 л)', channel: 'Meta + Google 692', spendUsd: 0, frequency: 0, ctr: 0, leads: 0, cplUsd: 0, status: 'fresh', statusLabel: 'HTTPS + GA4 570780062 готові' }
       ],
       quizAnalytics: {
         type: 'b2c',
-        primaryTitle: 'Очікувана структура запитів (125–300 л)',
+        primaryTitle: 'Очікувана структура запитів (160–1000 л)',
         primaryItems: [
-          { label: 'OKC 160–200 NTR (приватний будинок)', share: 52, count: 0, note: 'Фокус на котельні' },
-          { label: 'OKC 250–300 NTR/HP (теплові насоси)', share: 31, count: 0, note: 'Висока маржинальність' },
-          { label: 'OKC 100–125 NTR', share: 17, count: 0, note: 'Компактні котельні' }
+          { label: 'OKC 160–200 NTR/BP (приватний будинок)', share: 52, count: 0, note: 'Від 33 915 ₴ · Фокус на котельні' },
+          { label: 'OKC 250–300 NTRR/BP (два теплообмінники / ТН)', share: 31, count: 0, note: 'Висока маржинальність' },
+          { label: 'OKC 500–1000 R/BP/S (комерційні обʼєкти)', share: 17, count: 0, note: 'До 170 590 ₴' }
         ],
-        secondaryTitle: 'Джерело тепла в котельні',
+        secondaryTitle: 'Технічна готовність запуску (перевірено 18.12)',
         secondaryItems: [
-          { label: 'Одноконтурний газовий котел', share: 48, count: 0 },
-          { label: 'Твердопаливний котел + буфер', share: 32, count: 0 },
-          { label: 'Тепловий насос', share: 20, count: 0 }
+          { label: 'Cloudflare HTTPS drazice-ntr.bogemia.ua + leads.jsonl', share: 100, count: 1, note: 'HTTP 200 перевірено наживо' },
+          { label: 'GA4 570780062 (G-3LMLSPTG5X) + AW-18613676986 + 692-468-7094', share: 100, count: 1, note: 'Realtime та збір подій активні' }
         ]
       },
       regionalSplit: []
@@ -1056,45 +1054,45 @@ window.BOGEMIA_DASHBOARD_DATA = {
     {
       id: 'drazice-combi',
       name: 'Dražice OKC (комбіновані)',
-      subtitle: 'Комбіновані бойлери (ТЕН + теплообмінник) · drazice-combi.bogemia.ua',
+      subtitle: 'Навісні комбіновані бойлери OKC / 1 m² / 125 LC (80–200 л · від 18 095 ₴) · HTTPS Live',
       domain: 'drazice-combi.bogemia.ua',
-      url: 'https://bogemia.ua/',
+      url: 'https://drazice-combi.bogemia.ua/',
       wave: 'Хвиля №1',
       waveGroup: 'wave1',
       category: 'b2c',
       categoryLabel: 'B2C · Комбіновані ГВП',
       channels: ['Meta', 'Google'],
       status: 'launching',
-      statusLabel: 'Хвиля №1 · Затверджено',
+      statusLabel: 'HTTPS Live · GA4 OK',
       dailyBudgetUsd: 20,
       avgCheckUah: 24500,
       grossMarginPct: 24,
-      aiAction: 'Запустити drazice-combi.bogemia.ua + GA4',
+      aiAction: 'Запустити в 692 та Meta (GA4 570787587 + 692 live)',
       aiTone: 'positive',
-      dataNote: 'Затверджений піддомен Хвилі №1: drazice-combi.bogemia.ua (комбіновані водонагрівачі Dražice з сухим керамічним ТЕНом та теплообмінником — зима від котла, літо від електромережі).',
+      dataNote: 'Виведено на бойовий HTTPS через Cloudflare (drazice-combi.bogemia.ua, HTTP 200, навісні комбіновані Dražice OKC, OKC 1 m² та OKC 125 LC 80–200 л від 18 095 ₴). Підключено leads.jsonl, AW-18613676986 та GA4 Property 570787587 (G-NLK8M13S8R, Realtime працює, звʼязку з 692-468-7094 підтверджено 17.12).',
       metricsByPeriod: {
-        today: { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'Затверджено', crmPrimary: 'Хвиля №1', crmSub: 'Слот #4 · Затверджено', revPrimary: '—', revSub: 'План $20/д', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 },
-        '7d':  { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'Затверджено', crmPrimary: 'Хвиля №1', crmSub: 'Слот #4 · Затверджено', revPrimary: '—', revSub: 'План $20/д', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 },
-        '14d': { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'Затверджено', crmPrimary: 'Хвиля №1', crmSub: 'Слот #4 · Затверджено', revPrimary: '—', revSub: 'План $20/д', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 },
-        '30d': { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'Затверджено', crmPrimary: 'Хвиля №1', crmSub: 'Слот #4 · Затверджено', revPrimary: '—', revSub: 'План $20/д', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 },
-        all:   { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'Затверджено', crmPrimary: 'Хвиля №1', crmSub: 'Слот #4 · Затверджено', revPrimary: '—', revSub: 'План $20/д', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 }
+        today: { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'HTTPS Live 17.12', crmPrimary: 'HTTPS Live', crmSub: 'GA4 570787587 + 692 OK', revPrimary: 'Від 18 095 ₴', revSub: 'План $20/д · Очікує рекламу', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 },
+        '7d':  { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'HTTPS Live 17.12', crmPrimary: 'HTTPS Live', crmSub: 'GA4 570787587 + 692 OK', revPrimary: 'Від 18 095 ₴', revSub: 'План $20/д · Очікує рекламу', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 },
+        '14d': { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'HTTPS Live 17.12', crmPrimary: 'HTTPS Live', crmSub: 'GA4 570787587 + 692 OK', revPrimary: 'Від 18 095 ₴', revSub: 'План $20/д · Очікує рекламу', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 },
+        '30d': { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'HTTPS Live 17.12', crmPrimary: 'HTTPS Live', crmSub: 'GA4 570787587 + 692 OK', revPrimary: 'Від 18 095 ₴', revSub: 'План $20/д · Очікує рекламу', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 },
+        all:   { impressions: 0, clicks: 0, lpv: 0, spendUsd: 0, leads: 0, leadSplit: 'HTTPS Live 17.12', crmPrimary: 'HTTPS Live', crmSub: 'GA4 570787587 + 692 OK', revPrimary: 'Від 18 095 ₴', revSub: 'План $20/д · Очікує рекламу', inWork: 0, invoices: 0, sales: 0, revenueUah: 0 }
       },
       dailySeries: [],
       creatives: [
-        { name: 'Взимку від котла, влітку від мережі · Сухий керамічний ТЕН', channel: 'Meta + Google 692', spendUsd: 0, frequency: 0, ctr: 0, leads: 0, cplUsd: 0, status: 'planned', statusLabel: 'Затверджено у Хвилю №1' }
+        { name: 'Взимку від котла, влітку від мережі · Сухий керамічний ТЕН (80–200 л)', channel: 'Meta + Google 692', spendUsd: 0, frequency: 0, ctr: 0, leads: 0, cplUsd: 0, status: 'fresh', statusLabel: 'HTTPS + GA4 570787587 готові' }
       ],
       quizAnalytics: {
         type: 'b2c',
-        primaryTitle: 'Очікувані літражі Dražice OKC Combi',
+        primaryTitle: 'Очікувані літражі Dražice OKC Combi (80–200 л)',
         primaryItems: [
-          { label: 'OKC 100–125 л (приватний будинок)', share: 54, count: 0 },
-          { label: 'OKC 160–200 л (сімʼя 4+ особи)', share: 36, count: 0 },
+          { label: 'OKC 100–125 л / OKC 125 LC (приватний будинок)', share: 54, count: 0, note: 'Лінійка від 18 095 ₴' },
+          { label: 'OKC 160–200 л / OKC 1 m² (сімʼя 4+ особи)', share: 36, count: 0 },
           { label: 'OKC 80 л (компактна котельня)', share: 10, count: 0 }
         ],
-        secondaryTitle: 'Тип підключення',
+        secondaryTitle: 'Технічна готовність запуску (перевірено 18.12)',
         secondaryItems: [
-          { label: 'Вертикальний монтаж (1 м² теплообмінник)', share: 72, count: 0 },
-          { label: 'Горизонтальний монтаж (OKCV)', share: 28, count: 0 }
+          { label: 'Cloudflare HTTPS drazice-combi.bogemia.ua + leads.jsonl', share: 100, count: 1, note: 'HTTP 200 перевірено наживо' },
+          { label: 'GA4 570787587 (G-NLK8M13S8R) + AW-18613676986 + 692-468-7094', share: 100, count: 1, note: 'Realtime та звʼязка 692 підтверджені' }
         ]
       },
       regionalSplit: []
@@ -1302,9 +1300,9 @@ window.BOGEMIA_DASHBOARD_DATA = {
         detail: 'За 2 доби (15–16.12) ремаркетинг привів 56 кліків (54 сеанси в GA4) і 2 кліки по телефону при бюджеті $4/день — найефективніша звʼязка Meta.'
       },
       {
-        title: 'Google Ads 692-468-7094 повністю налаштовано: 9 цілей GA4 без задвоєння, бренд CTR 38.5–75%',
-        metric: 'Баланс 50 991 ₴ · 9 цілей GA4',
-        detail: 'Імпортовано generate_lead (Основні), click_phone та click_viber (Додаткові) з GA4 421296013. 4 загальні кампанії (64% витрат) на паузі; працюють 3 цільові (07–22): OKCE дав 1 tel: за 44 ₴, ранок 17.12 — уже +7 кліків (CTR 17.95%).'
+        title: 'Усі 4 нові сайти Хвилі №1 виведено на HTTPS (Cloudflare) + GA4 421296013 + AW-18613676986',
+        metric: '7 з 7 GA4 звʼязано з 692',
+        detail: 'ferroli-rrt, atmos-dc, drazice-ntr та drazice-combi працюють на бойовому HTTPS (HTTP 200), передають події в GA4 і готові до запуску кампаній у 692-468-7094 (баланс 49 679 ₴; за 17.12 на 3 активних сайтах GA4 зафіксував 162 користувачі, 5 дзвінків і 3 Viber).'
       },
       {
         title: 'Швидкі перемоги: спліт AD03 в OKHE ONE/E (3.14% CTR, $0.13 CPC) + 4 піддомени Хвилі №1',
@@ -1357,12 +1355,12 @@ window.BOGEMIA_DASHBOARD_DATA = {
       note: 'Google Ads 692 (2 135 ₴ чист. за 04–17.12, 89 кліків, 1 дзвінок tel: за 44 ₴) + GA4 generate_lead (Primary) імпортовано; по Meta ($91.99 / 0 лідів) узгодити паузу або офер.'
     },
     {
-      name: 'Затверджені 4 піддомени Хвилі №1 (ferroli-rrt, atmos-dc, drazice-ntr, drazice-combi)',
-      url: '*.bogemia.ua',
-      stage: 'Затверджено 15.12',
-      progress: 35,
-      statusLabel: 'Спринт Хвилі №1',
-      note: 'Запускаються одразу з GA4, єдиним leads.jsonl, Meta Pixel та окремими кампаніями в Google Ads 692-468-7094.'
+      name: '4 нові піддомени Хвилі №1 (ferroli-rrt, atmos-dc, drazice-ntr, drazice-combi)',
+      url: '*.bogemia.ua · Cloudflare HTTPS + AW-18613676986',
+      stage: 'Виведено на бойовий HTTPS 17.12',
+      progress: 88,
+      statusLabel: 'HTTPS Live · 4 GA4 + 692 OK',
+      note: 'Усі 4 сайти відкриваються по HTTPS (HTTP 200), пишуть у єдиний leads.jsonl, мають 4 нові ресурси GA4 (570800068, 570772288, 570780062, 570787587) у 421296013 та звʼязані з 692-468-7094. Залишилось запустити рекламні кампанії.'
     },
     {
       name: 'B2B Партнерство + перенесення дашборду на adm.tools (серверна авторизація)',

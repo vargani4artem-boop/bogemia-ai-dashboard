@@ -154,7 +154,7 @@
       modeText.textContent = 'Режим: Live API (adm.tools)';
     } else {
       modeBadge.classList.remove('is-live');
-      modeText.textContent = 'Актуальний звіт · 17.12.2026 (Meta + Google 692/715 + GA4)';
+      modeText.textContent = 'Актуальний звіт · 18.12.2026 (7 GA4 + Google 692/715 + Meta)';
     }
 
     var snapBanner = qs('#snapshotBanner');
